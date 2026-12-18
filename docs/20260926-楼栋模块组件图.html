@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>楼栋模块 · 组件功能图集（2026-09-26）</title>
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--ink:#1b2430;--sub:#5c6773;--line:#e3e7ec;
+  --now:#2f6bd8;--todo:#c77b16;--bug:#c0392b;--conflict:#7a46c9;--ok:#1f8a5b;
+  --chip:#eef2f7;--code:#f0f3f7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  font-size:14px;line-height:1.6}
+a{color:var(--now);text-decoration:none}
+code{background:var(--code);border:1px solid var(--line);border-radius:4px;
+  padding:1px 4px;font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-size:12.5px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+header.hero{background:linear-gradient(135deg,#1f3a63,#2f6bd8);color:#fff;
+  border-radius:14px;padding:26px 28px;margin-bottom:20px}
+header.hero h1{margin:0 0 6px;font-size:24px}
+header.hero p{margin:4px 0;opacity:.92;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;margin-bottom:22px}
+nav.toc b{display:block;margin-bottom:8px;font-size:13px;color:var(--sub)}
+nav.toc ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;
+  grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+nav.toc li a{display:block;padding:5px 8px;background:var(--chip);border-radius:7px;font-size:12.5px}
+nav.toc li a:hover{background:#dfe8f7}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:20px 22px;margin-bottom:20px}
+section>h2{margin:0 0 4px;font-size:19px;border-left:4px solid var(--now);padding-left:10px}
+section>h3{margin:22px 0 8px;font-size:15.5px;color:#22303f}
+.lede{color:var(--sub);margin:6px 0 14px;font-size:13px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f2f5f9;font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fbfcfd}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;
+  font-weight:600;line-height:18px;white-space:nowrap}
+.t-now{background:#e7f0fd;color:var(--now);border:1px solid #c6dafa}
+.t-todo{background:#fdf3e2;color:var(--todo);border:1px solid #f2dfba}
+.t-bug{background:#fdeceb;color:var(--bug);border:1px solid #f5cfcb}
+.t-conflict{background:#f1e9fd;color:var(--conflict);border:1px solid #ddcdf6}
+.t-ok{background:#e6f6ee;color:var(--ok);border:1px solid #c3e7d3}
+.p0{background:var(--bug);color:#fff}.p1{background:#e08a1e;color:#fff}.p2{background:#7b8794;color:#fff}
+.note{border-left:3px solid var(--todo);background:#fffaf0;padding:9px 12px;
+  border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
+.note.bad{border-color:var(--bug);background:#fdf2f1}
+.note.cf{border-color:var(--conflict);background:#f7f2fe}
+.note.now{border-color:var(--now);background:#f2f7fe}
+.note b{color:#22303f}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>楼栋模块 · 组件功能图集</h1>
+  <p>依据：<code style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">docs/20260926-楼栋模块需求梳理-链路与组件.md</code>（源码逐行核实版）· 生成日期 2026-09-26</p>
+  <p>粒度：每条链路 → 每个组件做什么 → 输入什么 → 得出什么 → 显示什么。本图集只做可视化，不新增需求、不改规则。</p>
+  <div class="legend">
+    <span class="tag t-now">现状 = 源码已核实行为</span>
+    <span class="tag t-todo">完善 = 建议，未实现</span>
+    <span class="tag t-bug">缺陷 = 实现与需求相反/缺失</span>
+    <span class="tag t-conflict">冲突 = 待你拍板</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <b>目录</b>
+  <ul>
+    <li><a href="#map">1 · 模块地图（分层）</a></li>
+    <li><a href="#role">2 · 角色与权限矩阵</a></li>
+    <li><a href="#nav">3 · 全局导航流图</a></li>
+    <li><a href="#l1">4 · 链路一 首页装载</a></li>
+    <li><a href="#l2">5 · 链路二 小区上下文</a></li>
+    <li><a href="#l3">6 · 链路三 楼栋选择与指标</a></li>
+    <li><a href="#l4">7 · 链路四 户号网格</a></li>
+    <li><a href="#l5">8 · 链路五 户号快捷层</a></li>
+    <li><a href="#l6">9 · 链路六 楼栋详情</a></li>
+    <li><a href="#l7">10 · 链路七 新建/编辑楼栋</a></li>
+    <li><a href="#l8">11 · 链路八 物业费批量生成</a></li>
+    <li><a href="#l9">12 · 链路九 批量抄表</a></li>
+    <li><a href="#l10">13 · 链路十 表计初始化</a></li>
+    <li><a href="#l11">14 · 链路十一 户号详情</a></li>
+    <li><a href="#l12">15 · 链路十二 户号设置</a></li>
+    <li><a href="#l13">16 · 链路十三 业主/租户</a></li>
+    <li><a href="#l14">17 · 链路十四 物业费年度</a></li>
+    <li><a href="#l15">18 · 链路十五 水电费页</a></li>
+    <li><a href="#svc">19 · 服务层函数对照</a></li>
+    <li><a href="#issues">20 · 问题总表（12 项）</a></li>
+    <li><a href="#rules">21 · 不变规则与冲突登记</a></li>
+  </ul>
+</nav>
+
+<style>
+.arch{display:grid;gap:8px}
+.layer{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcfe}
+.layer>.lt{font-weight:700;font-size:13px;margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.layer>.lt .k{background:#22303f;color:#fff;border-radius:5px;padding:1px 7px;font-size:11px}
+.nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:8px}
+.node{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.node b{display:block;font-size:13px}
+.node .fn{display:block;font-family:Consolas,Menlo,monospace;font-size:11.5px;color:var(--now);margin:2px 0 3px;word-break:break-all}
+.node i{display:block;font-style:normal;color:var(--sub);font-size:12px}
+.arrow{text-align:center;color:#9aa5b1;font-size:15px;line-height:1.1;margin:2px 0}
+.flow{display:grid;gap:8px;margin:12px 0}
+.step{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.step .n{background:var(--now);color:#fff;border-radius:50%;width:26px;height:26px;
+ display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.step .bd{background:#fbfcfe;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.step .bd>b{font-size:13.5px}
+.io{margin-top:5px;font-size:12.5px;color:var(--sub)}
+.io em{font-style:normal;color:#22303f;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:10px 0}
+.mini{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fbfcfe}
+.mini b{display:block;font-size:13.5px;margin-bottom:4px}
+.cross{border:2px dashed var(--bug);border-radius:9px;padding:8px 10px;background:#fdf2f1;font-size:12.5px}
+</style>
+
+<section id="map">
+<h2>1 · 模块地图（分层现状）</h2>
+<p class="lede">纵向：页面 → 组件 → 领域模型 → 服务层。箭头表示调用方向（上层调下层）。</p>
+
+<div class="arch">
+  <div class="layer">
+    <div class="lt"><span class="k">页面层</span> 楼栋 Tab（<code>pages/building/index</code>）</div>
+    <div class="nodes">
+      <div class="node"><b>楼栋首页</b><span class="fn">pages/building/index.vue · ~2100 行</span><i>访客 / 住户 / 物业三分支、小区上下文、楼栋选择、三项指标、户号网格、户号快捷层</i></div>
+    </div>
+  </div>
+  <div class="arrow">▼ 点户格 / 点「楼栋详情」行</div>
+  <div class="layer">
+    <div class="lt"><span class="k">页面层</span> 分包 <code>pages/building-extra</code>（详情 + 户号六页）</div>
+    <div class="nodes">
+      <div class="node"><b>楼栋详情</b><span class="fn">building-extra/detail/index.vue</span><i>摘要、三个管理工作台入口、楼栋管理、单元户号</i></div>
+      <div class="node"><b>新建 / 编辑楼栋</b><span class="fn">building-extra/create/index.vue</span><i>整页向导；编辑模式只改名称，生成规则只读</i></div>
+      <div class="node"><b>户号详情</b><span class="fn">building-extra/room/index.vue · ~615 行</span><i>属性行、主体、物业费账单区、水电区</i></div>
+      <div class="node"><b>业主 / 租户登记</b><span class="fn">room-owner / room-tenant</span><i>登记与绑定（个人 / 企业主体）</i></div>
+      <div class="node"><b>物业费年度预存</b><span class="fn">room-fee/index.vue</span><i>只管年度应收标准，不管账单</i></div>
+      <div class="node"><b>水电费</b><span class="fn">room-utility/index.vue · ~1070 行</span><i>出账、更正、作废、缴费、撤销、表计</i></div>
+      <div class="node"><b>户号设置</b><span class="fn">room-settings/index.vue</span><i>居住状态、八项标注、备注</i></div>
+    </div>
+  </div>
+  <div class="arrow">▼ 页面内嵌 / 弹层调用</div>
+  <div class="layer">
+    <div class="lt"><span class="k">组件层</span> 首页组件与弹层</div>
+    <div class="nodes">
+      <div class="node"><b>新增楼栋弹层</b><span class="fn">building/components/BuildingCreateSheet.vue</span><i>页内底部弹层，内嵌 <code>useBuildingWizard</code> 完整创建向导</i></div>
+      <div class="node"><b>小区 Logo 入口 / 首次引导</b><span class="fn">CommunityLogoButton.vue · CommunitySetupFlow.vue</span><i>首次使用建小区引导，不把空列表当「没有楼栋」</i></div>
+      <div class="node"><b>户号快捷层</b><span class="fn">RoomQuickSheet.vue</span><i>底部弹层：四卡（业主/物业费/租户/水电）+ 设置行 + 完整详情入口</i></div>
+      <div class="node"><b>登记页共用外壳</b><span class="fn">RoomRegisterPageShell.vue</span><i>返回栏 + 身份块 + 底栏；被商铺模块复用</i></div>
+      <div class="node"><b>物业费 / 水电编辑器</b><span class="fn">RoomPropertyFeeEditor.vue · RoomUtilityFeeEditor.vue</span><i>独立登记页内使用的编辑器</i></div>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="lt"><span class="k">组件层</span> 详情页三个管理工作台（互斥展开，再点收起）</div>
+    <div class="nodes">
+      <div class="node"><b>物业费批量生成</b><span class="fn">detail/BuildingBillingWorkbench.vue</span><i>预检 → 确认 → 生成；页面标题「物业费账单」</i></div>
+      <div class="node"><b>表计初始化</b><span class="fn">detail/BuildingUtilityMeterWorkbench.vue</span><i>页面标题「单元表计初始化」 <span class="tag t-bug">入口接反</span></i></div>
+      <div class="node"><b>月度抄表</b><span class="fn">detail/BuildingUtilityWorkbench.vue</span><i>页面标题「月度水电抄表」 <span class="tag t-bug">入口接反</span></i></div>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="lt"><span class="k">组件层</span> 跨模块共用区段</div>
+    <div class="nodes">
+      <div class="node"><b>物业费账单区</b><span class="fn">components/billing/RoomBillingSection.vue</span><i>生成（单户）、登记缴费、凭证、冲正、作废；嵌入户号详情页，也被别处复用</i></div>
+      <div class="node"><b>水电整表区</b><span class="fn">components/utilities/RoomUtilitiesSection.vue</span><i>表计、最新账单、历史；权限 <code>utility_fee.write</code></i></div>
+    </div>
+  </div>
+  <div class="arrow">▼ 消费状态与规则</div>
+  <div class="layer">
+    <div class="lt"><span class="k">领域层</span> 状态机与向导模型</div>
+    <div class="nodes">
+      <div class="node"><b>楼栋状态动作 / 网格分组</b><span class="fn">pages/building/model.ts</span><i><code>ACTIONS_BY_STATUS</code>（现状仅 <code>active→delete</code>）、户号网格按楼层分组</i></div>
+      <div class="node"><b>创建向导状态机</b><span class="fn">useBuildingWizard.ts</span><i>Generation V2：规则 → 预检指纹 → 创建</i></div>
+      <div class="node"><b>规则树模型</b><span class="fn">wizard-model.ts</span><i>单元差异、跳过楼层、地下层、0 户用途层、明确房号</i></div>
+    </div>
+  </div>
+  <div class="arrow">▼ 唯一出网口（页面不得直接拼 URL）</div>
+  <div class="layer">
+    <div class="lt"><span class="k">服务层</span> <code>services/buildings.ts</code></div>
+    <div class="nodes">
+      <div class="node"><b>楼栋</b><span class="fn">listBuildings · createBuilding · previewBuilding · getBuilding · updateBuilding · deleteBuilding({version})</span><i>游标分页；删除带乐观锁 version</i></div>
+      <div class="node"><b>单元 / 户号</b><span class="fn">listUnitRooms(unitId, includeFeatures) · getRoom · updateRoom</span><i><code>includeFeatures</code> 受 <code>room_feature.read</code> 控制</i></div>
+      <div class="node"><b>物业费年度 / 特征</b><span class="fn">list/updateRoomPropertyFeeYears · list/updateRoomFeatures</span><i>年度应收标准；八项识别标注</i></div>
+      <div class="node"><b>主体（业主 / 租户）</b><span class="fn">list/bind/update/unbindRoomSubject · get/search/updateSubject</span><i>身份来自关系表，不落在户号上</i></div>
+      <div class="node"><b>车辆</b><span class="fn">list/search/bind/unbindRoomVehicle</span><i>户号车辆绑定</i></div>
+    </div>
+  </div>
+</div>
+<div class="note now"><b>路由事实：</b>楼栋 Tab = <code>pages/building/index</code>；户号相关六页在 <code>pages/building-extra</code> 分包（户号详情、业主、物业费、租户、设置、水电费）。</div>
+</section>
+
+<section id="role">
+<h2>2 · 角色与权限矩阵（现状口径）</h2>
+<h3>2.1 三分支：同一页面，三种世界</h3>
+<table>
+<tr><th>角色</th><th>看到什么</th><th>能做什么</th><th>写入口</th></tr>
+<tr><td><b>访客</b>（未登录）</td><td>品牌 header「小区管家」+ <code>building-guest</code>「暂无楼栋数据」</td><td>只有微信登录按钮</td><td>无</td></tr>
+<tr><td><b>住户</b></td><td>「已核验房屋 N / 关联身份 姓名」汇总卡 + 房屋清单只读列表（楼栋·单元·户号 + meta +「已核验」+ 关系）</td><td>只能看：无芯片、无楼栋详情入口、无写按钮</td><td>无</td></tr>
+<tr><td><b>物业人员</b></td><td>完整工作台（小区上下文、楼栋下拉、指标、网格、详情、工作台）</td><td>由权限位逐个放开</td><td>按权限位</td></tr>
+</table>
+
+<h3>2.2 权限位 → 实际消费点</h3>
+<table>
+<tr><th>权限位</th><th>消费点（现状，逐个核实）</th></tr>
+<tr><td><code>building.write</code></td><td>首页「新增」、单元区「+ 户号」、楼栋详情「编辑名称」与状态动作、户号详情编辑、快捷层各卡「+ 新增」</td></tr>
+<tr><td><code>building.delete</code></td><td>详情页「删除楼栋」（在 <code>building.write</code> 之上<b>再过滤</b>）</td></tr>
+<tr><td><code>property_fee.record</code></td><td>物业费批量生成工作台可提交；户号账单区可登记 / 作废 / 冲正</td></tr>
+<tr><td><code>utility_fee.write</code></td><td>两个水电工作台可提交；户号水电区可出账 / 更正</td></tr>
+<tr><td><code>room_feature.read / write</code></td><td>详情页户格是否带居住特征摘要（<code>listUnitRooms</code> 的 <code>includeFeatures</code>）</td></tr>
+</table>
+<div class="note now"><b>无权限时的表现（现状）：</b>写按钮不渲染或整行降级隐藏；工作台可看预检结果但提交按钮禁用；户号详情只读并显示脚注。<b>后端是 RBAC 唯一权威</b>，前端隐藏按钮不代替鉴权。</div>
+<div class="note"><b>完善（权限位本身不改）：</b>① 无 <code>building.write</code> 时首页「+ 户号」直接不渲染，而不是点了弹 toast；② 所有工作台在楼栋非 <code>active</code> 时统一给一条「楼栋未启用，暂不能登记」的内联说明（当前只有部分工作台处理了状态）。</div>
+</section>
+
+<section id="nav">
+<h2>3 · 全局导航流图</h2>
+<p class="lede">一张图看清「从哪进、到哪去、谁在中间」。虚线红框 = 现状缺陷位置。</p>
+<div class="arch">
+  <div class="layer"><div class="lt"><span class="k">入口</span> 底部 Tab「楼栋」→ <code>pages/building/index</code></div>
+    <div class="nodes">
+      <div class="node"><b>分支判定</b><span class="fn">路由守卫 + useProtectedPage</span><i>未登录→访客；已核验房屋→住户；物业→完整工作台</i></div>
+      <div class="node"><b>小区上下文</b><span class="fn">community-dropdown / community-panel</span><i>切换 / 新增 / 编辑 / 管理（链路二）</i></div>
+      <div class="node"><b>楼栋选择 + 三项指标</b><span class="fn">building-dropdown · building-summary ×3</span><i>入住率 / 收缴率 / 出租率（链路三）</i></div>
+      <div class="node"><b>户号网格</b><span class="fn">unit-section · outer-room-grid</span><i>单元过滤 + 楼层行 + 户格（链路四）</i></div>
+    </div>
+  </div>
+  <div class="arrow">▼ 点户格</div>
+  <div class="layer"><div class="lt"><span class="k">弹层</span> 户号快捷层 <code>RoomQuickSheet</code>（链路五）</div>
+    <div class="nodes">
+      <div class="node"><b>业主卡</b><i>→ <code>room-owner</code></i></div>
+      <div class="node"><b>物业费卡</b><i>→ <code>room-fee</code>（年度预存，非账单）<span class="tag t-todo">语义偏差</span></i></div>
+      <div class="node"><b>租户卡</b><i>→ <code>room-tenant</code></i></div>
+      <div class="node"><b>水电卡</b><i>→ <code>room-utility</code></i></div>
+      <div class="node"><b>设置行</b><i>→ <code>room-settings</code></i></div>
+      <div class="node"><b>完整详情入口</b><i>→ <code>building-extra/room</code></i></div>
+    </div>
+  </div>
+  <div class="arrow">▼ 首页「楼栋详情」行（住户首页与功能预览不显示）</div>
+  <div class="layer"><div class="lt"><span class="k">页面</span> 楼栋详情 <code>building-extra/detail?building_id=</code>（链路六）</div>
+    <div class="nodes">
+      <div class="node"><b>摘要</b><span class="fn">detail-summary__status / __metrics</span><i>状态 pill + 版本 N；单元数、户号数、楼层范围</i></div>
+      <div class="node"><b>入口一：物业费批量生成</b><i>→ BuildingBillingWorkbench（链路八）</i></div>
+      <div class="node"><b>入口二：「批量抄表」</b><i>→ 实际渲染 BuildingUtility<b>Meter</b>Workbench = 表计初始化 <span class="tag t-bug">接反</span></i></div>
+      <div class="node"><b>入口三：「表计初始化」</b><i>→ 实际渲染 BuildingUtilityWorkbench = 月度抄表 <span class="tag t-bug">接反</span></i></div>
+      <div class="node"><b>楼栋管理</b><span class="fn">visibleActions · canEditName</span><i>编辑名称 + 状态动作（现状只有删除）</i></div>
+      <div class="node"><b>单元与户号</b><span class="fn">unit-tabs · room-grid</span><i>户格两行事实：业主 / YYYY物业费</i></div>
+    </div>
+  </div>
+  <div class="cross"><b>REVIEW-20260925-001（open）：</b>详情页后两个入口与组件内容仍接反——点「批量抄表」打开的是表计初始化，点「表计初始化」打开的是抄表。P0 修法：对调 <code>meter</code> / <code>utility</code> 分支组件（或改入口参数），并对齐组件命名与标题，改完跑楼栋详情 e2e。</div>
+  <div class="arrow">▼ 点详情页户格 <code>openRoom(room_id)</code></div>
+  <div class="layer"><div class="lt"><span class="k">页面</span> 户号详情 <code>building-extra/room</code>（链路十一）</div>
+    <div class="nodes">
+      <div class="node"><b>属性行 ×5 + picker</b><i>建筑面积 / 客户性质 / 客户类型 / 居住状态 / 备注标签 → 选中即 PATCH</i></div>
+      <div class="node"><b>户号主体区</b><i>关系表；新建 / 绑定 / 调整 / 解除 → <code>room-owner</code> 系</i></div>
+      <div class="node"><b>物业费账单区</b><span class="fn">RoomBillingSection</span><i>单户生成、缴费、凭证、冲正、作废</i></div>
+      <div class="node"><b>水电区</b><span class="fn">RoomUtilitiesSection</span><i>表计、最新账单、历史 → <code>room-utility</code></i></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="l1">
+<h2>4 · 链路一：楼栋首页装载</h2>
+<p class="lede"><b>触发：</b>底部 Tab「楼栋」。<code>onShow</code> 等认证恢复完成后才拉数据。</p>
+<div class="flow">
+  <div class="step"><div class="n">1</div><div class="bd"><b>路由守卫 + <code>useProtectedPage</code></b><div class="io"><em>做什么：</em>判断登录态 → <em>得出：</em>未登录走访客分支</div></div></div>
+  <div class="step"><div class="n">2</div><div class="bd"><b>访客分支：<code>brand-header</code> + <code>building-guest</code></b><div class="io"><em>显示：</em>品牌「小区管家」+ 标题「暂无楼栋数据」+ 微信登录按钮</div></div></div>
+  <div class="step"><div class="n">3</div><div class="bd"><b>住户分支：拉 <code>residentDashboard</code></b><div class="io"><em>显示：</em>「已核验房屋 N / 关联身份 姓名」汇总卡 + 提示条 + 房屋清单（每行 楼栋·单元·户号 + meta，右侧「已核验」+ 关系）</div></div></div>
+  <div class="step"><div class="n">4</div><div class="bd"><b>物业分支：<code>loadCommunityContext()</code> + <code>listBuildings</code></b><div class="io"><em>输入：</em>当前租户 → <em>得出：</em>可用小区列表、楼栋游标列表 → <em>显示：</em>小区上下文、楼栋下拉、首栋自动选中</div></div></div>
+  <div class="step"><div class="n">5</div><div class="bd"><b>选中楼栋后拉整栋户号 <code>selectedRooms</code></b><div class="io"><em>得出：</em>含单元分组 <code>unitRooms</code> → <em>显示：</em>户号网格、三项指标、图例</div></div></div>
+</div>
+<div class="note now"><b>现状：</b>① 首次使用（没有任何小区）走 <code>CommunitySetupFlow</code> / 工作台标题「创建你的第一个小区」，不把空列表当「没有楼栋」；② <code>onShow</code> 始终等认证恢复后再拉楼栋列表，避免旧 token 数据闪现。</div>
+<div class="note"><b>完善：</b>① 首页缺统一下拉刷新（<code>onPullDownRefresh</code>），楼栋列表和户号只能靠切芯片重载；② 访客分支除登录外可补「功能预览」入口（<code>previewMode</code> 已支持只读演示，但访客页没有入口）。</div>
+</section>
+
+<section id="l2">
+<h2>5 · 链路二：小区上下文（切换 / 新增 / 编辑 / 管理）</h2>
+<table>
+<tr><th>操作</th><th>组件</th><th>做什么（输入）</th><th>得出 / 显示</th></tr>
+<tr><td>切换小区</td><td><code>community-dropdown</code>（trigger + panel + option）</td><td>点开列出当前租户全部可用小区；option 显示名称 +「当前 / N 项权限」</td><td>选中后写 <code>scopeStore</code>，重载楼栋与户号、KPI</td></tr>
+<tr><td>上下文摘要</td><td><code>community-context__meta</code></td><td>读当前 scope</td><td>副行「N 个可用小区 · M 栋」</td></tr>
+<tr><td>新增小区</td><td><code>community-actbar</code>「新增小区」→ <code>community-panel</code>(create)</td><td>名称必填；高级折叠（城市 / 地址 / 时区 / 原因）</td><td><code>submit-community</code> 提交后刷新可用小区并切换</td></tr>
+<tr><td>编辑小区</td><td>同面板 edit 模式</td><td>回填当前小区资料</td><td>PATCH 后刷新</td></tr>
+<tr><td>小区管理</td><td><code>community-panel</code>(manager)</td><td>行式列表：名称 + 状态（启用/停用/归档）+ 保护原因；动作 编辑 / 启用 / 停用 / 删除（danger 独立行）</td><td>停用前需切换小区；有业务数据或组织引用时删除被保护原因挡住</td></tr>
+<tr><td>风险确认</td><td><code>community-risk</code> + <code>confirm-community-risk</code></td><td>删除 / 停用二次确认</td><td>确认后执行并刷新</td></tr>
+</table>
+<div class="note now"><b>现状：</b>入口整组受 <code>canManageCommunities &amp;&amp; !previewMode</code> 控制；<code>community-management-row</code> 把危险操作（删除）独立成 danger 行；功能预览模式下上下文可见但动作置灰 / 提示只读。</div>
+<div class="note"><b>完善：</b>① 小区管理「停用」缺原因输入（与楼栋删除同因：状态机要求原因，前端没收集）；② 小区下拉项只显示「N 项权限」，建议加每小区楼栋数，帮助多小区物业快速识别。</div>
+</section>
+
+<section id="l3">
+<h2>6 · 链路三：楼栋选择与三项指标</h2>
+<table>
+<tr><th>步骤</th><th>组件</th><th>做什么</th><th>得出 / 显示</th></tr>
+<tr><td>选楼栋</td><td><code>building-dropdown</code></td><td>trigger 显示楼栋名 + N 户；panel 列出全部楼栋，option 显示「当前 / N 户」；单击只切换，<b>无长按删除</b></td><td>重置单元选择 → 拉整栋户号</td></tr>
+<tr><td>新增楼栋</td><td><code>building-stage__actions</code>「＋ 新增」（<code>open-building-create</code>，需 <code>building.write</code>）</td><td>打开 <code>BuildingCreateSheet</code></td><td>走链路七</td></tr>
+<tr><td>楼栋详情入口</td><td><code>building-detail-entry</code>（<code>open-building-detail</code>）</td><td>跳 <code>building-extra/detail</code>；住户首页与功能预览<b>不显示</b></td><td>副文案「单元与户号 · 抄表 · 账单生成」</td></tr>
+<tr><td>三项指标</td><td><code>building-summary</code> × 3（<code>roomMetrics</code>）</td><td>分母 = 整栋户号数（<code>selectedRooms</code>，<b>不随单元筛选变化</b>）</td><td>百分比 + 分子/分母 + 进度条；无数据显示「—」；为 0 时弱化</td></tr>
+<tr><td>空态</td><td><code>building-empty-hint</code></td><td>无楼栋时</td><td>「当前小区还没有楼栋 / 点上方『+ 新增』创建第一栋楼…」</td></tr>
+</table>
+<h3>三项指标口径（现状 vs 建议）</h3>
+<table>
+<tr><th>指标</th><th>现状分子</th><th>现状分母</th><th>缺口</th><th>完善建议</th></tr>
+<tr><td>入住率</td><td><code>living_status === "long_stay"</code>（只算长住）</td><td>整栋户号数</td><td>度假不算</td><td>长住 + 度假</td></tr>
+<tr><td>收缴率</td><td><code>billing_status === "paid"</code>（只算已缴）</td><td>整栋户号数</td><td>部分缴、逾期都不算分子</td><td>已缴 / 已出账（与统计模块对齐）</td></tr>
+<tr><td>出租率</td><td><code>rented</code></td><td>整栋户号数</td><td>是否含待租未定</td><td>已租（或 已租+待租，<b>需拍板</b>）</td></tr>
+</table>
+<div class="note bad"><b>现状·口径缺口：</b>统计模块的物业费卡口径是「已出账 / 已缴 / 未缴 / 逾期」聚合，与首页三项指标口径不一致 —— 用户在首页和统计页会看到不同数字。</div>
+<div class="note"><b>完善：</b>① 明确首页口径并写进 <code>01</code> 文档；② 指标卡加「口径说明」点击弹出一句解释，避免口头解释。</div>
+</section>
+
+<section id="l4">
+<h2>7 · 链路四：户号网格浏览（首页）</h2>
+<table>
+<tr><th>步骤</th><th>组件</th><th>做什么</th><th>得出 / 显示</th></tr>
+<tr><td>单元区</td><td><code>unit-section</code>（标题「单元与户号 · N 个单元」+「+ 户号」+ <code>unit-dropdown</code>）</td><td>下拉选择单元 → <code>displayedRooms</code> 切换成该单元户号；未选时铺整栋</td><td>网格随单元过滤；<b>指标不随动</b>（仍整栋）</td></tr>
+<tr><td>+ 户号</td><td><code>unit-section__add</code>（<code>building.write</code>）</td><td><code>openAddRoom()</code></td><td><span class="tag t-bug">死路</span> 现状只弹 toast「补建户号暂未开放，可先用批量导入」</td></tr>
+<tr><td>状态行</td><td><code>outer-rooms-state</code></td><td>loading「正在加载户号…」；empty 显示 <code>roomsEmptyText</code></td><td>有单元下拉时「当前单元暂无户号」，否则「当前楼栋暂无户号」</td></tr>
+<tr><td>图例</td><td><code>outer-room-legend</code></td><td>居住状态色卡（默认前 4 项 +「全部 N 项」展开）</td><td>纯视觉，<b>不可筛选</b>；右侧提示「点击房间查看详情」</td></tr>
+<tr><td>网格</td><td><code>outer-room-grid</code>（楼层行 <code>XF</code> + <code>outer-room-cell</code>）</td><td>单元格 <code>role="button"</code>；底色 = 居住状态色（逾期强制浅红底）</td><td>房号 + 客户类型字母角标（A–D）+ 识别标注分色小标（售/孩/宠/老/残/车/党/保，草稿未保存时用 pending 覆盖）；点格开快捷层</td></tr>
+<tr><td>引导条</td><td><code>awaitingBatchRegistration</code> 条</td><td>整栋全部「未登记」且无已缴时显示</td><td>引导去批量登记</td></tr>
+<tr><td>分页</td><td><code>building-load-more</code></td><td><code>listBuildings</code> 游标 <code>hasMore</code></td><td>加载更多楼栋</td></tr>
+</table>
+<div class="note cf"><b>现状·冲突 REVIEW-20260926-001：</b>2026-09-25 结论是「首页不列出单元，整栋铺开」；但当前源码首页有 <code>unit-dropdown</code> 且选择后网格只显示该单元（<code>displayedRooms</code>）。这是服务器同步版本与口头决定的冲突，<b>需拍板</b>：保留单元下拉（现状）还是恢复整栋铺开。</div>
+<div class="note bad"><b>现状·缺口：</b>验收要求每格能读出「业主：已登记/未登记」和「YYYY物业费：状态」两行文字；详情页户格已有这两行，<b>首页户格只有颜色 + 角标 + 标注</b> —— 颜色不能代替文字（色弱 / 截图汇报都读不出来）。</div>
+<div class="note"><b>完善：</b>① 首页户格补两行小字（业主 / 物业费），与详情页同款 label；② 图例改为只显示本栋实际出现的状态 + 各状态数量；③ 识别标注小标加 <code>aria-label</code> 全称（现在只有单字 glyph，读屏不可读）；④ 户号 &gt; 300 时考虑按楼层折叠（仅建议，不实现）。</div>
+</section>
+
+<section id="l5">
+<h2>8 · 链路五：户号快捷层 <code>RoomQuickSheet</code></h2>
+<p class="lede"><b>触发：</b>首页点任意户号格 → <code>openRoomSheet(roomId)</code> → <code>load()</code> 调 <code>getRoom</code>（含主体、费年、表计摘要）。打开时 <code>page-meta</code> 禁止背景滚动（<code>room-sheet-open</code> 锁 body）。</p>
+<div class="arch">
+  <div class="layer"><div class="lt"><span class="k">头部</span> <code>room-quick-sheet__header</code> / <code>room-sheet-identity</code></div>
+    <div class="nodes"><div class="node"><b>身份行</b><i>「楼栋 · 户号」同一行 + 居住状态彩点 chip；meta 行 = 楼层 · 面积 · 小区；右上关闭（点背景或 ×）</i></div></div>
+  </div>
+  <div class="arrow">▼ 四卡 2×2 网格（无数据卡显示暖橙「+ 新增」）</div>
+  <div class="layer"><div class="lt"><span class="k">四卡</span> 摘要 + 跳转</div>
+    <div class="nodes">
+      <div class="node"><b>业主卡</b><span class="fn">room-sheet-add-owner</span><i>有业主 → 姓名 + 电话摘要（<code>subjectCard</code>）；无 → 写权限「+ 新增」/ 只读「查看」 → 跳 <code>room-owner</code></i></div>
+      <div class="node"><b>物业费卡</b><span class="fn">room-sheet-add-fee</span><i>当年物业费摘要 <code>feeSummary</code>；有值时副文案「点击查看账单」 → 跳 <code>room-fee</code>（年度预存页）<span class="tag t-todo">语义偏差</span></i></div>
+      <div class="node"><b>租户卡</b><span class="fn">room-sheet-add-tenant</span><i>同业主卡逻辑 → 跳 <code>room-tenant</code></i></div>
+      <div class="node"><b>水电卡</b><span class="fn">room-sheet-add-utility</span><i>水电摘要 <code>utilitySummary</code>；副文案「点击填写读数」 → 跳 <code>room-utility</code></i></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="layer"><div class="lt"><span class="k">底部</span> 设置 + 完整详情</div>
+    <div class="nodes">
+      <div class="node"><b>设置行</b><span class="fn">room-sheet-settings</span><i>「户号设置 · 居住状态 · 彩色标签 · 备注」 → 跳 <code>room-settings</code></i></div>
+      <div class="node"><b>完整详情入口</b><span class="fn">room-quick-sheet__entry</span><i>「查看户号完整详情」 → 跳 <code>building-extra/room</code></i></div>
+    </div>
+  </div>
+</div>
+<div class="note now"><b>现状：</b>四卡是 2×2 网格；弹层底边贴住底部 Tab；无数据卡显示暖橙「+ 新增」。</div>
+<div class="note"><b>完善：</b>① 物业费卡「点击查看账单」目前落在年度预存页而不是账单区（账单在户号详情页内）—— 建议副文案改「点击管理年度标准」，或给快捷层加账单摘要跳转到户号详情账单区锚点；② <code>getRoom</code> 失败时现状是整层空态，建议加「重新加载」动作。</div>
+</section>
+
+<section id="l6">
+<h2>9 · 链路六：楼栋详情 <code>building-extra/detail</code></h2>
+<p class="lede"><b>触发：</b>首页「楼栋详情」行 → <code>building-extra/detail/index?building_id=</code>。</p>
+
+<h3>9.1 摘要</h3>
+<table>
+<tr><th>组件</th><th>显示</th></tr>
+<tr><td><code>detail-summary__status</code></td><td>状态 pill（草稿 / 使用中 / 停用 / 归档 配色）+「版本 N」</td></tr>
+<tr><td><code>detail-summary__metrics</code></td><td>单元数、户号数、楼层范围（<code>start_floor</code>–<code>highest_floor</code>）</td></tr>
+</table>
+
+<h3>9.2 三个管理工作台入口 <span class="tag t-bug">现状接反</span></h3>
+<table>
+<tr><th>入口文案</th><th><code>toggleWorkbench</code> 参数</th><th>实际渲染组件</th><th>组件页面标题</th><th>结论</th></tr>
+<tr><td>物业费批量生成</td><td><code>billing</code></td><td><code>BuildingBillingWorkbench</code></td><td>物业费账单</td><td><span class="tag t-ok">正确</span></td></tr>
+<tr><td>批量抄表</td><td><code>meter</code></td><td><code>BuildingUtilityMeterWorkbench</code></td><td><b>单元表计初始化</b></td><td><span class="tag t-bug">接反</span></td></tr>
+<tr><td>表计初始化</td><td><code>utility</code></td><td><code>BuildingUtilityWorkbench</code></td><td><b>月度水电抄表</b></td><td><span class="tag t-bug">接反</span></td></tr>
+</table>
+<div class="cross"><b>P0 修法：</b>把 <code>meter</code> / <code>utility</code> 两个分支的组件对调（或改入口点击参数），并顺带把组件名与标题对齐；改完跑楼栋详情 e2e。<code>REVIEW-20260925-001</code> 今日复核仍 open。</div>
+
+<h3>9.3 楼栋管理</h3>
+<table>
+<tr><th>组件</th><th>做什么</th><th>得出</th></tr>
+<tr><td>「编辑名称」</td><td><code>canEditName = building.write &amp;&amp; status==="active"</code> → 跳 <code>create/index?building_id=</code>（名称可改，生成规则只读）</td><td>PATCH <code>updateBuilding</code> 后返回</td></tr>
+<tr><td>动作行</td><td><code>visibleActions</code> = <code>building.write</code> 过滤 <code>availableBuildingActions(status)</code>；<code>ACTIONS_BY_STATUS</code> 现状只有 <code>active → ["delete"]</code>，再叠 <code>building.delete</code></td><td>现状只有「删除楼栋」一个红色按钮</td></tr>
+<tr><td>删除确认</td><td><code>showModal</code>「删除后楼栋、单元和户号结构不可恢复」，<b>没有原因输入框</b></td><td><code>deleteBuilding(id, { version })</code> → toast「楼栋已删除」→ 回首页 Tab</td></tr>
+<tr><td>错误</td><td><code>AppNotice</code>「操作未完成」</td><td>显示 API 错误消息</td></tr>
+</table>
+<div class="cross"><b>现状·缺陷 REVIEW-20260925-002（open）：</b>状态机里草稿可启用、使用中可停用、停用可恢复/归档、归档可由负责人恢复，页面<b>一个都没有</b>；删除也没收集原因（<code>05</code> 接口与状态机要求原因）。</div>
+<div class="note"><b>完善·P0：</b>① 按 <code>03-业务状态机.md</code> 展开 <code>ACTIONS_BY_STATUS</code>：草稿 → 启用 / 物理删除（无业务历史时）；使用中 → 停用；停用 → 恢复 / 归档；归档 → 恢复（负责人）。② 停用 / 归档 / 删除统一用带原因输入的页内确认表单替换 <code>showModal</code>（原因必填，长度限制与后端一致）。③ 服务端先决：确认这些动作的接口路径与字段在 OpenAPI 里都存在，缺的先补后端再接。</div>
+
+<h3>9.4 单元与户号</h3>
+<table>
+<tr><th>组件</th><th>做什么</th><th>显示</th></tr>
+<tr><td><code>unit-tabs</code>（横向滚动）</td><td>单元 tab：名称 +「N 户」，点选调 <code>loadRooms(unit_id)</code></td><td>选中高亮</td></tr>
+<tr><td><code>rooms-state</code>（AppStatePanel）</td><td>loading / empty / error 三态</td><td>「正在加载真实户号」/「当前单元没有户号」/「户号加载失败」+ 重新加载</td></tr>
+<tr><td><code>room-grid</code> 单元格</td><td>按钮 → <code>openRoom(room_id)</code> 跳户号详情</td><td>房号 + <b>业主：已登记/未登记</b>（分色）+ <b>YYYY物业费：未建账/待缴/部分缴/逾期/已缴</b>（分色）+ 居住特征摘要（<code>feature_summary</code> +「+N」）</td></tr>
+</table>
+<div class="note now"><b>现状：</b>工作台提交成功后 <code>refreshVisibleBillingStatus</code> 会重拉当前单元户号，物业费状态即时刷新。</div>
+<div class="note"><b>完善：</b>① 单元 tab 无横滑提示（&gt;3 个单元时），建议右缘渐隐；② 户格特征摘要依赖 <code>room_feature.read</code>，无权限时整行消失是对的，但建议保留「N 项特征」的无权限占位，避免同楼两账号看到的格子高差过大。</div>
+</section>
+
+<section id="l7">
+<h2>10 · 链路七：新建 / 编辑楼栋（Generation V2）</h2>
+<p class="lede"><b>触发：</b>首页「＋ 新增」→ 页内 <code>BuildingCreateSheet</code>（完整向导塞进底部弹层）；详情页「编辑名称」→ 整页 <code>create/index</code>（编辑模式）。</p>
+<div class="flow">
+  <div class="step"><div class="n">1</div><div class="bd"><b>填结构 · <code>useBuildingWizard</code> 基础页</b><div class="io"><em>输入：</em>小区（默认当前）、楼栋名称（≤50 字）、每层户数、楼层范围 → <em>得出：</em>规则对象</div></div></div>
+  <div class="step"><div class="n">2</div><div class="bd"><b>高级（可选）· <code>wizard-model.ts</code> 高级页</b><div class="io"><em>输入：</em>单元差异（单元数与每单元默认）、跳过楼层、地下层、0 户用途层（避难层 / 设备层）、明确房号 → <em>得出：</em>规则树</div></div></div>
+  <div class="step"><div class="n">3</div><div class="bd"><b>预检 · <code>previewBuilding</code> → <code>POST /buildings/actions/preview</code></b><div class="io"><em>得出：</em>服务端按规则生成结构预览 + <code>preview_fingerprint</code> → <em>显示：</em>单元 / 楼层 / 户号数、异常楼层说明</div></div></div>
+  <div class="step"><div class="n">4</div><div class="bd"><b>创建 · <code>createBuilding</code> → <code>POST /buildings</code>（同一指纹 + <code>Idempotency-Key</code>）</b><div class="io"><em>得出：</em>草稿楼栋 + 单元 + 楼层 + 户号；<b>规则一变旧指纹作废，必须重新预检</b></div></div></div>
+  <div class="step"><div class="n">5</div><div class="bd"><b>收尾 · <code>buildingListFocusAfterSave</code></b><div class="io"><em>得出：</em>回首页并<b>选中刚创建的楼栋</b>，重载列表、定位新楼 → 立即可见</div></div></div>
+  <div class="step"><div class="n">E</div><div class="bd"><b>编辑模式 · <code>create/index?building_id=</code></b><div class="io"><em>输入：</em>只改名称，生成规则只读展示 → <em>得出：</em>PATCH <code>updateBuilding</code></div></div></div>
+</div>
+<div class="note now"><b>现状·规则优先级：</b>全楼默认 → 单元默认 → 全楼特殊楼层 → 单元特殊楼层；无户楼层写楼层事实，<b>不造虚户号</b>。</div>
+<div class="note"><b>完善：</b>① 高级规则在小弹层里局促，建议「需要高级规则时引导切到整页向导」（弹层里加「更多设置」跳转）；② 预检结果目前没有「将创建 N 单元 / N 楼层 / N 户」的分项计数卡，建议补齐再确认；③ 编辑模式若楼栋已有业务数据导致名称也改不了（后端保护），前端要把服务端原因显示出来而不是通用报错。</div>
+</section>
+
+<section id="l8">
+<h2>11 · 链路八：物业费批量生成工作台 <code>BuildingBillingWorkbench</code></h2>
+<p class="lede"><b>触发：</b>详情页「物业费批量生成」展开。<b>提交前置（三者齐）：</b><code>property_fee.record</code> + 楼栋 <code>active</code> + 小区业务年已同步。</p>
+<div class="flow">
+  <div class="step"><div class="n">1</div><div class="bd"><b>选范围 · <code>scope-selector</code> 横滑胶囊</b><div class="io"><em>输入：</em>「整栋」（汇总各单元户数）或某个单元 → <em>得出：</em><code>draft.scopeKey</code></div></div></div>
+  <div class="step"><div class="n">2</div><div class="bd"><b>填账期与价格 · <code>billing-workbench__field-grid</code></b><div class="io"><em>输入：</em>年度、单价 / 固定金额、减免等（按 <code>GeneratePropertyBillsInput</code>） → <em>得出：</em>草稿</div></div></div>
+  <div class="step"><div class="n">3</div><div class="bd"><b>预检 · <code>runPreview()</code> → <code>previewPropertyBills</code></b><div class="io"><em>得出：</em>目标户数 / 可生成 / 已有账单 / 缺面积计数、<code>can_generate</code>、预计应收 → <em>显示：</em><code>preview-result</code> 指标行 +「预计应收 ¥X」+ <code>issue-list</code>（哪些户被跳过、原因，超出截断提示）</div></div></div>
+  <div class="step"><div class="n">4</div><div class="bd"><b>确认 · <code>confirmGenerate()</code></b><div class="io"><em>显示：</em>「账期…；范围…。将直接生成账单，预计应收…」→ 确认后 <code>generatePropertyBills</code></div></div></div>
+  <div class="step"><div class="n">5</div><div class="bd"><b>结果 · <code>completed-result</code></b><div class="io"><em>显示：</em>「生成完成 N 张」+ 说明 + 动作；<code>@completed</code> → 详情页重拉当前单元户号（物业费状态即时更新）</div></div></div>
+</div>
+<div class="note now"><b>现状：</b>预检有 <code>existing_bill</code> / <code>missing_area</code> 两类阻断，<b>不能带病生成</b>。</div>
+<div class="note"><b>完善：</b>① 结果卡建议加「查看账单」跳转（现在只能自己去户号里看）；② 年度默认值跟随 <code>scopeStore.businessYear</code>，建议在字段下加一行「按小区业务年 2026 出账」；③ 大楼（&gt;500 户）预检耗时无进度提示，建议 loading 文案说明「正在逐户核对」。</div>
+</section>
+
+<section id="l9">
+<h2>12 · 链路九：批量抄表工作台 <code>BuildingUtilityWorkbench</code>（页面标题「月度水电抄表」）</h2>
+<p class="lede"><b>触发：</b>详情页「表计初始化」入口（<span class="tag t-bug">接反</span>，见 9.2）。<b>权限：</b><code>utility_fee.write</code> + 楼栋 <code>active</code>。</p>
+<div class="flow">
+  <div class="step"><div class="n">1</div><div class="bd"><b>选单元 + 表类 · <code>unit-selector</code> + <code>utility-switch</code>（水 / 电）</b><div class="io"><em>得出：</em>圈定批次范围（草稿）</div></div></div>
+  <div class="step"><div class="n">2</div><div class="bd"><b>填账期 · <code>utility-workbench__field-grid</code></b><div class="io"><em>输入：</em>年度 + 月份</div></div></div>
+  <div class="step"><div class="n">3</div><div class="bd"><b>预检 · 预览可录入户</b><div class="io"><em>筛选：</em>单元内 ≤200 户、有有效表计、当期未出账的户；逐户带<b>上期读数</b> → <em>显示：</em><code>reading-sheet</code> 进度（可录入 N / 总 M）+ 指标 + <code>reading-list</code></div></div></div>
+  <div class="step"><div class="n">4</div><div class="bd"><b>逐户录数 · <code>reading-row__input</code></b><div class="io"><em>输入：</em>每行本期读数；行级校验 <code>rowErrors</code>（小于上期等）→ <em>得出：</em>合法行进入提交集</div></div></div>
+  <div class="step"><div class="n">5</div><div class="bd"><b>提交 · <code>reading-sheet__submit</code>「创建并生效 N 条」</b><div class="io"><em>显示：</em>确认框「将在一个事务中创建并生效 N 条记录…」→ 一次事务创建并发布 → <code>completed-result</code>「批量抄表已生效」</div></div></div>
+  <div class="step"><div class="n">6</div><div class="bd"><b>跳读 · <code>@continue-reading</code></b><div class="io"><em>得出：</em>表计初始化工作台完成后可带 <code>unitId + utilityType</code> 直接跳入抄表，减少重复选择</div></div></div>
+</div>
+<div class="cross"><b>现状·冲突（P0，需拍板二选一）：</b><code>03-业务状态机.md</code> 规定水电「先草稿 → 再计算 → 再发布」三步；当前实现把创建+发布合成一步，按钮文案「创建并生效」把草稿说成已生效。上轮结论：<b>不能把接反 / 越步骤的实现当成需求</b>。<br>
+<b>方案 A</b>：改实现对齐状态机 —— 提交改为「保存草稿 N 条」，完成后提供「计算」「发布」两个后续动作（工作台内或户号水电页完成）。<br>
+<b>方案 B</b>：改状态机文档承认「小批量一步生效」，但必须写清回滚方式。<b>上轮文档倾向 A。</b></div>
+<div class="note"><b>完善·P1：</b>① 行级校验错误目前只标红当前行，建议汇总「N 行不合法，请修正后再提交」；② 断网 / 部分失败时事务保证全部回滚是对的，结果卡应显示失败原因明细。</div>
+</section>
+
+<section id="l10">
+<h2>13 · 链路十：表计初始化工作台 <code>BuildingUtilityMeterWorkbench</code>（页面标题「单元表计初始化」）</h2>
+<p class="lede"><b>触发：</b>详情页「批量抄表」入口（<span class="tag t-bug">接反</span>）。<b>权限：</b><code>utility_fee.write</code> + 楼栋 <code>active</code>。</p>
+<div class="flow">
+  <div class="step"><div class="n">1</div><div class="bd"><b>选单元 + 表类 · <code>unit-selector</code> + <code>meter-switch</code></b><div class="io"><em>得出：</em>圈定范围（草稿）</div></div></div>
+  <div class="step"><div class="n">2</div><div class="bd"><b>填安装信息 · <code>meter-workbench__scope-row</code> + 日期字段</b><div class="io"><em>输入：</em>安装日期、初始读数</div></div></div>
+  <div class="step"><div class="n">3</div><div class="bd"><b>预检 · 预览缺表户</b><div class="io"><em>得出：</em>该单元该表类<b>没有有效表计</b>的户 → <em>显示：</em><code>meter-sheet</code> 缺表户数 + 户号列表</div></div></div>
+  <div class="step"><div class="n">4</div><div class="bd"><b>提交 · 批量登记</b><div class="io"><em>得出：</em>已填户号在一个事务里创建有效表计；<b>已有表计不覆盖</b> → 完成态 + <code>@completed</code>；并提供「继续抄表」带参跳转（链路九第 6 步）</div></div></div>
+</div>
+<div class="note now"><b>现状：</b>表计类型三选一（业主表 / 手工表、固定水厂表、物业自用表）在户号水电页维护，工作台批量初始化只用<b>默认类型</b>。</div>
+<div class="note"><b>完善：</b>① 批量初始化支持选择默认表计类型（现在批量建的表后续要逐户改类型）；② 完成结果卡显示「成功 N 户 / 跳过 M 户（已有表计）」明细。</div>
+</section>
+
+<section id="l11">
+<h2>14 · 链路十一：户号详情页 <code>building-extra/room/index</code></h2>
+<p class="lede"><b>触发：</b>详情页户格、快捷层「查看户号完整详情」。页面 = 属性卡 + 主体区 + 物业费账单区（<code>RoomBillingSection</code>）+ 水电区（<code>RoomUtilitiesSection</code>）。</p>
+<table>
+<tr><th>区块</th><th>交互</th><th>得出 / 显示</th></tr>
+<tr><td>hero</td><td>只读</td><td>居住状态 tag + 楼层 / 面积 meta</td></tr>
+<tr><td>属性行 ×5<br>（建筑面积 / 客户性质 / 客户类型 / 居住状态 / 备注标签）</td><td>有 <code>building.write</code> 时整行可点 → 底部 <code>picker-sheet</code>（选项带圆点 / 色块徽章 + 标题 + 说明 + 选中勾）</td><td>选中即 <code>updateRoom</code> <b>立即 PATCH</b>，不需要保存按钮；无权限置灰显示「未设置」</td></tr>
+<tr><td>编辑户号资料</td><td>底部主按钮（<code>edit-room-profile</code>）→ <code>room-editor-sheet</code></td><td>基础资料（房号、面积等）+ 户号使用情况表单，保存提交</td></tr>
+<tr><td>户号主体</td><td>主体行整行可点（调整 / 解除保留）；卡头胶囊 + 空态文字链互补（新建 / 绑定）</td><td>主体来自<b>关系表</b>，不在户号上另存身份</td></tr>
+<tr><td>物业费账单区</td><td><code>RoomBillingSection</code>：生成（单户）、登记缴费、凭证、冲正、作废</td><td>账单列表 + 状态；权限 <code>property_fee.record</code></td></tr>
+<tr><td>水电区</td><td><code>RoomUtilitiesSection</code>：表计、最新账单、历史</td><td>权限 <code>utility_fee.write</code></td></tr>
+<tr><td>只读脚注</td><td>无 <code>building.write</code> 时</td><td>「只读」说明</td></tr>
+</table>
+<div class="note now"><b>现状：</b>客户性质 5–1 分对应绿 / 蓝 / 灰 / 橙 / 红圆点，客户类型 A–D 色块；手机号在写权限下 <code>include_sensitive</code> 显示完整，只读显示摘要（国内号去 +86）。</div>
+<div class="note"><b>完善：</b>① 五个属性行的「立即 PATCH」没有失败回滚 UI（picker 关了但保存失败），建议失败时 toast + 行值回滚；② 主体区与账单区之间缺锚点导航，长页面建议加吸顶小节导航（户号页已有 615 行，加水电后更长）。</div>
+</section>
+
+<section id="l12">
+<h2>15 · 链路十二：户号设置页 <code>room-settings</code></h2>
+<table>
+<tr><th>区块</th><th>做什么</th><th>得出</th></tr>
+<tr><td>居住状态分组</td><td>自住（长住 / 度假）、出租（已租 / 待租）、空置（已收楼 / 未收楼）、其他（装修中）、未登记</td><td>单选，保存后<b>首页格底色立即变色</b></td></tr>
+<tr><td>八项识别标注</td><td>党员 / 老人 / 小孩 / 宠物 / 残障 / 低保 / 在售 / 车辆，八色标签即时开关（选中实心浅蓝、未选浅灰）</td><td><code>updateRoomFeatures</code> 持久化，首页格显示分色小标</td></tr>
+<tr><td>标注备注</td><td>跳户号登记页居住特征区，逐项数量与备注</td><td>三态（未登记 / 无 / 有）+ 备注</td></tr>
+<tr><td>备注</td><td>≤300 字</td><td>默认不回传首页格子</td></tr>
+</table>
+<div class="note now"><b>现状：</b>保存走「服务端基线做差异 + <code>Idempotency-Key</code> 幂等」，重开弹层读回保持选中。</div>
+<div class="note"><b>完善：</b>无大缺口；建议设置页顶部显示当前户号「楼栋 · 单元 · 房号」面包屑（现在只有快捷层标题里有上下文，从设置页看不出自己在改哪户）。</div>
+</section>
+
+<section id="l13">
+<h2>16 · 链路十三：业主 / 租户登记页 <code>room-owner</code> / <code>room-tenant</code></h2>
+<table>
+<tr><th>步骤</th><th>做什么</th><th>得出</th></tr>
+<tr><td>进入</td><td>带 <code>action=create</code>（快捷层空卡默认）或无参；无业主时默认新建，已有业主进入自动回填已保存资料（含完整电话），标题变「修改业主信息」</td><td>决定走新建绑定还是 PATCH</td></tr>
+<tr><td>关系行</td><td>业主：主业主 / 共同业主；租户：固定「租户」</td><td><code>relation_type</code></td></tr>
+<tr><td>主体类型胶囊</td><td>个人（姓名 + 1 个手机）/ 企业（企业名称 + 统一社会信用代码）；手机只能输 11 位数字</td><td><code>subjectType</code> 草稿</td></tr>
+<tr><td>绑定已有主体</td><td>搜索 <code>searchSubjects</code> 选择</td><td><code>bindRoomSubject</code></td></tr>
+<tr><td>提交</td><td>新建 → <code>bindRoomSubject</code>；修改 → <code>updateSubject</code>（PATCH 原主体，关系不变）</td><td>返回快捷层 / 详情页刷新摘要</td></tr>
+</table>
+<div class="note now"><b>现状：</b>身份证、车牌、企业类别、是否商业化、行业类型<b>无存储字段，表单不出现</b>（<code>REVIEW-20260923-001/002</code> 结论维持）。</div>
+<div class="note"><b>完善：</b>① 「解除关系」后的确认文案建议写明影响（该户业主摘要将变空、首页格变未登记）；② 企业主体提交后统一社会信用代码只显示校验位掩码的建议（涉敏字段展示规范待定，先登记不做）。</div>
+</section>
+
+<section id="l14">
+<h2>17 · 链路十四：物业费年度预存页 <code>room-fee</code></h2>
+<p class="lede"><b>触发：</b>快捷层「物业费」卡。<b>只管年度应收标准，不管账单</b>（账单在户号详情页 <code>RoomBillingSection</code>；首页格的物业费状态是<b>账单聚合</b>，不是这里的预存）。</p>
+<div class="flow">
+  <div class="step"><div class="n">1</div><div class="bd"><b><code>PeriodPicker</code> 年份模式</b><div class="io"><em>输入：</em>多选年份（今年 / 去年 / 明年 / 近三年 / 全部年份；只高亮对应年份，不把未选业务年点亮）→ <em>得出：</em><code>selectedYears</code></div></div></div>
+  <div class="step"><div class="n">2</div><div class="bd"><b>批量应用 · <code>room-fee-batch-apply</code></b><div class="io"><em>输入：</em>一个金额填到所有选中年 → <em>得出：</em>表单批量填充</div></div></div>
+  <div class="step"><div class="n">3</div><div class="bd"><b>年度卡 × N · <code>room-fee-year-card</code></b><div class="io"><em>输入：</em>每年一个金额（两位小数），已登记年份标记</div></div></div>
+  <div class="step"><div class="n">4</div><div class="bd"><b>保存 · <code>updateRoomPropertyFeeYears</code>（整组 years 提交）</b><div class="io"><em>得出：</em>后续批量生成按这些标准出账</div></div></div>
+</div>
+<div class="note now"><b>现状：</b>金额校验「最多保留两位小数」；空金额 = 该年未设置。</div>
+<div class="note"><b>完善：</b>① 页面顶部缺一句「这里设的是每年应收标准，账单在户号详情生成」的说明（两个概念容易混）；② 年度卡建议显示「该年已生成账单数」，提示标准变更只影响未来账单。</div>
+</section>
+
+<section id="l15">
+<h2>18 · 链路十五：水电费页 <code>room-utility</code>（约 1070 行）</h2>
+<p class="lede"><b>触发：</b>快捷层「水电」卡。水费 / 电费两段，各含：表计胶囊、最新账单、虚线出账入口、历史账单。</p>
+<table>
+<tr><th>操作</th><th>组件 / 服务</th><th>做什么</th><th>规则（现状）</th></tr>
+<tr><td>选账期</td><td>年份 2000–业务年+1，月份 1–12</td><td>圈定出账 / 更正目标月</td><td>选中已有未缴月 → 走<b>更正</b>；已缴须先撤销；晚于最近账单的空月 → <b>新开</b>；跳月不累计以前用量；已有更晚账单的空月不能插入</td></tr>
+<tr><td>出账</td><td><code>createRoomUtilityRecord</code></td><td>表单按表计类型切换（<code>chargeFormForKind</code>）</td><td>业主表 / 手工表 = 本期读数 × 单价（业主表不和上期比较）；固定水厂表 = 直接填金额（用量 1、单价=金额）；物业自用表不向业主出账；<b>金额一律服务端算</b></td></tr>
+<tr><td>更正</td><td><code>correctUtilityRecord</code></td><td>改已出未缴账单的读数 / 金额</td><td>同一账单维度</td></tr>
+<tr><td>作废 / 撤销</td><td><code>voidUtilityRecord</code> / <code>reverseUtilityPayment</code></td><td>作废账单、撤销缴费</td><td>不再要求填原因（请求带固定原因）</td></tr>
+<tr><td>缴费</td><td><code>recordUtilityPayment</code> + 凭证</td><td>登记水费 / 电费缴费</td><td><code>listUtilityPayments</code> 流水</td></tr>
+<tr><td>表计</td><td><code>createRoomUtilityMeter</code>、<code>setUtilityMeterKind</code></td><td>新增表计、改表类型</td><td>新增账单会把所选类型写回在用表计；编辑已有账单只改那张的计费表单；页面暂不提供「修改表计读数」</td></tr>
+</table>
+<div class="note now"><b>现状：</b><code>REVIEW-20260923-003/004/005/006</code>、<code>REVIEW-20260924-001/002</code> 的结论（固定表金额录入、两种电价默认、<code>meter_kind</code> 显示名统一）继续有效。</div>
+<div class="note"><b>完善：</b>① 页面长（水 + 电 + 历史 + 表计），建议顶部加「水费 / 电费」分段锚点；② 出账规则（跳月、插月）建议在出账面板内用一句灰字提示当前选月会走「新开 / 更正」哪种模式，减少物业踩坑。</div>
+</section>
+
+<section id="svc">
+<h2>19 · 服务层函数 → 消费方对照（<code>services/buildings.ts</code>）</h2>
+<table>
+<tr><th>函数</th><th>主要消费方</th><th>用途</th></tr>
+<tr><td><code>listBuildings</code></td><td>首页楼栋下拉、<code>building-load-more</code></td><td>游标分页拉楼栋</td></tr>
+<tr><td><code>previewBuilding</code> / <code>createBuilding</code></td><td><code>BuildingCreateSheet</code>、<code>create/index</code></td><td>Generation V2 预检指纹 → 创建（幂等）</td></tr>
+<tr><td><code>getBuilding</code> / <code>updateBuilding</code></td><td>详情页摘要、编辑名称</td><td>读取 / PATCH 名称</td></tr>
+<tr><td><code>deleteBuilding({version})</code></td><td>详情页删除动作</td><td>乐观锁删除（现状无原因字段）</td></tr>
+<tr><td><code>listUnitRooms(unitId, includeFeatures)</code></td><td>首页网格、详情页 <code>room-grid</code></td><td>按单元拉户号；<code>includeFeatures</code> 受 <code>room_feature.read</code></td></tr>
+<tr><td><code>getRoom</code> / <code>updateRoom</code></td><td>快捷层、户号详情属性行 / 编辑 sheet</td><td>户号详情；选中即 PATCH</td></tr>
+<tr><td><code>list/updateRoomPropertyFeeYears</code></td><td><code>room-fee</code>、快捷层物业费卡</td><td>年度应收标准（非账单）</td></tr>
+<tr><td><code>list/updateRoomFeatures</code></td><td><code>room-settings</code>、网格小标</td><td>八项识别标注（基线差异 + 幂等）</td></tr>
+<tr><td><code>list/bind/update/unbindRoomSubject</code><br><code>get/search/updateSubject</code></td><td><code>room-owner</code> / <code>room-tenant</code>、户号详情主体区</td><td>主体关系（身份不落户号）</td></tr>
+<tr><td><code>list/search/bind/unbindRoomVehicle</code></td><td>户号车辆绑定</td><td>车辆关系</td></tr>
+</table>
+<div class="note now"><b>边界：</b>页面不得直接拼 URL / 硬编码 Mock / 调 <code>wx</code> 专属 API；金额整数分或 <code>Decimal</code>；客户端提交的 <code>tenant_id</code>、<code>community_id</code> 不得直接视为可信作用域。</div>
+</section>
+
+<section id="issues">
+<h2>20 · 现状问题与完善建议总表（12 项）</h2>
+<table>
+<tr><th>#</th><th>级别</th><th>类型</th><th>事项</th><th>现状</th><th>完善方向</th></tr>
+<tr><td>1</td><td><span class="tag p0">P0</span></td><td>缺陷</td><td>详情页「批量抄表 / 表计初始化」入口接反</td><td>仍接反（REVIEW-20260925-001）</td><td>对调 <code>meter</code> / <code>utility</code> 分支 + 对齐组件命名</td></tr>
+<tr><td>2</td><td><span class="tag p0">P0</span></td><td>缺陷</td><td>楼栋状态动作只有「删除楼栋」</td><td><code>ACTIONS_BY_STATUS</code> 仅 <code>active→delete</code>（REVIEW-20260925-002）</td><td>按状态机补启用 / 停用 / 归档 / 恢复；确认接口已存在</td></tr>
+<tr><td>3</td><td><span class="tag p0">P0</span></td><td>缺陷</td><td>删除 / 停用不收集原因</td><td><code>showModal</code> 无输入</td><td>页内确认表单 + 原因必填（停用 / 归档 / 删除）</td></tr>
+<tr><td>4</td><td><span class="tag p0">P0</span></td><td>冲突</td><td>批量抄表「创建并生效」一步发布</td><td>与「草稿→计算→发布」状态机相反</td><td>方案 A 保存草稿 + 发布动作，或方案 B 改状态机（<b>需拍板</b>）</td></tr>
+<tr><td>5</td><td><span class="tag p0">P0</span></td><td>缺口</td><td>首页户格无「业主 / 物业费」文字行</td><td>只有颜色 + 角标 + 标注</td><td>补两行小字，与详情页一致</td></tr>
+<tr><td>6</td><td><span class="tag p1">P1</span></td><td>冲突</td><td>首页单元下拉 vs「首页不单列单元」决定</td><td>代码有 <code>unit-dropdown</code>（REVIEW-20260926-001）</td><td><b>需拍板</b>保留或移除</td></tr>
+<tr><td>7</td><td><span class="tag p1">P1</span></td><td>口径</td><td>首页三项指标口径与统计模块不一致</td><td>入住只算长住、收缴只算已缴</td><td>明确口径写入 <code>01</code>，最好与统计对齐</td></tr>
+<tr><td>8</td><td><span class="tag p1">P1</span></td><td>死路</td><td>「+ 户号」只弹 toast</td><td><code>POST /rooms</code> 未建</td><td>隐藏入口或补后端接口后实现</td></tr>
+<tr><td>9</td><td><span class="tag p1">P1</span></td><td>语义</td><td>快捷层物业费卡落到年度预存页</td><td>「点击查看账单」文案与落点不符</td><td>改文案或加账单锚点</td></tr>
+<tr><td>10</td><td><span class="tag p2">P2</span></td><td>体验</td><td>图例全量 8 色</td><td>不随本栋实际状态过滤</td><td>只显示出现的状态 + 数量</td></tr>
+<tr><td>11</td><td><span class="tag p2">P2</span></td><td>体验</td><td>小区管理停用无原因输入</td><td>直接停用</td><td>与楼栋动作统一补原因</td></tr>
+<tr><td>12</td><td><span class="tag p2">P2</span></td><td>体验</td><td>工作台 / 长页面缺锚点与进度文案</td><td>—</td><td>抄表错误汇总、水电页锚点、预检进度</td></tr>
+</table>
+<div class="note bad"><b>回写文档的前置条件：</b>#1–#4 修复后，才建议回写 <code>01</code> 第 7.1 节导航表、<code>FR-BLD-001</code>、<code>FR-ROOM-001</code>、<code>AC-BLD-004</code> 的旧表述（与上轮结论一致）。</div>
+</section>
+
+<section id="rules">
+<h2>21 · 不因本文改变的规则 · 冲突登记 · 核对位置</h2>
+<h3>21.1 不变规则</h3>
+<div class="grid2">
+  <div class="mini"><b>Generation V2</b>指纹与幂等；规则一变必须重新预检。</div>
+  <div class="mini"><b>权限分工</b><code>building.read/write/delete</code>；删除与居住特征统计默认负责人。</div>
+  <div class="mini"><b>金额</b>整数分 / <code>Decimal</code>；客户端 <code>tenant_id</code>、<code>community_id</code> 不可信。</div>
+  <div class="mini"><b>批量上限</b>住宅水电批量限一个单元 ≤200 户。</div>
+  <div class="mini"><b>无户楼层</b>避难层、设备层写楼层事实，网格不造虚户号。</div>
+  <div class="mini"><b>住户端只读</b>楼栋名 + 单元名 + 户号 + 关系，无任何写入口。</div>
+</div>
+<h3>21.2 冲突与未关闭项</h3>
+<table>
+<tr><th>编号</th><th>状态</th><th>内容</th></tr>
+<tr><td><code>REVIEW-20260925-001</code></td><td><span class="tag t-bug">open</span></td><td>详情页「批量抄表 / 表计初始化」入口接反，今日复核仍成立</td></tr>
+<tr><td><code>REVIEW-20260925-002</code></td><td><span class="tag t-bug">open</span></td><td>楼栋状态动作缺失 + 删除不收集原因，今日复核仍成立</td></tr>
+<tr><td><code>REVIEW-20260926-001</code></td><td><span class="tag t-conflict">新增 open</span></td><td>首页单元下拉与 2026-09-25「首页不单列单元」决定冲突，已写入 <code>待评审文档.md</code></td></tr>
+</table>
+<div class="note cf"><b>本文立场：</b>不回写 <code>01</code>、<code>03</code>、<code>07</code>；不把接反的工作台和一步发布的抄表写成需求。</div>
+<h3>21.3 核对位置（现状依据）</h3>
+<table>
+<tr><th>范围</th><th>文件</th></tr>
+<tr><td>首页</td><td><code>frontend/src/pages/building/index.vue</code>（小区上下文、楼栋下拉、指标 <code>roomMetrics</code>、单元下拉、网格、<code>openAddRoom</code>、快捷层）</td></tr>
+<tr><td>详情</td><td><code>frontend/src/pages/building-extra/detail/index.vue</code>（摘要、三入口 <code>toggleWorkbench</code>、<code>ACTIONS_BY_STATUS</code> 消费、删除流程、单元 tab、户格两行事实）</td></tr>
+<tr><td>工作台</td><td><code>BuildingBillingWorkbench.vue</code>（预检→确认→结果）、<code>BuildingUtilityWorkbench.vue</code>（标题「月度水电抄表」、「创建并生效」）、<code>BuildingUtilityMeterWorkbench.vue</code>（标题「单元表计初始化」）</td></tr>
+<tr><td>快捷层</td><td><code>RoomQuickSheet.vue</code>（四卡、设置行、完整详情入口）</td></tr>
+<tr><td>户号页组</td><td><code>room/index.vue</code>、<code>room-fee/index.vue</code>、<code>room-utility/index.vue</code>、<code>room-owner</code> / <code>room-tenant</code> / <code>room-settings</code></td></tr>
+<tr><td>服务层</td><td><code>services/buildings.ts</code></td></tr>
+</table>
+<div class="note"><b>说明：</b>源文档未跑测试、未改页面，只登记现状与建议；本 HTML 图集为源文档的可视化呈现，内容与之一致，未新增需求或改变规则。两份文档冲突时以源码核实的现状为准登记冲突。</div>
+</section>
+
+<footer style="text-align:center;color:#8b95a1;font-size:12px;padding:10px 0 0">
+楼栋模块组件功能图集 · 2026-09-26 · 源：<code>docs/20260926-楼栋模块需求梳理-链路与组件.md</code>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,319 @@
+{
+  "pages": [
+    {
+      "path": "pages/building/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/auth/privacy/index",
+      "style": {
+        "navigationBarTitleText": "隐私协议"
+      }
+    },
+    {
+      "path": "pages/auth/terms/index",
+      "style": {
+        "navigationBarTitleText": "用户服务协议"
+      }
+    },
+    {
+      "path": "pages/onboarding/index",
+      "style": {
+        "navigationBarTitleText": "首次初始化"
+      }
+    },
+    {
+      "path": "pages/onboarding/scopes/index",
+      "style": {
+        "navigationBarTitleText": "选择小区",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/auth/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/shop/index",
+      "style": {
+        "navigationBarTitleText": "商铺",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/parking/index",
+      "style": {
+        "navigationBarTitleText": "车位",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/parking/layout/index",
+      "style": {
+        "navigationBarTitleText": "车位布局"
+      }
+    },
+    {
+      "path": "pages/statistics/index",
+      "style": {
+        "navigationBarTitleText": "统计",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pages/parking-extra",
+      "pages": [
+        {
+      "path": "map-editor/index",
+      "style": {
+        "navigationBarTitleText": "车库地图编辑"
+      }
+    },
+        {
+      "path": "ledger-form/index",
+      "style": {
+        "navigationBarTitleText": "车库"
+      }
+    },
+        {
+      "path": "space-form/index",
+      "style": {
+        "navigationBarTitleText": "编辑车位"
+      }
+    },
+        {
+      "path": "subjects/index",
+      "style": {
+        "navigationBarTitleText": "车位主体"
+      }
+    },
+        {
+      "path": "operations/index",
+      "style": {
+        "navigationBarTitleText": "车位收费与预留"
+      }
+    },
+        {
+      "path": "detail/index",
+      "style": {
+        "navigationBarTitleText": "车位详情"
+      }
+    }
+      ]
+    },
+    {
+      "root": "pages/community-extra",
+      "pages": [
+        { "path": "editor/index", "style": { "navigationBarTitleText": "小区资料" } },
+        { "path": "manager/index", "style": { "navigationBarTitleText": "小区管理" } },
+        { "path": "profile/index", "style": { "navigationBarTitleText": "小区资料" } }
+      ]
+    },
+    {
+      "root": "pages/shop-extra",
+      "pages": [
+        {
+          "path": "fee/index",
+          "style": {
+            "navigationBarTitleText": "商铺费",
+            "navigationStyle": "custom",
+            "enablePullDownRefresh": true,
+            "backgroundTextStyle": "dark"
+          }
+        },
+        {
+          "path": "utility/index",
+          "style": {
+            "navigationBarTitleText": "水电",
+            "navigationStyle": "custom",
+            "enablePullDownRefresh": true,
+            "backgroundTextStyle": "dark"
+          }
+        },
+        {
+          "path": "owner/index",
+          "style": {
+            "navigationBarTitleText": "商铺负责人",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "tenant/index",
+          "style": {
+            "navigationBarTitleText": "租户",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/building-extra",
+      "pages": [
+        { "path": "create/index", "style": { "navigationBarTitleText": "新建楼栋", "navigationStyle": "custom" } },
+        { "path": "detail/index", "style": { "navigationBarTitleText": "楼栋详情" } },
+        { "path": "room/index", "style": { "navigationBarTitleText": "户号详情" } },
+        { "path": "room-resident/index", "style": { "navigationBarTitleText": "住户与居住详情", "navigationStyle": "custom" } },
+        { "path": "room-owner/index", "style": { "navigationBarTitleText": "添加业主信息", "navigationStyle": "custom" } },
+        { "path": "room-fee/index", "style": { "navigationBarTitleText": "物业费", "navigationStyle": "custom", "enablePullDownRefresh": true, "backgroundTextStyle": "dark" } },
+        { "path": "room-tenant/index", "style": { "navigationBarTitleText": "添加租户信息", "navigationStyle": "custom" } },
+        { "path": "room-settings/index", "style": { "navigationBarTitleText": "户号设置", "navigationStyle": "custom" } },
+        { "path": "room-utility/index", "style": { "navigationBarTitleText": "水电费", "navigationStyle": "custom", "enablePullDownRefresh": true, "backgroundTextStyle": "dark" } }
+      ]
+    },
+    {
+      "root": "pages/statistics/building-utilities",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "楼栋与水电" } }]
+    },
+    {
+      "root": "pages/statistics/property-fee",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "物业费" } }]
+    },
+    {
+      "root": "pages/statistics/parking",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "车位统计" } }]
+    },
+    {
+      "root": "pages/statistics/shop",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "商铺统计" } }]
+    },
+    {
+      "root": "pages/statistics/detail",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "统计详情" } }]
+    },
+    {
+      "root": "pages/statistics/arrears",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "物业费欠费" } }]
+    },
+    {
+      "root": "pages/statistics/trend",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "趋势分析" } }]
+    },
+    {
+      "root": "pages/statistics/room-features",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "居住特征明细" } }]
+    },
+    {
+      "root": "pages/statistics/rooms",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "统计户号明细" } }]
+    },
+    {
+      "root": "pages/chat",
+      "pages": [
+        { "path": "room/index", "style": { "navigationBarTitleText": "群聊" } },
+        { "path": "reports/index", "style": { "navigationBarTitleText": "举报处理" } }
+      ]
+    },
+    {
+      "root": "pages/profile/account",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "个人资料" } }]
+    },
+    {
+      "root": "pages/profile/settings",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "系统设置" } }]
+    },
+    {
+      "root": "pages/profile/notifications",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "消息通知" } }]
+    },
+    {
+      "root": "pages/profile/members",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "成员与权限" } }]
+    },
+    {
+      "root": "pages/profile/groups",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "我的群组" } }]
+    },
+    {
+      "root": "pages/profile/roles",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "角色与权限" } }]
+    },
+    {
+      "root": "pages/profile/subscription",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "VIP会员" } }]
+    },
+    {
+      "root": "pages/profile/permissions",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "权限说明" } }]
+    },
+    {
+      "root": "pages/profile/audit",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "操作记录" } }]
+    },
+    {
+      "root": "pages/profile/import",
+      "pages": [{ "path": "index", "style": { "navigationBarTitleText": "批量导入" } }]
+    }
+  ],
+  "tabBar": {
+    "color": "#8b8782",
+    "selectedColor": "#ea580c",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/building/index",
+        "text": "楼栋",
+        "iconPath": "static/icons/tab-buildings.png",
+        "selectedIconPath": "static/icons/tab-buildings-selected.png"
+      },
+      {
+        "pagePath": "pages/shop/index",
+        "text": "商铺",
+        "iconPath": "static/icons/tab-storefront.png",
+        "selectedIconPath": "static/icons/tab-storefront-selected.png"
+      },
+      {
+        "pagePath": "pages/parking/index",
+        "text": "车位",
+        "iconPath": "static/icons/tab-car.png",
+        "selectedIconPath": "static/icons/tab-car-selected.png"
+      },
+      {
+        "pagePath": "pages/statistics/index",
+        "text": "统计",
+        "iconPath": "static/icons/tab-chart-bar.png",
+        "selectedIconPath": "static/icons/tab-chart-bar-selected.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/icons/tab-user.png",
+        "selectedIconPath": "static/icons/tab-user-selected.png"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "物业管理助手",
+    "navigationBarBackgroundColor": "#ffffff",
+    // #ifdef H5
+    "rpxCalcMaxDeviceWidth": 480,
+    "rpxCalcBaseDeviceWidth": 375,
+    "rpxCalcIncludeWidth": 750,
+    // #endif
+    "backgroundColor": "#fff8f3"
+  }
+}

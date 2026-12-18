@@ -1,0 +1,52 @@
+{
+  "name": "property-parking-miniapp-frontend",
+  "version": "0.8.7",
+  "private": true,
+  "description": "物业楼栋车位缴费管理系统 uni-app 前端",
+  "packageManager": "pnpm@11.5.1",
+  "scripts": {
+    "dev:h5": "uni",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:h5": "uni build",
+    "build:mp-weixin": "node scripts/build-mp-weixin-staging.mjs",
+    "build:mp-weixin:raw": "uni build -p mp-weixin",
+    "build:mp-weixin:staging": "node scripts/build-mp-weixin-staging.mjs",
+    "verify:h5-csp": "node scripts/verify-h5-csp.mjs",
+    "icons:generate": "node scripts/generate-icons.mjs",
+    "type-check": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "evidence:ui": "playwright test --config=playwright.config.ts",
+    "e2e:real": "playwright test --config=playwright.real.config.ts",
+    "test:mp-ui": "node e2e-mp/runner.mjs --build",
+    "test:mp-ui:reuse": "node e2e-mp/runner.mjs",
+    "test:mp-ui:list": "node e2e-mp/runner.mjs --list",
+    "test:mp-ui:allure": "node e2e-mp/allure-report.mjs",
+    "test:payment:allure": "playwright test --config=playwright.payment-allure.config.ts && allure generate ../harness/evidence/runs/20261030-payment-ui/allure-results -o ../harness/evidence/runs/20261030-payment-ui/allure-report --clean"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-5020620260917001",
+    "@dcloudio/uni-components": "3.0.0-5020620260917001",
+    "@dcloudio/uni-h5": "3.0.0-5020620260917001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-5020620260917001",
+    "pinia": "2.1.7",
+    "vue": "3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "3.4.31",
+    "@dcloudio/uni-cli-shared": "3.0.0-5020620260917001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-5020620260917001",
+    "@phosphor-icons/core": "2.1.1",
+    "@playwright/test": "1.59.1",
+    "@types/node": "^26.6.4",
+    "@vue/tsconfig": "0.8.1",
+    "allure-commandline": "2.46.1",
+    "allure-playwright": "3.4.0",
+    "miniprogram-automator": "^0.12.1",
+    "sass": "1.89.2",
+    "sharp": "0.35.3",
+    "typescript": "5.9.3",
+    "vite": "5.2.8",
+    "vitest": "1.6.1",
+    "vue-tsc": "2.2.12"
+  }
+}

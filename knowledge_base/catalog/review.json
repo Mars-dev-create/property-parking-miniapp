@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-12-05T07:47:31+00:00",
+  "reason": "P1 物业费公式：三级规则表、规则 CRUD、试算预览接口、审计动作中文名与契约/迁移基线更新；界面与生账集成待下一步",
+  "impacted_paths": [
+    "backend/alembic/versions/20261205_0076_property_fee_rules.py",
+    "backend/app/api/security_contract.py",
+    "backend/app/api/v1/billing.py",
+    "backend/app/domains/billing/fee_rules.py",
+    "backend/app/domains/billing/formula.py",
+    "backend/app/domains/billing/schemas.py",
+    "backend/app/models/billing.py",
+    "backend/tests/test_billing_api.py",
+    "backend/tests/test_identity_schema.py",
+    "backend/tests/test_people_schema.py",
+    "backend/tests/test_release_manifest.py",
+    "backend/tests/test_security_contract.py",
+    "frontend/src/pages/profile/audit/model.ts",
+    "openapi/openapi.json"
+  ]
+}

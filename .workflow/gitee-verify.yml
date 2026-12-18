@@ -1,0 +1,23 @@
+name: property-parking-verify
+displayName: 物业小程序验证
+triggers:
+  push:
+    branches:
+      include:
+        - main
+        - master
+  merge_request:
+    branches:
+      include:
+        - main
+        - master
+stages:
+  - name: verify
+    displayName: 完整验证
+    steps:
+      - step: build@nodejs
+        name: ci-verify
+        displayName: 测试构建与安全检查
+        nodeVersion: 20.11.1
+        commands:
+          - bash scripts/ci-gitee-verify.sh

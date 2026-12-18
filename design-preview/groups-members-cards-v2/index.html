@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>我的群组 · 成员与权限 · 卡片式重设计</title>
+<style>
+  :root {
+    --primary:#ea580c; --primary-strong:#c2410c; --primary-soft:#fff1e6; --primary-border:#f5c9a8;
+    --page:#fff8f3; --surface:#fff; --subtle:#f6f3f1; --warm:#f7f2ee;
+    --text:#351b16; --text-2:#6e625d; --text-3:#8b6d64; --faint:#c9c3be;
+    --border:#edd9ce; --border-subtle:#f2e2d8;
+    --success:#13783a; --success-soft:#e8f6ee; --danger:#c9363d; --danger-soft:#fdecec;
+    --info-soft:#eaf1ff; --info-border:#cddcff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:30px;background:#efe7e0;color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  h1{margin:0 0 6px;font-size:22px}
+  h2{margin:34px 0 12px;font-size:16px}
+  .lede{margin:0 0 8px;color:#5b4a44;font-size:14px;line-height:22px;max-width:1080px}
+  .gallery{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .frame{width:412px}
+  .cap{margin:0 0 8px;font-size:13px;font-weight:700;color:#4a3a34}
+  .cap span{display:block;margin-top:4px;font-weight:400;color:#7a6a63;line-height:19px}
+  .phone{width:374px;height:720px;display:flex;flex-direction:column;background:var(--page);
+    border:1px solid #dccfc6;border-radius:20px;overflow:hidden}
+  .nav{position:relative;display:flex;flex:0 0 auto;align-items:center;justify-content:center;
+    height:44px;font-size:15px;font-weight:700}
+  .nav__back{position:absolute;left:12px;color:var(--text);font-size:20px}
+  .body{display:flex;min-height:0;padding:0 14px;flex:1;flex-direction:column}
+  .scroll{min-height:0;flex:1;overflow:hidden}
+  .foot{flex:0 0 auto;padding:10px 14px 16px}
+  .sec{display:flex;align-items:baseline;gap:8px;padding:0 2px 9px}
+  .sec__t{font-size:13px;font-weight:800}
+  .sec__n{color:var(--text-3);font-size:11px;font-weight:700}
+  .sec__h{margin-left:auto;color:var(--text-3);font-size:11px}
+  .search{display:flex;min-height:42px;margin:2px 0 12px;padding:0 12px;align-items:center;gap:8px;
+    color:var(--faint);font-size:13px;background:var(--subtle);border-radius:11px}
+
+  /* ---- 卡片 ---- */
+  .cards{display:flex;flex-direction:column;gap:10px}
+  .card{position:relative;display:flex;padding:13px;flex-direction:column;gap:9px;
+    background:var(--surface);border:1px solid var(--border);border-radius:13px}
+  .card--current{background:#fffdfb;box-shadow:inset 3px 0 0 var(--primary)}
+  .card__top{display:flex;align-items:center;gap:9px}
+  .card__name{overflow:hidden;font-size:15px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+  .card__end{margin-left:auto;display:flex;flex:0 0 auto;align-items:center;gap:6px;color:#a89287}
+  .card__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--text-3);font-size:11.5px}
+  .card__facts{display:flex;flex-wrap:wrap;gap:6px}
+
+  /* ---- 胶囊 ---- */
+  .tag{padding:3px 9px;font-size:10.5px;font-weight:700;color:var(--text-3);
+    background:var(--subtle);border-radius:999px;white-space:nowrap}
+  .tag--primary{color:#fff;background:var(--primary)}
+  .tag--ok{color:var(--success);background:var(--success-soft)}
+  .tag--soft{color:var(--primary-strong);background:var(--primary-soft);border:1px solid var(--primary-border)}
+  .tag--perm{color:var(--text-2);background:#fbf6f2;border:1px solid var(--border-subtle)}
+  .tag--more{color:var(--text-3);background:var(--surface);border:1px dashed var(--border)}
+
+  /* ---- 成员卡 ---- */
+  .avatar{display:flex;width:36px;height:36px;flex:0 0 auto;align-items:center;justify-content:center;
+    color:var(--primary-strong);font-size:14px;font-weight:800;
+    background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:9px}
+  .card__name-line{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
+  .card__role{color:var(--text-3);font-size:11.5px}
+  .card__group{color:var(--text-3);font-size:11.5px}
+
+  /* ---- 邀请码卡 ---- */
+  .code{display:flex;align-items:center;gap:9px}
+  .code__value{font-size:15px;font-weight:800;letter-spacing:2px}
+  .code__meta{color:var(--text-3);font-size:11.5px}
+  .btn{display:flex;min-height:44px;align-items:center;justify-content:center;gap:6px;
+    font-size:14px;font-weight:700;border-radius:11px}
+  .btn--primary{color:#fff;background:var(--primary)}
+  .btn--ghost{color:var(--primary-strong);background:#fff;border:1px solid var(--primary-border)}
+  .btn--mini{min-height:32px;padding:0 12px;font-size:11.5px;border-radius:8px}
+  .btn--line{color:var(--text-2);background:var(--surface);border:1px solid var(--border)}
+  .empty{padding:22px 16px;text-align:center;background:var(--subtle);border:1px dashed var(--border);border-radius:12px}
+  .empty__t{font-size:13.5px;font-weight:700;color:var(--text-2)}
+  .empty__h{margin:6px auto 0;max-width:260px;color:var(--text-3);font-size:11.5px;line-height:18px}
+  .notice{padding:13px 14px;border-radius:12px}
+  .notice--info{background:var(--info-soft);border:1px solid var(--info-border)}
+  .notice--danger{background:var(--danger-soft);border:1px solid #f0c4c4}
+  .notice__t{font-size:13px;font-weight:800}
+  .notice--danger .notice__t{color:var(--danger)}
+  .notice__h{margin-top:4px;color:var(--text-2);font-size:11.5px;line-height:17px}
+  .notice--danger .notice__h{color:var(--danger)}
+  .tabbar{display:flex;margin-top:auto;padding:6px 0 10px;justify-content:space-around;
+    background:#fff;border-top:1px solid var(--border-subtle)}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#8b8782}
+  .tab--on{color:var(--primary)}
+  .tab i{display:block;width:18px;height:18px;background:currentColor;opacity:.85;border-radius:5px}
+  .crit{max-width:1080px;font-size:13px;line-height:22px;color:#4a3a34}
+  .crit ol{margin:6px 0 0;padding-left:20px}
+  .crit li{margin-bottom:6px}
+  table{border-collapse:collapse;max-width:1080px;font-size:12.5px;background:#fff}
+  th,td{padding:7px 11px;text-align:left;border:1px solid #e6d8cf;vertical-align:top;line-height:19px}
+  th{background:#fbf3ec;font-weight:700}
+</style>
+</head>
+<body>
+<h1>我的群组 · 成员与权限 · 卡片式重设计</h1>
+<p class="lede">
+  按你的选择：<b>1B</b> 保留两个区块但消除重叠 · <b>2B/6A</b> 权限改短标签 · <b>3A</b> 卡片式 ·
+  <b>4C</b> 覆盖空/有数据/无权限三种状态 · <b>5A</b> 普通成员只读。
+</p>
+
+<h2>一、这版解决的问题</h2>
+<table>
+  <tr><th style="width:170px">问题</th><th>这版怎么处理</th></tr>
+  <tr>
+    <td><b>两个列表重叠</b></td>
+    <td>「我加入的群组」列出全部；「我管理的群组」<b>只列我没加入的</b>（按 group_id 去重）。同一群组只出现一次，不再需要用户自己对照。</td>
+  </tr>
+  <tr>
+    <td><b>权限摘要被截断</b></td>
+    <td>一句话长串改成<b>短标签</b>：最多 3 个（如「楼栋编辑」「水电登记」「统计」），其余折叠成 <code>+2</code>；点整张卡进成员详情看全部。</td>
+  </tr>
+  <tr>
+    <td><b>信息糊成小字</b></td>
+    <td>改卡片式：名称一行（大字）、身份与范围一行（中字）、权限标签一行（胶囊）。三行有明确层级，扫读靠标签形状而不是读句子。</td>
+  </tr>
+  <tr>
+    <td><b>空邀请码文字与按钮重复</b></td>
+    <td>空态只说"还没有邀请码"，动作统一在底部「邀请成员」——与群组页同一条规则。</td>
+  </tr>
+  <tr>
+    <td><b>普通成员看到管理入口</b></td>
+    <td>按 5A：普通成员<b>只读</b>——看不到底部「邀请成员」，成员行不可点，不显示邀请码区块。</td>
+  </tr>
+</table>
+
+<h2>二、我的群组（三态）</h2>
+<div class="gallery">
+
+  <div class="frame">
+    <p class="cap">① 有数据<span>「我管理的」已去掉与「我加入的」重复的群组</span></p>
+    <div class="phone">
+      <div class="nav"><span class="nav__back">‹</span>我的群组</div>
+      <div class="body">
+        <div class="scroll">
+          <div class="search">🔍 搜索群组名称</div>
+          <div class="sec"><span class="sec__t">我加入的群组</span><span class="sec__n">3</span></div>
+          <div class="cards">
+            <div class="card card--current">
+              <div class="card__top">
+                <span class="card__name">水岸庄园物业群</span>
+                <span class="card__end"><span class="tag tag--primary">当前</span></span>
+              </div>
+              <div class="card__meta">负责人 · 6 位成员 · 全部资产</div>
+              <div class="card__facts">
+                <span class="tag tag--soft">可管理</span>
+                <span class="tag tag--perm">生成邀请码</span>
+                <span class="tag tag--perm">调整成员</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__top">
+                <span class="card__name">夜班巡检组</span>
+                <span class="card__end">›</span>
+              </div>
+              <div class="card__meta">协作 · 4 位成员 · 16 栋</div>
+              <div class="card__facts">
+                <span class="tag tag--perm">查看资产</span>
+                <span class="tag tag--perm">登记水电</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__top">
+                <span class="card__name">商铺收费组</span>
+                <span class="card__end">›</span>
+              </div>
+              <div class="card__meta">只读 · 3 位成员 · 3 间商铺</div>
+            </div>
+          </div>
+
+          <div class="sec" style="margin-top:18px">
+            <span class="sec__t">我管理的群组</span><span class="sec__n">2</span>
+            <span class="sec__h">未加入的</span>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <div class="card__top">
+                <span class="card__name">水电抄表组</span>
+                <span class="card__end"><span class="tag tag--ok">使用中</span></span>
+              </div>
+              <div class="card__meta">默认角色 水电工 · 5 位成员 · 1 个邀请码</div>
+              <div class="card__facts">
+                <span class="tag tag--perm">配置范围</span>
+                <span class="tag tag--perm">停用群组</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="foot" style="display:flex;gap:10px">
+          <span class="btn btn--ghost" style="flex:1">加入群组</span>
+          <span class="btn btn--primary" style="flex:1.6">＋ 新建群组</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <p class="cap">② 空数据<span>说明 + 动作只在底部；不渲染筛选与第二个区块</span></p>
+    <div class="phone">
+      <div class="nav"><span class="nav__back">‹</span>我的群组</div>
+      <div class="body">
+        <div class="scroll">
+          <div class="notice notice--info" style="margin-top:4px">
+            <div class="notice__t">还没有群组</div>
+            <div class="notice__h">
+              群组决定成员默认拿到什么角色、能看哪些资产。用下面的「新建群组」建一个，或用同事给的邀请码加入。
+            </div>
+          </div>
+        </div>
+        <div class="foot" style="display:flex;gap:10px">
+          <span class="btn btn--ghost" style="flex:1">用邀请码加入</span>
+          <span class="btn btn--primary" style="flex:1.6">＋ 新建群组</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <p class="cap">③ 无权限（普通成员）<span>不显示「我管理的群组」，底部只留加入</span></p>
+    <div class="phone">
+      <div class="nav"><span class="nav__back">‹</span>我的群组</div>
+      <div class="body">
+        <div class="scroll">
+          <div class="sec"><span class="sec__t">我加入的群组</span><span class="sec__n">2</span></div>
+          <div class="cards">
+            <div class="card card--current">
+              <div class="card__top">
+                <span class="card__name">水岸庄园物业群</span>
+                <span class="card__end"><span class="tag tag--primary">当前</span></span>
+              </div>
+              <div class="card__meta">协作 · 6 位成员 · 16 栋</div>
+              <div class="card__facts">
+                <span class="tag tag--perm">查看资产</span>
+                <span class="tag tag--perm">登记水电</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__top">
+                <span class="card__name">夜班巡检组</span><span class="card__end">›</span>
+              </div>
+              <div class="card__meta">只读 · 4 位成员</div>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="btn btn--ghost">用 6 位邀请码加入</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h2>三、成员与权限（三态）</h2>
+<div class="gallery">
+
+  <div class="frame">
+    <p class="cap">① 有数据（负责人）<span>权限用短标签，最多 3 个 + N</span></p>
+    <div class="phone">
+      <div class="nav"><span class="nav__back">‹</span>成员与权限</div>
+      <div class="body">
+        <div class="scroll">
+          <div class="sec"><span class="sec__t">团队成员</span><span class="sec__n">7</span>
+            <span class="sec__h">2 个邀请码 · 1 个待加入</span></div>
+          <div class="search">🔍 搜索成员姓名或角色</div>
+          <div class="cards">
+            <div class="card card--current">
+              <div class="card__top">
+                <span class="avatar">s</span>
+                <span class="card__name-line">
+                  <span class="card__name">simon</span>
+                  <span class="card__role">负责人 · 全部资产</span>
+                </span>
+                <span class="card__end"><span class="tag tag--soft">管理员</span></span>
+              </div>
+              <div class="card__facts">
+                <span class="tag tag--perm">小区管理</span>
+                <span class="tag tag--perm">楼栋编辑</span>
+                <span class="tag tag--perm">成员管理</span>
+                <span class="tag tag--more">+10</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__top">
+                <span class="avatar">张</span>
+                <span class="card__name-line">
+                  <span class="card__name">张三</span>
+                  <span class="card__role">经理 · 指定楼栋 2 栋</span>
+                </span>
+                <span class="card__end">›</span>
+              </div>
+              <div class="card__facts">
+                <span class="tag tag--perm">楼栋编辑</span>
+                <span class="tag tag--perm">车位编辑</span>
+                <span class="tag tag--perm">水电登记</span>
+                <span class="tag tag--more">+2</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__top">
+                <span class="avatar">李</span>
+                <span class="card__name-line">
+                  <span class="card__name">李四</span>
+                  <span class="card__role">保洁/保安 · 仅当前小区</span>
+                </span>
+                <span class="card__end"><span class="tag">待加入</span></span>
+              </div>
+              <div class="card__facts">
+                <span class="tag tag--perm">查看资产</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec" style="margin-top:18px">
+            <span class="sec__t">有效邀请码</span><span class="sec__n">2</span>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <div class="code">
+                <span class="code__value">K7M2-9QX4</span>
+                <span class="card__end">
+                  <span class="btn btn--mini btn--line">复制</span>
+                  <span class="btn btn--mini btn--line">撤销</span>
+                </span>
+              </div>
+              <div class="code__meta">水岸庄园物业群 · 协作 · 已用 1/20 · 24 小时后过期</div>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="btn btn--primary">＋ 邀请成员</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <p class="cap">② 空数据<span>没有群组的引导（邀请码必须先有群组）</span></p>
+    <div class="phone">
+      <div class="nav"><span class="nav__back">‹</span>成员与权限</div>
+      <div class="body">
+        <div class="scroll">
+          <div class="sec"><span class="sec__t">团队成员</span><span class="sec__n">0</span></div>
+          <div class="notice notice--info">
+            <div class="notice__t">先建一个群组，再邀请成员</div>
+            <div class="notice__h">
+              邀请码必须挂在某个群组上，用来决定新成员默认拿到什么角色和哪些资产范围。当前小区还没有群组。
+            </div>
+          </div>
+          <div class="sec" style="margin-top:18px"><span class="sec__t">有效邀请码</span><span class="sec__n">0</span></div>
+          <div class="empty">
+            <div class="empty__t">还没有邀请码</div>
+            <div class="empty__h">建好群组后就能在这里生成。</div>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="btn btn--primary">新建群组</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <p class="cap">③ 无权限（普通成员，只读）<span>不可点、无邀请码区块、无底部动作</span></p>
+    <div class="phone">
+      <div class="nav"><span class="nav__back">‹</span>成员与权限</div>
+      <div class="body">
+        <div class="scroll">
+          <div class="notice notice--info" style="margin-top:4px;margin-bottom:14px">
+            <div class="notice__t">只能查看</div>
+            <div class="notice__h">成员名单与角色由负责人维护。这里显示的是当前小区的有效成员。</div>
+          </div>
+          <div class="sec"><span class="sec__t">团队成员</span><span class="sec__n">6</span></div>
+          <div class="cards">
+            <div class="card card--current">
+              <div class="card__top">
+                <span class="avatar">s</span>
+                <span class="card__name-line">
+                  <span class="card__name">simon</span>
+                  <span class="card__role">协作 · 16 栋</span>
+                </span>
+                <span class="card__end"><span class="tag tag--soft">我</span></span>
+              </div>
+              <div class="card__facts">
+                <span class="tag tag--perm">查看资产</span>
+                <span class="tag tag--perm">登记水电</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__top">
+                <span class="avatar">张</span>
+                <span class="card__name-line">
+                  <span class="card__name">张三</span>
+                  <span class="card__role">经理 · 全部资产</span>
+                </span>
+              </div>
+              <div class="card__facts">
+                <span class="tag tag--perm">楼栋编辑</span>
+                <span class="tag tag--more">+5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="crit" style="margin-top:26px">
+  <b>与现状的差异</b>
+  <ol>
+    <li><b>群组页：「我管理的群组」只列未加入的</b>（按 group_id 与「我加入的」去重），段标题右侧标注「未加入的」说明口径。</li>
+    <li><b>群组卡三行结构</b>：名称 + 状态/箭头 ／ 身份·成员数·范围 ／ 能力标签（可管理、生成邀请码…由 can_delete、is_owner_group、member.manage 推导，不新增接口）。</li>
+    <li><b>成员卡三行结构</b>：首字头像 + 姓名 + 角色·范围 ／ 权限短标签（最多 3 + N）／ 待加入等状态胶囊。</li>
+    <li><b>权限标签复用已有映射</b>：<code>PERMISSION_LABELS</code> 已与后端权限目录逐条对齐，这里只做"取短名 + 折叠"，不新增文案源。</li>
+    <li><b>邀请码从"标题+两行小字"改成一行码 + 一行说明</b>，复制/撤销并排为描边小按钮。</li>
+    <li><b>普通成员（5A 只读）</b>：顶部一句说明，成员行不可点、不显示权限编辑，不渲染邀请码区块与底部动作。</li>
+  </ol>
+  <b>仍待你确认的点</b>
+  <ol>
+    <li>群组卡上的「能力标签」（可管理 / 生成邀请码 / 配置范围 / 停用群组）是我从现有字段推导的<b>动作提示</b>，不是接口字段。要保留，还是只显示状态胶囊？</li>
+    <li>成员卡的权限标签<b>取前 3 个</b>——取哪 3 个？建议按"风险从高到低"（小区管理 → 删除类 → 编辑类 → 查看类），而不是按接口顺序。</li>
+    <li>「我管理的群组」去重后，如果某群组<b>既加入又能管理</b>，「可管理」标签放在「我加入的」那一侧（本稿就是这样）。确认这个归属。</li>
+  </ol>
+</div>
+</body>
+</html>

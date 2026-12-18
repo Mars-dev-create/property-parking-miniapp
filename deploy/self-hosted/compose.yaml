@@ -1,0 +1,123 @@
+services:
+  postgres:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    mem_limit: 1024m
+    cpus: 1.0
+    shm_size: 128m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - property_internal
+
+  api:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+    env_file:
+      - ${PROPERTY_APP_ENV_FILE:-.env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18000:8000"
+    volumes:
+      - governed_files:/app/.data/files
+      - import_workbooks:/app/.data/import-workbooks
+      - export_files:/app/.data/exports
+    healthcheck:
+      test:
+        - CMD
+        - /app/.venv/bin/python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - property_internal
+
+  outbox-worker:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.5
+    command: ["/app/.venv/bin/python", "-m", "app.worker"]
+    env_file:
+      - ${PROPERTY_APP_ENV_FILE:-.env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - governed_files:/app/.data/files
+      - import_workbooks:/app/.data/import-workbooks
+    healthcheck:
+      test:
+        - CMD
+        - /app/.venv/bin/python
+        - -m
+        - app.core.worker_liveness
+        - --max-age-seconds
+        - "20"
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+    networks:
+      - property_internal
+
+  export-worker:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["/app/.venv/bin/python", "-m", "app.export_worker"]
+    mem_limit: 768m
+    cpus: 1.0
+    env_file:
+      - ${PROPERTY_APP_ENV_FILE:-.env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - export_files:/app/.data/exports
+    healthcheck:
+      test:
+        - CMD
+        - /app/.venv/bin/python
+        - -m
+        - app.core.worker_liveness
+        - --max-age-seconds
+        - "20"
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+    networks:
+      - property_internal
+
+networks:
+  property_internal:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  governed_files:
+  import_workbooks:
+  export_files:

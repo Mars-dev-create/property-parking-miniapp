@@ -1,0 +1,1 @@
+"""Parking ledger domain."""

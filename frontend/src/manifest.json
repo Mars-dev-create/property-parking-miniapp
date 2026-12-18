@@ -1,0 +1,28 @@
+{
+  "name": "物业管理助手",
+  "appid": "wx8b9bca35a1af298a",
+  "description": "物业楼栋、商铺、车位与缴费管理",
+  "versionName" : "0.8.7",
+  "versionCode": "607",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "wx8b9bca35a1af298a",
+    "libVersion": "3.17.3",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true,
+      "postcss": true,
+      "MaxCodeSize": 2,
+      "MaxSubPackageLimit": 100
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "物业管理助手"
+  },
+  "uniStatistics": {
+    "enable": false
+  },
+  "vueVersion": "3"
+}

@@ -1,0 +1,30 @@
+name: property-parking-release
+displayName: 物业小程序发布
+triggers:
+  push:
+    branches:
+      include:
+        - main
+        - master
+stages:
+  - name: verify
+    displayName: 完整验证
+    steps:
+      - step: build@nodejs
+        name: ci-verify
+        displayName: 测试构建与安全检查
+        nodeVersion: 20.11.1
+        commands:
+          - bash scripts/ci-gitee-verify.sh
+  - name: release
+    displayName: SSH 发布
+    steps:
+      - step: publish@ssh
+        name: ssh-release
+        displayName: 备份构建迁移与发布
+        host: $DEPLOY_SSH_HOST
+        port: 22
+        user: $DEPLOY_SSH_USER
+        privateKey: $DEPLOY_SSH_PRIVATE_KEY
+        commands:
+          - cd /opt/property-parking && git fetch origin && RELEASE_COMMIT="${GITEE_COMMIT:-${GITEE_COMMIT_ID:-${COMMIT_ID:-}}}" && test -n "$RELEASE_COMMIT" && git show "$RELEASE_COMMIT:deploy/self-hosted/ci-release.sh" > /tmp/property-parking-ci-release.sh && chmod 700 /tmp/property-parking-ci-release.sh && RELEASE_COMMIT="$RELEASE_COMMIT" bash /tmp/property-parking-ci-release.sh

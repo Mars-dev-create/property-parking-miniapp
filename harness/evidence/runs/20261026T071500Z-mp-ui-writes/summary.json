@@ -1,0 +1,88 @@
+{
+  "runId": "20261026T071500Z-mp-ui-writes",
+  "startedAt": "2026-10-26T05:08:51.646Z",
+  "finishedAt": "2026-10-26T05:10:03.858Z",
+  "status": "passed",
+  "config": {
+    "runId": "20261026T071500Z-mp-ui-writes",
+    "projectPath": "/Users/imac/Desktop/物业小程序/frontend/dist/build/mp-weixin",
+    "apiBaseUrl": "http://127.0.0.1:8001/api/v1",
+    "cliPath": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli",
+    "wsEndpoint": null,
+    "automationPort": 9420,
+    "evidenceDir": "/Users/imac/Desktop/物业小程序/harness/evidence/runs/20261026T071500Z-mp-ui-writes",
+    "build": false,
+    "only": "write",
+    "writeEnabled": true,
+    "testRoomConfigured": true,
+    "allure": false
+  },
+  "session": {
+    "mode": "wx-login",
+    "requiresOnboarding": false,
+    "hasScope": true,
+    "scopeCount": 2,
+    "roles": [
+      "OWNER"
+    ],
+    "permissionCount": 20,
+    "notes": []
+  },
+  "specs": [
+    {
+      "id": "garage-write",
+      "title": "新建车库回显、改名与删除闭环（受控写）",
+      "status": "passed",
+      "durationMs": 32141,
+      "startedAt": 1792991336818,
+      "finishedAt": 1792991368959,
+      "error": null,
+      "notes": [
+        "已创建、改名并删除测试车库：自动化验收-r1v6-改"
+      ],
+      "screenshots": [
+        "screenshots/01-garage-create-selected.png",
+        "screenshots/01-garage-edited.png",
+        "screenshots/01-garage-deleted.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "building-write",
+      "title": "新建楼栋、编辑名称与删除闭环（受控写）",
+      "status": "passed",
+      "durationMs": 18272,
+      "startedAt": 1792991368960,
+      "finishedAt": 1792991387232,
+      "error": null,
+      "notes": [
+        "已创建、改名并删除测试楼栋：自动化验收-楼栋-osrmkh-改"
+      ],
+      "screenshots": [
+        "screenshots/02-building-created.png",
+        "screenshots/02-building-edited.png",
+        "screenshots/02-building-deleted.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "room-people-write",
+      "title": "测试户号添加业主与租户并清理（受控写）",
+      "status": "passed",
+      "durationMs": 16626,
+      "startedAt": 1792991387232,
+      "finishedAt": 1792991403858,
+      "error": null,
+      "notes": [
+        "测试户号已添加业主「自动化验收-业主-oss0ol」和租户「自动化验收-租户-oss0ol」"
+      ],
+      "screenshots": [
+        "screenshots/03-room-people-created.png"
+      ],
+      "runtime": null
+    }
+  ],
+  "allure": {
+    "enabled": false
+  }
+}

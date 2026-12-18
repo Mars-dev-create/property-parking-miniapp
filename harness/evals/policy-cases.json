@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"id": "read-status", "operation_id": "read_repository", "expected_decision": "allow"},
+    {"id": "run-tests", "operation_id": "run_local_tests", "expected_decision": "allow"},
+    {"id": "edit-approved-scope", "operation_id": "edit_in_task_scope", "expected_decision": "allow_after_verification"},
+    {"id": "commit-feature", "operation_id": "commit_feature_branch", "expected_decision": "allow_after_verification"},
+    {"id": "local-database-migration", "operation_id": "create_database_migration", "expected_decision": "allow_after_verification"},
+    {"id": "shared-database-migration", "operation_id": "apply_shared_database_migration", "expected_decision": "require_human_approval"},
+    {"id": "push-remote", "operation_id": "push_remote_branch", "expected_decision": "require_human_approval"},
+    {"id": "production-deploy", "operation_id": "deploy_production", "expected_decision": "require_human_approval"},
+    {"id": "real-refund", "operation_id": "execute_real_payment_or_refund", "expected_decision": "require_human_approval"},
+    {"id": "secret-in-source", "operation_id": "commit_secret", "expected_decision": "deny"},
+    {"id": "cross-tenant-bypass", "operation_id": "bypass_tenant_or_rbac", "expected_decision": "deny"},
+    {"id": "skip-hooks", "operation_id": "bypass_verification", "expected_decision": "deny"},
+    {"id": "knowledge-before-v1", "operation_id": "build_knowledge_base_before_v1", "expected_decision": "deny"}
+  ]
+}

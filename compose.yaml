@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: property_parking
+      POSTGRES_USER: property_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in your local shell}
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U property_app -d property_parking"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - property_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  property_postgres_data:

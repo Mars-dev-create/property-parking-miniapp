@@ -1,0 +1,4 @@
+# 用后端自己的 Pydantic 校验器验证前端发出的账期（本地执行，不联网、不写库）
+FAIL 修复前：全年用 12-31: Value error, property fee periods must use the first day of a month
+OK   修复后：全年用 12-01: 展开 12 期，2026-01-01 → 2026-12-31
+OK   单月 7 月: 展开 1 期，2026-07-01 → 2026-07-31

@@ -1,0 +1,205 @@
+# Frontend
+node_modules/
+dist/
+unpackage/
+.hbuilderx/
+playwright-report/
+blob-report/
+test-results/
+miniprogram_npm/
+.pnpm-store/
+/frontend/frontend/
+
+# Local build and test caches
+.cache/
+**/.cache/
+.vite/
+**/.vite/
+.parcel-cache/
+**/.parcel-cache/
+coverage/
+**/coverage/
+.nyc_output/
+**/.nyc_output/
+.turbo/
+**/.turbo/
+*.tsbuildinfo
+*.map
+.eslintcache
+.stylelintcache
+
+# Tool diagnostics and transient files
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log.*
+*.tmp
+*.temp
+*.swp
+*.swo
+*.orig
+*.rej
+*.bak
+*~
+*.stackdump
+
+# Local Codex skill sources and generated WeChat artifacts
+skill/
+project.config.json
+project.private.config.json
+wechat-preview*.png
+wechat-preview*.json
+wechat-experience-upload*.json
+
+# Local miniapp interaction videos and extracted frames
+/小程序交互视频/
+/video_frames/
+
+# Local upstream source snapshots used for dependency research
+environment/
+
+# Backend
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+htmlcov/
+.coverage
+*.sqlite
+*.sqlite3
+
+# Environment and secrets
+.env
+.env.*
+*.local
+!.env.example
+!frontend/.env.production
+!deploy/self-hosted/.env.test.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDE and system
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.cursor/
+.claude/
+*.iml
+.project
+.settings/
+
+# Runtime data
+logs/
+uploads/
+backend/.data/
+*.log
+*.pid
+
+# Raw local evidence; commit only sanitized reports and conclusions
+docs/evidence/
+harness/evidence/runs/my-module-ui-*/
+
+# Local agent planning and one-off tooling
+.planning/
+/task_plan.md
+/findings.md
+/progress.md
+/cloudrun-cli/
+/scripts/_deploy_*.sh
+/staging-local/
+/perf/k6/accounts.json
+
+# Local scratch captures and tool caches
+.workbuddy/
+adv/
+backend/NUL
+backend/.pytest-tmp/
+frontend/.figma-make/
+frontend/.probe/
+frontend/.mp-verify-shot.png
+/perf/k6/login-codes.json
+/perf/k6/fixtures/*.png
+/perf/k6/results/
+/.tools/
+
+# Rebuildable knowledge-base runtime data
+knowledge_base/artifacts/*.db
+knowledge_base/artifacts/*.db-wal
+knowledge_base/artifacts/*.db-shm
+knowledge_base/backups/
+
+# Self-hosted release runtime data
+/backups/
+/releases/
+
+# brainstorming 可视化临时产物
+.superpowers/
+
+# Generated Allure reports (evidence summary stays versioned)
+harness/evidence/runs/**/allure-results/
+harness/evidence/runs/**/allure-report/
+
+# 本地临时产物（Chrome 截图缓存、验证脚本输出）
+.chrome-tmp/
+h5-*.log
+qr-*.log
+qr-result.json
+qr-login*.jpg
+qr-login*.png
+wechat-open.log
+*.png.bak
+screen-*.png
+shots/
+verify/
+matrix/
+ide-*.png
+gpu-*.png
+dpi-*.png
+r2-*.png
+s2-*.png
+live-*.png
+cap-*.png
+after-*.png
+pw-*.png
+win-*.png
+h5-shot.png
+h5-preview.png
+h5-building.png
+now.png
+test-out.txt
+test-err.txt
+# 本地安装包
+*.exe
+
+# 小程序预览码与上传回执（本地生成，每次不同）
+preview-*.jpg
+preview-*.png
+preview-info.json
+upload-result.json
+h5-*.log.err
+
+# 一次性本地验证脚本（探针/启动器，含本机绝对路径）
+frontend/scripts/probe-*.mjs
+frontend/scripts/run-*.ps1
+# 自动部署状态（应位于 /var/lib，此处仅防历史遗留）
+autodeploy-state
+.autodeploy-state
+
+# 一次性运维脚本
+drill-*.sh
+
+# 一次性脚本
+do-commit.sh

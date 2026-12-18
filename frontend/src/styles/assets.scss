@@ -1,0 +1,105 @@
+@use "./tokens.scss" as *;
+
+// Compatibility aliases for the archived parking UI.  The current design
+// tokens intentionally use ``muted/subtle/error`` names; keeping these
+// aliases local to the restored asset surface avoids changing other modules.
+$color-text-tertiary: $color-text-muted;
+$color-surface-muted: $color-surface-subtle;
+$color-border-strong: $color-border;
+$color-danger: $color-error;
+$color-danger-soft: $color-error-soft;
+
+// Asset module chrome follows the warm brand tokens (single palette).
+$asset-background: $color-background;
+$asset-primary: $color-primary;
+$asset-primary-soft: $color-primary-soft;
+$asset-surface: $color-surface;
+$asset-border: $color-border;
+$asset-text-secondary: $color-text-secondary;
+$asset-text-tertiary: $color-text-muted;
+
+.asset-page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 120rpx;
+  background: $asset-background;
+}
+
+.asset-page--with-actions {
+  // The fixed action bar includes the device safe area, so the scrollable
+  // content must reserve the same inset or its final section will be covered.
+  padding-bottom: calc(150rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom));
+}
+
+.asset-card {
+  background: $asset-surface;
+  border: 1rpx solid $asset-border;
+  border-radius: $radius-card;
+}
+
+.asset-section-title {
+  display: block;
+  margin: 28rpx 2rpx 14rpx;
+  color: $asset-text-secondary;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.asset-search-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 14rpx;
+}
+
+.asset-search { display: flex; flex: 1; min-width: 0; align-items: center; gap: 12rpx; min-height: $control-hit-min; padding: 0 20rpx; background: $asset-surface; border: 1rpx solid $asset-border; border-radius: $radius-control; }
+.asset-search__input { min-width: 0; flex: 1; height: $control-hit-min; color: $color-text-primary; font-size: 26rpx; }
+
+.asset-page .uni-easyinput__content,
+.asset-page .uni-easyinput__content-input {
+  min-height: $control-hit-min;
+}
+
+.asset-icon-button {
+  display: flex;
+  flex: 0 0 $control-hit-min;
+  align-items: center;
+  justify-content: center;
+  width: $control-hit-min;
+  height: $control-hit-min;
+  margin: 0;
+  padding: 0;
+  color: $asset-primary;
+  background: $asset-primary-soft;
+  border: 1rpx solid $color-primary-border;
+  border-radius: $radius-control;
+}
+
+.asset-form-card { padding: 0 24rpx; background: $asset-surface; border-radius: $radius-card; }
+.asset-form-row { padding: 24rpx 0; border-bottom: 1rpx solid $asset-border; }
+.asset-form-row:last-child { border-bottom: 0; }
+.asset-label { display: flex; justify-content: space-between; margin-bottom: 14rpx; font-size: 24rpx; font-weight: 650; }
+.asset-required { color: $color-danger; }
+.asset-hint { display: block; margin-top: 10rpx; color: $asset-text-tertiary; font-size: 21rpx; line-height: 1.5; }
+.asset-derived { padding: 24rpx 0 8rpx; border-top: 1rpx solid $asset-border; }
+.asset-readonly-row { display: flex; align-items: baseline; justify-content: space-between; gap: 20rpx; padding: 16rpx 0; border-bottom: 1rpx solid $asset-border; }
+.asset-readonly-row:last-child { border-bottom: 0; }
+.asset-readonly-value { flex: 1 1 auto; min-width: 0; text-align: right; color: $asset-text-secondary; font-size: 24rpx; word-break: break-all; }
+.asset-error { display: block; margin-top: 10rpx; color: $color-danger; font-size: 21rpx; }
+.asset-picker { display: flex; align-items: center; justify-content: space-between; min-height: $control-hit-min; padding: 0 20rpx; font-size: 26rpx; background: $asset-surface; border: 1rpx solid $asset-border; border-radius: $radius-control; }
+.asset-input { min-height: $control-hit-min; padding: 0 20rpx; color: $color-text-primary; font-size: 26rpx; background: $asset-surface; border: 1rpx solid $asset-border; border-radius: $radius-control; }
+.asset-input--disabled { color: $color-text-muted; background: $color-surface-subtle; }
+.asset-textarea { width: 100%; min-height: 160rpx; padding: 16rpx 20rpx; color: $color-text-primary; font-size: 26rpx; background: $asset-surface; border: 1rpx solid $asset-border; border-radius: $radius-control; }
+.asset-hero { padding: 28rpx; background: $asset-surface; border-radius: $radius-card; }
+.asset-hero-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20rpx; }
+.asset-hero-no { display: block; font-size: 44rpx; font-weight: 800; line-height: 1.2; }
+.asset-hero-subtitle { display: block; margin-top: 10rpx; color: $asset-text-tertiary; font-size: 23rpx; }
+
+@media (min-width: 750px) {
+  .asset-page {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    box-shadow: 0 0 48rpx rgba(16, 24, 40, 0.08);
+  }
+}

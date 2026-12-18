@@ -1,0 +1,92 @@
+{
+  "runId": "20261023-mp-ui-audit",
+  "startedAt": "2026-10-23T04:59:20.876Z",
+  "finishedAt": "2026-10-23T05:01:23.124Z",
+  "status": "passed",
+  "config": {
+    "runId": "20261023-mp-ui-audit",
+    "projectPath": "/Users/imac/Desktop/物业小程序/frontend/dist/build/mp-weixin",
+    "apiBaseUrl": "https://api.youmide.cloud/api/v1",
+    "cliPath": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli",
+    "wsEndpoint": null,
+    "automationPort": 9420,
+    "evidenceDir": "/Users/imac/Desktop/物业小程序/harness/evidence/runs/20261023-mp-ui-audit",
+    "build": true,
+    "only": null
+  },
+  "session": {
+    "mode": "refresh",
+    "requiresOnboarding": false,
+    "hasScope": true,
+    "scopeCount": 1,
+    "roles": [
+      "OWNER"
+    ],
+    "permissionCount": 20,
+    "notes": []
+  },
+  "specs": [
+    {
+      "id": "shell",
+      "title": "启动、登录态与首页外壳",
+      "status": "passed",
+      "durationMs": 6251,
+      "error": null,
+      "notes": [],
+      "screenshots": [
+        "screenshots/01-building-home.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "tabs",
+      "title": "五个 TabBar 路由与基础渲染",
+      "status": "passed",
+      "durationMs": 29298,
+      "error": null,
+      "notes": [],
+      "screenshots": [
+        "screenshots/02-tab-building.png",
+        "screenshots/02-tab-shop.png",
+        "screenshots/02-tab-parking.png",
+        "screenshots/02-tab-statistics.png",
+        "screenshots/02-tab-profile.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "subpackages",
+      "title": "分包页面加载与缺参错误态",
+      "status": "passed",
+      "durationMs": 47739,
+      "error": null,
+      "notes": [],
+      "screenshots": [
+        "screenshots/03-missing-parking-detail.png",
+        "screenshots/03-missing-parking-subjects.png",
+        "screenshots/03-missing-parking-operations.png",
+        "screenshots/03-missing-room-detail.png",
+        "screenshots/03-statistics-parking-subpackage.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "deep-links",
+      "title": "真实样本的详情深链",
+      "status": "passed",
+      "durationMs": 34246,
+      "error": null,
+      "notes": [
+        "深链验证 5/5"
+      ],
+      "screenshots": [
+        "screenshots/04-deep-building-detail.png",
+        "screenshots/04-deep-room-detail.png",
+        "screenshots/04-deep-parking-detail.png",
+        "screenshots/04-deep-parking-layout.png",
+        "screenshots/04-deep-shop-fee.png"
+      ],
+      "runtime": null
+    }
+  ]
+}

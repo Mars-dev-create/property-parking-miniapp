@@ -1,0 +1,52 @@
+{
+  "runId": "20261026T072500Z-mp-ui-room-refresh",
+  "startedAt": "2026-10-26T05:18:04.418Z",
+  "finishedAt": "2026-10-26T05:18:26.687Z",
+  "status": "passed",
+  "config": {
+    "runId": "20261026T072500Z-mp-ui-room-refresh",
+    "projectPath": "/Users/imac/Desktop/物业小程序/frontend/dist/build/mp-weixin",
+    "apiBaseUrl": "http://127.0.0.1:8001/api/v1",
+    "cliPath": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli",
+    "wsEndpoint": null,
+    "automationPort": 9420,
+    "evidenceDir": "/Users/imac/Desktop/物业小程序/harness/evidence/runs/20261026T072500Z-mp-ui-room-refresh",
+    "build": false,
+    "only": "room-people-write",
+    "writeEnabled": true,
+    "testRoomConfigured": true,
+    "allure": false
+  },
+  "session": {
+    "mode": "wx-login",
+    "requiresOnboarding": false,
+    "hasScope": true,
+    "scopeCount": 2,
+    "roles": [
+      "OWNER"
+    ],
+    "permissionCount": 20,
+    "notes": []
+  },
+  "specs": [
+    {
+      "id": "room-people-write",
+      "title": "测试户号添加业主与租户并清理（受控写）",
+      "status": "passed",
+      "durationMs": 17191,
+      "startedAt": 1792991889496,
+      "finishedAt": 1792991906687,
+      "error": null,
+      "notes": [
+        "测试户号已添加业主「自动化验收-业主-ot2s8f」和租户「自动化验收-租户-ot2s8f」"
+      ],
+      "screenshots": [
+        "screenshots/01-room-people-created.png"
+      ],
+      "runtime": null
+    }
+  ],
+  "allure": {
+    "enabled": false
+  }
+}

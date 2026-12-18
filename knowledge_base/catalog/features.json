@@ -1,0 +1,1914 @@
+{
+  "schema_version": 1,
+  "statuses": [
+    "done",
+    "partial",
+    "planned",
+    "blocked",
+    "deferred"
+  ],
+  "features": [
+    {
+      "id": "UI-FOUNDATION",
+      "title": "全站 UI 基础规则（按钮尺寸/小胶囊/紧凑空态）",
+      "area": "前端基础",
+      "status": "done",
+      "priority": "P0",
+      "summary": "批次 1 通用规则：AppButton 手机端 min-height 由 104rpx 统一为 $touch-min(88rpx) 且纵向 padding 归零（手机按钮高度 44-48px，e2e 断言）；新增全局 .pill-action 小胶囊规范（56rpx 高、999rpx 圆角、主色软底，用于卡头与行内次要动作，每卡头最多一枚、同动作页面只出现一次）；AppStatePanel 新增 compact prop（默认 false，紧凑空态一行 <=112rpx + 动作文字链 + 语义 iconName）。同时修复 AppButton 缩短后底部操作层被 tabbar 拦截的问题（BuildingActions/BuildingCreateSheet 弹层 z-index 提升至 1000）；车辆/主体区有数据时保留「绑定已有」文字链入口（与空态互斥，能力不丢）。批次 2（合入交付）：楼栋列表指标补分母与「—」、户格去状态文字改底色+图例、全未登记引导条、小区管理面板行式动作；楼栋详情三工作台改行式入口互斥展开。批次 4：车位主体/登记车辆两区块统一卡头单胶囊 + 空态一行（users/car 图标 + 绑定文字链）+ 有数据时「+ 添加」与绑定 ghost 链；车位费账单行三按钮改两胶囊（作废收进流水区、修复冗余 AppButton 标签）。批次 5：统计首页四模块入口从折叠卡提为常显列表（免展开可点）、快捷区改胶囊行、导出弹层 84vh 改 60dvh 半屏；删除未注册孤儿双份 pages/statistics/detail.vue 与 trend.vue（路由仅 index 版）。批次 6：成员行内「管理」按钮整行可点 + 编辑面板 84vh 改 60dvh + 加载更多文字链；群组行内三按钮收成整行入口（停用/删除进编辑面板危险分区）、创建/加入入口胶囊化、资产范围默认平铺、加载更多文字链；角色编辑器高级权限默认平铺、84vh 改 60dvh（1 主 1 次 + 停用独立分区已符合）；数据导入模板下载改胶囊行（上传主按钮保留）；审计筛选 toggle 内联改底部弹层、行尾详情改 ›（行信息已含谁/做了什么/何时）。批次 7（P1 评估）：P1 清单 22 页经逐一核对，多数项（车位台账筛选/操作记录分段/统计页分段与期间/登录与引导按钮尺寸等）在 main 上已被并行会话批次或批次 1 规则覆盖（parking/statistics 页无旧形态 picker 或 toggle 残留；ledger-form/space-form 为并行会话活文件不作改动）；剩余项的尺寸规范由 AppFormField/AppButton 全局规则统一承接。",
+      "target_phase": "全站优化批次 1",
+      "completion_commit": "4c61ecbe0984124d8ceb7b5cd63f49789f7029b6",
+      "completion_branch": "main",
+      "requirements": [],
+      "source_paths": [
+        "frontend/src/components/base/AppButton.vue",
+        "frontend/src/components/base/AppStatePanel.vue",
+        "frontend/src/styles/pill-action.scss",
+        "frontend/src/pages/building-extra/components/RoomVehiclesSection.vue",
+        "frontend/src/pages/building-extra/components/RoomSubjectsSection.vue"
+      ],
+      "test_paths": [
+        "frontend/e2e/button-alignment.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/runs/20260920-ui-batch1/"
+      ],
+      "depends_on": [],
+      "risks": []
+    },
+    {
+      "id": "DOC-BASELINE",
+      "title": "产品与技术文档基线",
+      "area": "治理",
+      "status": "done",
+      "priority": "P0",
+      "summary": "建立产品需求、权限、状态机、前后端架构、数据模型和验收标准七份事实源文档。",
+      "target_phase": "阶段 0",
+      "completion_commit": "74f5d06175763c9f9492e87bfaead9f1d3f0ee29",
+      "completion_branch": "main",
+      "requirements": [],
+      "source_paths": [
+        "01-产品需求文档.md",
+        "02-角色权限矩阵.md",
+        "03-业务状态机.md",
+        "04-前端技术架构.md",
+        "05-后端接口设计.md",
+        "06-数据模型.md",
+        "07-验收标准.md"
+      ],
+      "test_paths": [],
+      "evidence_paths": [],
+      "depends_on": [],
+      "risks": []
+    },
+    {
+      "id": "ENGINE-SCAFFOLD",
+      "title": "uni-app 与 FastAPI 工程骨架",
+      "area": "工程基础",
+      "status": "done",
+      "priority": "P0",
+      "summary": "创建 uni-app + Vue 3 + TypeScript 前端和 Python + FastAPI 后端，可构建 H5 与微信小程序。",
+      "target_phase": "Phase 1A",
+      "completion_commit": "d387846d33c96b14fb827e1b52740bb6e881b9d6",
+      "completion_branch": "phase/1a-engine-scaffold",
+      "requirements": [
+        "AC-GEN-001"
+      ],
+      "source_paths": [
+        "frontend/package.json",
+        "backend/pyproject.toml",
+        "frontend/src/pages.json",
+        "backend/app/main.py"
+      ],
+      "test_paths": [
+        "backend/tests/test_health.py",
+        "frontend/tests/env.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1A-前后端工程骨架-任务包与验收.md"
+      ],
+      "depends_on": [
+        "DOC-BASELINE"
+      ],
+      "risks": []
+    },
+    {
+      "id": "HARNESS-GATES",
+      "title": "Harness 仓库治理与审批门禁",
+      "area": "治理",
+      "status": "done",
+      "priority": "P0",
+      "summary": "建立任务包、审批策略、Git 门禁、持续验证和敏感信息扫描。",
+      "target_phase": "Harness Baseline",
+      "completion_commit": "2ffa462a552cc60011e9c076f4f81e592ba8d6da",
+      "completion_branch": "phase/harness-baseline",
+      "requirements": [],
+      "source_paths": [
+        "AGENTS.md",
+        "harness/ACCEPTANCE.md",
+        "harness/approval-policy.json",
+        "scripts/verify.sh"
+      ],
+      "test_paths": [
+        "scripts/check_harness.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/HARNESS-BASELINE-仓库治理审批与持续验证基线-任务包与验收.md"
+      ],
+      "depends_on": [
+        "DOC-BASELINE"
+      ],
+      "risks": []
+    },
+    {
+      "id": "API-CONTRACT",
+      "title": "统一响应、错误处理与 OpenAPI 契约",
+      "area": "后端基础",
+      "status": "done",
+      "priority": "P0",
+      "summary": "实现版本化成功/错误响应、请求 ID、中间件和可验证 OpenAPI 快照。",
+      "target_phase": "Phase 1B-A",
+      "completion_commit": "91b23caab65b72d42d28487479d8e0fb9efb6137",
+      "completion_branch": "phase/1b-http-contract",
+      "requirements": [
+        "AC-AUTH-002"
+      ],
+      "source_paths": [
+        "backend/app/api/responses.py",
+        "backend/app/core/exception_handlers.py",
+        "openapi/openapi.json"
+      ],
+      "test_paths": [
+        "backend/tests/test_health.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1B-A-统一响应错误处理与OpenAPI契约-任务包与验收.md"
+      ],
+      "depends_on": [
+        "ENGINE-SCAFFOLD"
+      ],
+      "risks": []
+    },
+    {
+      "id": "FRONTEND-TRANSPORT",
+      "title": "前端请求策略、幂等和作用域注入",
+      "area": "前端基础",
+      "status": "done",
+      "priority": "P0",
+      "summary": "统一请求头、超时、幂等键、受控 method override 和一次性认证重试策略。",
+      "target_phase": "Phase 1B-B",
+      "completion_commit": "df315ae98d8871db80f1d480872781236da2c40a",
+      "completion_branch": "phase/1b-frontend-transport",
+      "requirements": [
+        "FR-AUTH-004"
+      ],
+      "source_paths": [
+        "frontend/src/api/request.ts",
+        "frontend/src/api/policy.ts",
+        "frontend/src/api/context.ts"
+      ],
+      "test_paths": [
+        "frontend/tests/policy.test.ts",
+        "frontend/tests/session-refresh.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1B-B-前端会话作用域幂等与超时请求策略-任务包与验收.md"
+      ],
+      "depends_on": [
+        "ENGINE-SCAFFOLD",
+        "API-CONTRACT"
+      ],
+      "risks": []
+    },
+    {
+      "id": "DATABASE-RUNTIME",
+      "title": "PostgreSQL 异步运行时与治理模型基类",
+      "area": "数据基础",
+      "status": "done",
+      "priority": "P0",
+      "summary": "建立 SQLAlchemy asyncio、显式连接配置、受治理 Base/mixin 和 Alembic 运行环境。",
+      "target_phase": "Phase 1B-C",
+      "completion_commit": "55f512da70212983ac0d42d8922d636bfcb9bf04",
+      "completion_branch": "phase/1b-database-runtime",
+      "requirements": [],
+      "source_paths": [
+        "backend/app/infrastructure/database.py",
+        "backend/app/models/base.py",
+        "backend/alembic/env.py"
+      ],
+      "test_paths": [
+        "backend/tests/test_database_runtime.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1B-C-PostgreSQL异步运行时与治理模型基类-任务包与验收.md"
+      ],
+      "depends_on": [
+        "ENGINE-SCAFFOLD"
+      ],
+      "risks": []
+    },
+    {
+      "id": "AUTH-PRIVACY-SHELL",
+      "title": "微信认证适配、隐私门禁与登录页",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "平台 adapter 与严格配置共同解析微信登录能力；H5/未启用 Provider 首屏明确不可用，可用态继续执行隐私协议门禁。开发环境同时满足 VITE_APP_ENV=development 与 VITE_H5_DEV_LOGIN_ENABLED=true 时，H5 和微信开发者工具可显示预置身份入口并调用真实认证 API；生产环境或关闭开关时不显示。常规登录页保留标题、同意勾选和登录按钮。",
+      "target_phase": "Phase 1C-A",
+      "completion_commit": "05ed65a3d3bdbc596cf5aa8a086386803b5605f2",
+      "completion_branch": "phase/1c-auth-shell",
+      "requirements": [
+        "FR-AUTH-001",
+        "FR-AUTH-002",
+        "AC-AUTH-001"
+      ],
+      "source_paths": [
+        "frontend/src/pages/auth/login/index.vue",
+        "frontend/src/services/wechat.ts",
+        "backend/app/infrastructure/wechat.py"
+      ],
+      "test_paths": [
+        "frontend/tests/login-model.test.ts",
+        "frontend/tests/wechat-capability.test.ts",
+        "frontend/e2e/batch1-design-evidence.spec.ts",
+        "backend/tests/test_wechat_identity.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1C-A-微信认证适配隐私门禁与登录页-任务包与验收.md",
+        "harness/evidence/runs/20261002-devtools-login/README.md"
+      ],
+      "depends_on": [
+        "FRONTEND-TRANSPORT",
+        "API-CONTRACT"
+      ],
+      "risks": [
+        "真实 AppID/AppSecret 与真机登录仍需发布侧人工配置和 smoke"
+      ]
+    },
+    {
+      "id": "AUTH-LEGAL-CONTRACT",
+      "title": "隐私和服务协议版本化同意契约",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "提供可阅读协议页面、精确版本号、UTC 同意时间和服务端可审计同意模型。",
+      "target_phase": "Phase 1C-B",
+      "completion_commit": "555867ec9640c3af3e24a8170f6f63fd9b22b9ce",
+      "completion_branch": "phase/1c-privacy-contract",
+      "requirements": [
+        "FR-AUTH-001",
+        "AC-AUTH-001"
+      ],
+      "source_paths": [
+        "frontend/src/auth/consent.ts",
+        "frontend/src/pages/auth/privacy/index.vue",
+        "frontend/src/pages/auth/terms/index.vue"
+      ],
+      "test_paths": [
+        "frontend/tests/consent.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1C-B-隐私服务协议与版本化同意契约-任务包与验收.md"
+      ],
+      "depends_on": [
+        "AUTH-PRIVACY-SHELL"
+      ],
+      "risks": [
+        "上线文本仍需法务和微信平台复核"
+      ]
+    },
+    {
+      "id": "AUTH-ROUTE-GUARD",
+      "title": "登录路由守卫与受控开发预览",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "匿名深链重定向登录，开发预览只在 development 内存会话中显式启用。",
+      "target_phase": "Phase 1C-C",
+      "completion_commit": "7bababdb3e734e1cb3d2da383053f1e58c31f8ff",
+      "completion_branch": "phase/1c-route-guard",
+      "requirements": [
+        "FR-AUTH-005"
+      ],
+      "source_paths": [
+        "frontend/src/router/access.ts",
+        "frontend/src/composables/useProtectedPage.ts"
+      ],
+      "test_paths": [
+        "frontend/tests/route-access.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1C-C-登录路由守卫与受控开发预览-任务包与验收.md"
+      ],
+      "depends_on": [
+        "AUTH-PRIVACY-SHELL"
+      ],
+      "risks": []
+    },
+    {
+      "id": "IDENTITY-SCHEMA",
+      "title": "身份、组织、权限与会话数据库基线",
+      "area": "数据基础",
+      "status": "done",
+      "priority": "P0",
+      "summary": "首个 Alembic revision 创建身份组织事实层、8 个角色、13 项权限和跨租户约束。",
+      "target_phase": "Phase 1D",
+      "completion_commit": "e9fe376d2f726de2d96e1d2ec8bc38db092b0941",
+      "completion_branch": "phase/1d-identity-schema",
+      "requirements": [
+        "FR-GRP-001",
+        "FR-GRP-002",
+        "FR-RBAC-001"
+      ],
+      "source_paths": [
+        "backend/alembic/versions/20260804_0001_identity_organization.py",
+        "backend/app/models/identity_organization.py"
+      ],
+      "test_paths": [
+        "backend/tests/test_identity_schema.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1D-身份组织权限与会话数据库基线-任务包与验收.md"
+      ],
+      "depends_on": [
+        "DATABASE-RUNTIME"
+      ],
+      "risks": [
+        "业务域表尚未迁移"
+      ]
+    },
+    {
+      "id": "IDENTITY-SESSION-CORE",
+      "title": "微信身份保护与不透明会话令牌",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "微信标识加密/哈希保存，access/refresh token 只持久化哈希，并提供会话 repository。",
+      "target_phase": "Phase 1E-A",
+      "completion_commit": "9d44079572a70df32ed375a20db2254401759d54",
+      "completion_branch": "phase/1e-a-identity-session-core",
+      "requirements": [
+        "FR-AUTH-002",
+        "FR-AUTH-005"
+      ],
+      "source_paths": [
+        "backend/app/domains/identity/security.py",
+        "backend/app/domains/identity/repository.py",
+        "backend/app/domains/identity/session_service.py"
+      ],
+      "test_paths": [
+        "backend/tests/test_identity_session_core.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1E-A-微信身份保护与不透明会话令牌-任务包与验收.md"
+      ],
+      "depends_on": [
+        "IDENTITY-SCHEMA"
+      ],
+      "risks": []
+    },
+    {
+      "id": "AUTH-LOGIN-API",
+      "title": "隐私同意、微信身份与原子登录接口",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "POST /auth/wechat/login 原子解析身份、记录同意并签发默认拒绝的无作用域会话。",
+      "target_phase": "Phase 1E-B",
+      "completion_commit": "8b7e631207431533d7c1af09677ec0725599f4ac",
+      "completion_branch": "phase/1e-b-auth-api",
+      "requirements": [
+        "FR-AUTH-002",
+        "AC-AUTH-002",
+        "AC-AUTH-003"
+      ],
+      "source_paths": [
+        "backend/app/api/v1/auth.py",
+        "backend/app/domains/identity/service.py"
+      ],
+      "test_paths": [
+        "backend/tests/test_auth_api.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1E-B-隐私同意微信身份与原子登录接口-任务包与验收.md"
+      ],
+      "depends_on": [
+        "AUTH-LEGAL-CONTRACT",
+        "IDENTITY-SESSION-CORE"
+      ],
+      "risks": [
+        "真实 AppID/AppSecret 不进入仓库，体验版登录仍需人工 smoke"
+      ]
+    },
+    {
+      "id": "AUTH-SCOPE-LIFECYCLE",
+      "title": "会话刷新、退出与租户小区作用域绑定",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "实现 current session、作用域绑定、令牌轮换、成员失效和安全退出。前端 restore 若已有进行中的 refresh，即使 access token 已写入也要等 applyScope 完成，避免楼栋首页在小区未绑定时把列表当成空并跳过 /buildings。",
+      "target_phase": "Phase 1E-C",
+      "completion_commit": "7262db6341d18de686661b2a093c28f45189e100",
+      "completion_branch": "phase/1e-c-session-scope",
+      "requirements": [
+        "FR-AUTH-004",
+        "FR-AUTH-005",
+        "AC-AUTH-007"
+      ],
+      "source_paths": [
+        "backend/app/api/v1/auth.py",
+        "backend/app/domains/identity/session_service.py",
+        "frontend/src/services/auth.ts",
+        "frontend/src/pages/building/index.vue",
+        "frontend/src/App.vue",
+        "frontend/src/composables/useProtectedPage.ts"
+      ],
+      "test_paths": [
+        "backend/tests/test_session_scope_api.py",
+        "frontend/tests/auth-service.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1E-C-会话刷新退出与租户小区作用域绑定-任务包与验收.md"
+      ],
+      "depends_on": [
+        "AUTH-LOGIN-API"
+      ],
+      "risks": []
+    },
+    {
+      "id": "FRONTEND-AUTH-LIFECYCLE",
+      "title": "前端登录、会话恢复、刷新和安全退出",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "前端接入后端登录/refresh/logout，access token 仅内存保存，refresh 最小化持久化。",
+      "target_phase": "Phase 1F-A",
+      "completion_commit": "b5a7d7c737c0d23a7e9874354e4efbfcb2938ac4",
+      "completion_branch": "phase/1f-a-frontend-auth-session",
+      "requirements": [
+        "FR-AUTH-002",
+        "FR-AUTH-004",
+        "FR-SET-001"
+      ],
+      "source_paths": [
+        "frontend/src/services/auth.ts",
+        "frontend/src/stores/session.ts",
+        "frontend/src/auth/session-persistence.ts"
+      ],
+      "test_paths": [
+        "frontend/tests/session-persistence.test.ts",
+        "frontend/tests/session-refresh.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1F-A-前端登录会话恢复刷新与安全退出-任务包与验收.md"
+      ],
+      "depends_on": [
+        "AUTH-SCOPE-LIFECYCLE",
+        "FRONTEND-TRANSPORT"
+      ],
+      "risks": []
+    },
+    {
+      "id": "ONBOARDING-UI",
+      "title": "创建或加入物业的首次初始化引导",
+      "area": "初始化",
+      "status": "done",
+      "priority": "P0",
+      "summary": "创建/加入模式已接入真实工作区初始化和邀请接受事务，包含幂等、错误恢复和作用域绑定。选择小区页已去掉描述性说明，保留物业名、小区名、进入工作区和新增小区。",
+      "target_phase": "Phase 1F-B",
+      "completion_commit": "9c107348248e98b4512e7743ff847b342a029497",
+      "completion_branch": "phase/1f-b-a-onboarding-ui",
+      "requirements": [
+        "FR-AUTH-003",
+        "AC-AUTH-004",
+        "AC-AUTH-005",
+        "AC-AUTH-006"
+      ],
+      "source_paths": [
+        "frontend/src/pages/onboarding/index.vue",
+        "frontend/src/pages/onboarding/model.ts"
+      ],
+      "test_paths": [
+        "frontend/tests/onboarding-model.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1F-B-A-创建或加入物业的首次初始化引导-任务包与验收.md"
+      ],
+      "depends_on": [
+        "FRONTEND-AUTH-LIFECYCLE"
+      ],
+      "risks": []
+    },
+    {
+      "id": "WORKSPACE-INITIALIZATION-DOMAIN",
+      "title": "新物业工作区原子初始化领域契约",
+      "area": "初始化",
+      "status": "done",
+      "priority": "P0",
+      "summary": "已完成租户、小区、OWNER、试用订阅、幂等、PostgreSQL adapter、迁移和 HTTP API 原子初始化。",
+      "target_phase": "Phase 1F-B-B",
+      "completion_commit": "f89aa2a71200ed6b4d3e8f325a12ec4fd3f847ca",
+      "completion_branch": "phase/1f-b-b-a-initialization-domain",
+      "requirements": [
+        "FR-AUTH-003",
+        "FR-SUB-001",
+        "AC-AUTH-004"
+      ],
+      "source_paths": [
+        "backend/app/domains/organization/initialization_service.py",
+        "backend/app/domains/organization/schemas.py"
+      ],
+      "test_paths": [
+        "backend/tests/test_workspace_initialization_service.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1F-B-B-A-新物业工作区原子初始化领域契约-任务包与验收.md"
+      ],
+      "depends_on": [
+        "IDENTITY-SCHEMA",
+        "AUTH-SCOPE-LIFECYCLE"
+      ],
+      "risks": []
+    },
+    {
+      "id": "AVAILABLE-SCOPES-API",
+      "title": "可绑定租户小区作用域查询接口",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "GET /auth/session/scopes 根据有效成员和数据范围计算候选租户与小区。",
+      "target_phase": "Phase 1F-C-A",
+      "completion_commit": "009b6c2ace187c4b83a152db948d42f190b31b16",
+      "completion_branch": "phase/1f-c-a-available-scopes-api",
+      "requirements": [
+        "FR-AUTH-004"
+      ],
+      "source_paths": [
+        "backend/app/api/v1/auth.py",
+        "backend/app/domains/identity/repository.py"
+      ],
+      "test_paths": [
+        "backend/tests/test_available_scopes_api.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1F-C-A-可绑定租户小区作用域查询接口-任务包与验收.md"
+      ],
+      "depends_on": [
+        "AUTH-SCOPE-LIFECYCLE"
+      ],
+      "risks": []
+    },
+    {
+      "id": "SCOPE-SELECTOR-UI",
+      "title": "前端小区选择、会话绑定与深链守卫",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "候选小区按租户分组，绑定结果匹配后写入 scopeStore，失败保持未绑定。",
+      "target_phase": "Phase 1F-C-B",
+      "completion_commit": "aac9fdfe618c650b573be0b62ebbb0f84c26cf86",
+      "completion_branch": "phase/1f-c-b-scope-selector-ui",
+      "requirements": [
+        "FR-AUTH-004",
+        "AC-GEN-003"
+      ],
+      "source_paths": [
+        "frontend/src/pages/onboarding/scopes/index.vue",
+        "frontend/src/services/scopes.ts",
+        "frontend/src/stores/scope.ts"
+      ],
+      "test_paths": [
+        "frontend/tests/scope-selector-model.test.ts",
+        "frontend/tests/scope-store.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1F-C-B-前端小区选择会话绑定与深链守卫-任务包与验收.md"
+      ],
+      "depends_on": [
+        "AVAILABLE-SCOPES-API",
+        "FRONTEND-AUTH-LIFECYCLE"
+      ],
+      "risks": []
+    },
+    {
+      "id": "SCOPE-DISPLAY-SWITCH",
+      "title": "当前小区展示与切换入口",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "小区选择与会话绑定仍由 scopeStore 提供，不暴露 UUID 或恢复陈旧名称。楼栋、车位、商铺首页现以内联下拉框提供小区切换（useCommunityScope composable，登录后有小区即显示，选项含当前/权限数，切换后各页重载数据并记住最近小区），统计与我的暂无；切到尚无楼栋的小区时楼栋页显示创建引导空态（当前小区还没有楼栋 + 新增提示），不再空白。",
+      "target_phase": "Phase 1F-C-C",
+      "completion_commit": "976749d5cf81e081843e092d2ff13a7e94e623e4",
+      "completion_branch": "phase/1f-c-c-scope-display-switch",
+      "requirements": [
+        "FR-AUTH-004",
+        "AC-GEN-003"
+      ],
+      "source_paths": [
+        "frontend/src/components/base/AppPage.vue",
+        "frontend/src/pages/profile/index.vue",
+        "frontend/src/stores/scope.ts",
+        "frontend/src/pages/building/index.vue",
+        "frontend/src/pages/shop/index.vue",
+        "frontend/src/pages/statistics/index.vue"
+      ],
+      "test_paths": [
+        "frontend/tests/scope-store.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1F-C-C-当前小区展示与切换入口-任务包与验收.md"
+      ],
+      "depends_on": [
+        "SCOPE-SELECTOR-UI"
+      ],
+      "risks": []
+    },
+    {
+      "id": "ACCEPTANCE-EVIDENCE",
+      "title": "Playwright UI 截图与 pytest API 验收凭证",
+      "area": "质量保障",
+      "status": "done",
+      "priority": "P0",
+      "summary": "生成 7 张 UI 截图和 10 次脱敏 API 请求响应记录，并纳入统一验证。",
+      "target_phase": "Phase 1G-A",
+      "completion_commit": "46f8e761df2ca501c8d6c925a1ae36b4eaaaa128",
+      "completion_branch": "phase/1g-a-automated-acceptance-evidence",
+      "requirements": [
+        "AC-AUTH-001",
+        "AC-AUTH-002",
+        "AC-AUTH-007",
+        "AC-GEN-003"
+      ],
+      "source_paths": [
+        "frontend/e2e/evidence.spec.ts",
+        "backend/tests/test_api_acceptance_evidence.py",
+        "scripts/check_acceptance_evidence.py"
+      ],
+      "test_paths": [
+        "frontend/e2e/evidence.spec.ts",
+        "backend/tests/test_api_acceptance_evidence.py",
+        "backend/tests/test_api_evidence_redaction.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1G-A-Playwright截图与pytest接口验收凭证-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1G-A/api/API验收记录.md"
+      ],
+      "depends_on": [
+        "SCOPE-DISPLAY-SWITCH",
+        "ONBOARDING-UI"
+      ],
+      "risks": []
+    },
+    {
+      "id": "EVIDENCE-NAMING",
+      "title": "历史验收凭证可读命名治理",
+      "area": "治理",
+      "status": "done",
+      "priority": "P1",
+      "summary": "历史任务包文件名增加具体交付主题，README 与验证脚本同步引用并强制命名规则。",
+      "target_phase": "Phase 1G-A",
+      "completion_commit": "eb45814dd68a1014f52457042820bd9e65e85695",
+      "completion_branch": "phase/1g-a-automated-acceptance-evidence",
+      "requirements": [],
+      "source_paths": [
+        "AGENTS.md",
+        "README.md",
+        "scripts/verify.sh"
+      ],
+      "test_paths": [
+        "scripts/check_harness.py"
+      ],
+      "evidence_paths": [],
+      "depends_on": [
+        "HARNESS-GATES"
+      ],
+      "risks": []
+    },
+    {
+      "id": "KNOWLEDGE-BASE",
+      "title": "增量项目知识库与版本状态检索",
+      "area": "知识库",
+      "status": "done",
+      "priority": "P0",
+      "summary": "已建立 Git/代码/文档/OpenAPI/验收凭证增量索引、功能状态目录、关系图、CLI、本地 Web 检索和维护手册。",
+      "target_phase": "Phase 1H-A",
+      "completion_commit": "50268e971564672d239d95bb6fd6a978e4a7a487",
+      "completion_branch": "phase/1h-a-incremental-knowledge-base",
+      "requirements": [],
+      "source_paths": [
+        "knowledge_base/store.py",
+        "knowledge_base/catalog/features.json",
+        "knowledge_base/server.py",
+        "knowledge_base/web/app.js",
+        "knowledge_base/TECHNICAL_IMPLEMENTATION_GUIDE.md"
+      ],
+      "test_paths": [
+        "knowledge_base/tests/test_store.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1H-A-增量项目知识库与版本状态检索-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1H-A/UI验收记录.md",
+        "harness/evidence/PHASE-1H-B-知识库可复制技术实现手册-任务包与验收.md"
+      ],
+      "depends_on": [
+        "DOC-BASELINE",
+        "HARNESS-GATES",
+        "ACCEPTANCE-EVIDENCE"
+      ],
+      "risks": [
+        "当前索引为本地 SQLite 派生产物，团队成员需要运行同步命令"
+      ]
+    },
+    {
+      "id": "WORKSPACE-PERSISTENCE-API",
+      "title": "物业工作区初始化迁移、Adapter 与 HTTP API",
+      "area": "初始化",
+      "status": "done",
+      "priority": "P0",
+      "summary": "新增试用计划、订阅、初始化幂等记录，原子创建租户、小区、OWNER 成员和会话作用域。",
+      "target_phase": "Phase 1F-B-B",
+      "completion_commit": "9ee7dc3125f331b095ff31e1c59ac10e151426f0",
+      "completion_branch": "phase/1i-d-onboarding-create-integration",
+      "requirements": [
+        "FR-AUTH-003",
+        "FR-SUB-001",
+        "AC-AUTH-004"
+      ],
+      "source_paths": [
+        "backend/app/domains/organization/postgres_gateway.py",
+        "backend/app/api/v1/tenants.py",
+        "frontend/src/pages/onboarding/index.vue",
+        "openapi/openapi.json"
+      ],
+      "test_paths": [
+        "backend/tests/test_workspace_initialization_api.py",
+        "frontend/e2e/workspace-create-evidence.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1I-C-创建物业HTTP接口与请求响应凭证-任务包与验收.md",
+        "harness/evidence/PHASE-1I-D-前端创建物业接入与Playwright截图凭证-任务包与验收.md"
+      ],
+      "depends_on": [
+        "WORKSPACE-INITIALIZATION-DOMAIN"
+      ],
+      "risks": []
+    },
+    {
+      "id": "INVITATION-JOIN",
+      "title": "群组限时邀请码与原子加入",
+      "area": "初始化",
+      "status": "done",
+      "priority": "P0",
+      "summary": "每个群组同一时间最多一条有效邀请码，由群组页生成、重新生成和停用；接受时原子计数并创建最低权限成员，拒绝过期、撤销、用尽和已加入。",
+      "target_phase": "Phase 1F-B-C",
+      "completion_commit": "ae5cfb9135e43d4b1d7a09b8a8b731e93e94e8be",
+      "completion_branch": "phase/1j-d-onboarding-invitation-integration",
+      "requirements": [
+        "FR-AUTH-003",
+        "FR-GRP-001",
+        "AC-AUTH-005",
+        "AC-AUTH-006"
+      ],
+      "source_paths": [
+        "backend/app/domains/organization/invitation_service.py",
+        "backend/app/api/v1/invitations.py",
+        "frontend/src/services/invitations.ts",
+        "frontend/src/pages/onboarding/index.vue",
+        "openapi/openapi.json",
+        "backend/app/domains/organization/postgres_group_gateway.py",
+        "backend/app/api/v1/groups.py",
+        "frontend/src/pages/profile/groups/index.vue"
+      ],
+      "test_paths": [
+        "backend/tests/test_invitation_api.py",
+        "frontend/tests/invitations-service.test.ts",
+        "frontend/e2e/invitation-join-evidence.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1J-C-邀请码创建撤销接受API与请求响应凭证-任务包与验收.md",
+        "harness/evidence/PHASE-1J-D-前端邀请码加入真实接口与Playwright截图凭证-任务包与验收.md"
+      ],
+      "depends_on": [
+        "WORKSPACE-PERSISTENCE-API"
+      ],
+      "risks": []
+    },
+    {
+      "id": "GROUP-CHAT",
+      "title": "我的群组进入群聊与本地消息闭环",
+      "area": "协作",
+      "status": "partial",
+      "priority": "P1",
+      "summary": "群组列表行点击进入聊天，齿轮保留成员身份/群组配置；实现 PostgreSQL 消息、已读、举报，FastAPI 鉴权/幂等/限流，短期签名图片和单进程 WebSocket 实时广播。首版支持文字、图片、历史、未读、失败重试和断线补拉；已接入微信文本 msgSecCheck、图片 mediaCheckAsync + 验签回调、pending/approved/rejected 状态和举报处置，聊天图片上限 5MB；OpenIM 服务端适配仍未完成。",
+      "target_phase": "群聊切片 1",
+      "completion_commit": "",
+      "completion_branch": "main",
+      "requirements": [
+        "FR-CHAT-001",
+        "FR-CHAT-002",
+        "FR-CHAT-003",
+        "FR-CHAT-004",
+        "FR-CHAT-005",
+        "FR-CHAT-006",
+        "AC-CHAT-001",
+        "AC-CHAT-002",
+        "AC-CHAT-003",
+        "AC-CHAT-004"
+      ],
+      "source_paths": [
+        "backend/app/api/v1/chat.py",
+        "backend/app/domains/chat/hub.py",
+        "backend/app/domains/chat/postgres_repository.py",
+        "backend/app/domains/chat/schemas.py",
+        "backend/app/domains/chat/security.py",
+        "backend/app/models/chat.py",
+        "backend/alembic/versions/20261025_0071_chat.py",
+        "frontend/src/services/chat.ts",
+        "frontend/src/stores/chat.ts",
+        "frontend/src/pages/chat/room/index.vue",
+        "frontend/src/pages/profile/groups/index.vue",
+        "openapi/openapi.json"
+      ],
+      "test_paths": [
+        "backend/tests/test_chat_api.py",
+        "backend/tests/test_chat_hub.py",
+        "backend/tests/test_chat_schemas.py",
+        "backend/tests/test_chat_security.py",
+        "frontend/tests/chat-service.test.ts",
+        "frontend/tests/chat-store.test.ts",
+        "frontend/tests/chat-groups-entry.test.ts",
+        "frontend/e2e/group-chat.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/runs/20261025-group-chat/"
+      ],
+      "depends_on": [
+        "INVITATION-JOIN"
+      ],
+      "risks": [
+        "异步图片审核依赖微信消息推送回调配置，上线前必须配置回调 Token/URL 并完成真实验证",
+        "WebSocket 当前仅支持单 API worker；多 worker 需共享 pub/sub",
+        "OpenIM 客户端 SDK 为 GPL-3.0-only，服务端镜像当前不可达，尚未启用"
+      ]
+    },
+    {
+      "id": "BUILDING-ROOMS",
+      "title": "Building Generation V2 与楼栋户号纵向切片",
+      "area": "楼栋",
+      "status": "done",
+      "priority": "P0",
+      "summary": "楼栋创建已收成单页表单，并可从列表以页内弹层打开；编辑名称复用同一表单且结构只读。户号从列表打开 RoomQuickSheet：左右贴边的底部弹层，标题同一行是「楼栋 · 户号」加居住状态胶囊，副行是楼层、面积和小区，右上角关闭；客户性质、客户类型和户号修改不在弹层上，改到户号详情页后立即 PATCH；客户性质 5–1 分对应绿/蓝/灰/橙/红圆点，客户类型 A–D 对应绿/蓝/橙/红色块，选项含标题与说明；四张纵向摘要卡（业主/物业费/租户/水电）无数据时显示暖橙「+ 新增」，有数据时显示摘要，点击进入独立登记页；业主/租户摘要显示姓名和明文电话（写权限下 include_sensitive）；四张卡下面是「户号设置」（居住状态、彩色标签、备注）和居中的「查看户号完整详情」；弹层底边贴住底部 Tab；物业费改在独立页按年月筛选，显示该账期的本期费用、已缴、未缴和缴费状态；没有账单时只显示该年已登记金额，这一页不再编辑年度预存，水电独立页维护整表；识别标注回到登记弹层居住状态之下、保存按钮之上：八项分色标签即时开关（选中实心浅蓝、未选浅灰），底栏「保存」按户立即 PATCH rooms / features 持久（草稿以服务端基线做差异，Idempotency-Key 幂等），重开弹层读回保持选中；标注行下新增「标注备注」入口，跳到户登记页居住特征区维护逐项数量与备注；设置页保留八项配色，首页户格继续显示彩色标记。网格展示服务端最新客户类型与标签，楼栋首页不再有待提交汇总条与「提交所有修改」。打开时锁定楼栋页背景滚动。楼栋首页户格与户弹层居住状态改用方案B暖调色彩（长住 #0d9488、度假 #0891b2、已租 #eab308、待租 #f97316、已收楼 #57534e、装修中 #dc2626，未收楼/未登记/空置 #e7e2db 配暖深灰文字 #57534e/#78716c）；底部 tab 选中亮起色改为主橙 #ea580c 并重染五枚选中图标，$color-primary 品牌主色不变；楼栋模块残留的浅蓝按钮（访客登录/工作台/区块标题操作/户弹层保存与确认/登记页底栏）与选中小区的淡蓝状态统一改为暖调主色 token（$color-primary/soft/border/text），随后主操作按钮（新建楼栋/户弹层保存与确认/登记页底栏/小区编辑确认等）再统一为暖橙 #ea580c（$color-warm-accent，与底部 tab 选中一致，hover #c2410c）；其后把全局主色 $color-primary（含 strong/hover/text/soft/border 派生色）与 $color-warm-primary 系列也统一为暖橙 #ea580c/hover #c2410c，统计/我的模块主色随之与楼栋/商铺/底部 tab 一致，特征标签选中 #c5e0ee 与客户类型/居住状态选择器浅蓝保持刻意识别色；户格按居住状态填色并在左上角以浅色胶囊显示居住状态（未收楼/长住/度假/已租/待租/已收楼/装修中等），户格根节点改为 view role=button（微信原生 button 会自带省略号并忽略 flex），胶囊按三字文案贴边、A–D 绝对定位右上角不挤胶囊宽度，不再省略为「未…」；同一元素上动态 aria-label 与 @click 并用会让 uni-app mp-weixin 编译把 bindtap 键位错配成点击死链，已去掉户格上的动态 aria-label；右上角对已设客户类型展示 44rpx 白底彩色字母 A–D 徽章（绿/蓝/橙/红字，不再用白字小色块），选中的特征标签以更小的彩色圆底单字提示图标展示（售/孩/宠/老/残/车/党/保）。设置页列出八项标签颜色。单元户号网格返回 customer_type；楼层号改为置顶软色徽章（primary-soft 底、主色文字，随行顶对齐），不再灰色悬在层块中部。年度预存数据仍在 room_property_fee_years，户号物业费页只读；水电整表不回到弹层。仍保留避难层、剔除房号、最终预览指纹、building_floors 事实和 active 状态契约。国内手机号摘要去掉 +86，按 11 位展示；存储与提交仍走 E.164。楼栋首页 onShow 始终等待认证恢复完成后再拉楼栋列表。批次 2：楼栋列表指标卡补分母与无数据「—」、房间格去除重复状态文字改状态底色（连 aria-label + 顶部图例行）、全未登记引导条、小区管理面板动作改行式入口（危险操作独立分区）；楼栋详情三个工作台（物业费批量生成/批量抄表/表计初始化）从同屏三块改为行式入口 + 互斥展开。房间详情页居住特征从整页批量表单改为一行一项标签列表 + 点开底部面板单项保存（未登记/无/有三态标签，带备注橙点，核实信息收进面板底部小字），完整度口径与后端三态校验、统计聚合不变。户号详情页同步清理重复信息：房号只在页面标题出现一次，属性（建筑面积/客户性质/客户类型/居住状态/备注标签）改为五行可点列表（空值统一「未设置」），主体区标题固定「户号主体」、数量作次要文字（N 个关系）、新建/绑定入口收敛为卡头胶囊+空态文字链、主体行整行可点（调整/解除能力保留），只读提示收为页脚小字并新增底部「编辑户号资料」主按钮。收尾轮：AppStatePanel 新增 compact 模式（默认 false，四区块空态统一为≤56px 一行，语义图标 users/car/chart-bar/水滴形 map-pin，动作降为文字链）；顶部位置信息只留 hero 一行（pageDescription 改用途说明，楼栋名空兜底「未设置楼栋」）；卡头动作用小胶囊且与空态文字链动作互补（新建/绑定各有其一）；水电「月度记录」仅在有条数时渲染；新建主体表单收紧（类型胶囊、字段 44px、删除/增加电话改文字链、关系类型内联选择行）。P0 验证见 harness/evidence/runs/20260905-building-ui-optimization/report.md；微信真机视觉 smoke 尚未通过。业主快捷卡在户号已有业主时按钮显示「修改」（无业主仍为「新增」，只读为「查看」）；户号业主登记页进入后自动回填已保存业主资料（含完整电话，写权限下），标题为「修改业主信息」，提交走 PATCH 更新原主体而非新建绑定，关系保持主/共同业主不变。物业费账期选择器在年份模式下，「今年」「去年」「明年」「近三年」只高亮对应年份，不再把未选中的业务年一并点亮。楼栋户格底色与居住状态按钮使用同一套颜色：长住青绿、度假青、已租黄、待租橙、已收楼深灰、装修中红，未登记/未收楼/空置同为浅暖灰；保存后户格立即按该状态上色，欠费户格仍用浅红底。租户快捷卡在户号已有租户时按钮显示「修改」（无租户仍为「新增」，只读为「查看」）；租户登记页进入后回填已保存租户资料，标题为「修改租户信息」，提交走 PATCH 更新原主体。业主和租户登记页电话只能输入 11 位数字，保存时必须是 11 位手机号。新建楼栋保存后立即重新加载全部楼栋并选中刚保存的楼栋，不再用新楼栋编号过滤列表。户号主面板只留业主、物业费、租户、水电四张 2×2 卡：有数据时显示当前摘要，无数据时显示暖橙色「+ 新增」。备注、业主原声、居住状态和八项识别标注移到「户号设置」页，在该页保存后返回。客户性质和客户类型在户号详情页立即 PATCH。水电费页按设计分成水费、电费两段，展示表计胶囊、最新账单、虚线出账和历史账单。出账年份从 2000 到业务年下一年，月份 1–12。选中已有未缴月份走更正；已缴费须先撤销。选中晚于最近账单的月份新开，跳月不累计以前的用量；已有更晚账单的空月不能插入。金额仍由服务端按读数差和单价计算；没有表计时先登记再出账。出账和编辑都可以切换业主表、固定水厂表或物业自用表。新增账单会把所选类型写回在用表计，编辑已有账单只改这一张的计费表单。业主表按填写的本期读数乘单价计费，不和上一期比较。固定水厂表填写账单金额，提交为用量 1、单价等于该金额。物业自用表不向业主出账。页面暂时去掉修改表计。删除、编辑和撤销缴费不再要求用户填写原因，请求里仍带固定原因。手改上期读数没有接口，页面不提供。业主和租户表单个人只留姓名与一个手机，企业只留企业名称和统一社会信用代码；身份证、车牌、企业类别、是否商业化和行业类型没有存储字段，不在表单中新增。楼栋首页在 chip 下方、入住率卡片上方增加独立的「楼栋详情」行，点击进入楼栋详情；户号加载中、失败或当前单元无户号时仍显示，住户首页和功能预览不显示。楼栋 chip 单击只切换楼栋，不再长按删除，删除只留在详情页。详情页顺序改为摘要、管理入口（物业费批量生成、批量抄表、表计初始化及其展开的工作台）、楼栋管理、单元与户号。楼栋首页顶栏显示物业名称；小区名、新增、编辑和管理放在同一上下文，楼栋芯片、楼栋详情和入住率/收缴率/出租率收进同一张卡片。新增、编辑和切换仍走原有小区接口。2026-09-25 楼栋首页户格按用户反馈定稿：整卡显示所选居住状态对应的颜色（roomCellTone，欠费红底红字优先，浅色状态配深字、鲜艳状态配白字），布局为状态词左上、房号加粗其下、右上角 A–D 白底彩字徽章、底部识别标注；不展示业主与物业费文字行（用户明确要求删除）；图例固定展示 LIVING_STATUS_OPTIONS 全部九个状态（未登记/长住/度假/已租/待租/空置/已收楼/未收楼/装修中），色值与卡片同源；楼栋芯片选中态追加 ✓；入住率/收缴率/出租率改为三张圆角白卡，收缴率数值用主橙强调；首页空态文案改为「当前楼栋暂无户号」；楼层徽章恢复 $color-primary-soft 软色置顶样式。2026-09-25 修复户号设置保存不生效：selectLivingStatus 曾直接改 room.value 导致 submit 差异比较基线被污染、PATCH 永不触发，改为加载时快照 baseline（状态/标签/原声/version）并与 draft 比较，模板选中态读 draft；保存返回后首页 onShow 在弹层打开时强刷当前楼栋网格（selectBuilding force）并递增弹层 reloadToken。户号快捷层与租户/业主登记页只认 status=active 的主体关系，历史解绑租户不再计入「等N人」；修改租户信息页删除右上角「重新填写」header action（被小程序胶囊遮挡）。Playwright 覆盖：设置保存 PATCH 载荷（version+living_status，经 X-HTTP-Method-Override）与网格刷新、有效租户计数。2026-09-25 楼栋首页按用户反馈二次调整：楼栋横向芯片行改为楼栋下拉框（building-dropdown，触发器显示当前楼栋名+caret，面板列出全部楼栋及户数、当前项高亮，静态 aria-label「切换楼栋」），「新增」与「楼栋详情」保留在下拉框右侧；恢复「单元与户号」分区：标题+当前单元户数，单元选择改为下拉框（unit-dropdown，样式对齐小区下拉），网格只渲染所选单元的户号，入住率/收缴率/出租率与图例保持整栋口径不随单元切换重算；空态区分「当前楼栋暂无户号」（无单元）与「当前单元暂无户号」（所选单元无户）。数据仍一次取回全部单元后本地过滤，无新增接口。2026-09-26 楼栋首页按方案A重排（依据用户提示词.txt分析）：楼栋与单元合成一条级联选择条（楼栋▾ › 单元▾，触发器 88rpx，「›」分隔），「+ 楼栋」按钮与「楼栋详情›」同行；两个下拉面板改为文档流内展开（flex-basis 100% 下推内容），彻底解决面板遮挡图例；单单元楼栋自动隐藏单元段（unitSelectorVisible = units.length > 1），「单元与户号」标题行合并为「标题 · N 户 + + 户号」；小区行「新增」改「+ 小区」、楼栋「新增」改「+ 楼栋」消除新增语义歧义；图例折叠为常用 4 项 +「全部 9 项」展开开关（88rpx 触控）；「+ 户号」为占位入口（点击提示暂未开放并引导批量导入）——因 POST /rooms 仅在 05 文档、OpenAPI 与后端均未实现，记 REVIEW-20260926-001。2026-09-26 楼栋首页按 ui-design-building-list-fix 修正稿 c05（暖橙·与 token 一致）落地三处红框修正：①表头块——「当前小区」eyebrow + 小区名（28rpx/700，仍为切换下拉）+ 规模行（去掉与顶部重复的 tenantName），右侧新增/编辑/管理合并为一条发丝分隔的分段动作条（community-actbar，修掉 88rpx 方宽渲染成圆的问题），编辑不了时仍按权限显示；②舞台卡拆层——第一行只放整宽楼栋选择器（名字+room_count 户数+caret，圆角改 r-md），第二行只放动作：「＋新增」由虚线胶囊（plus.png 为全白废图）改为 accent-soft 实底圆角矩形，楼栋详情升级为等宽下钻行（楼图标+标题+说明「单元与户号 · 抄表 · 账单生成」+›）；③三指标合并为一张卡三栏：标签与分子分母同排、大数字、10rpx 比例轨道条（只表比例不画趋势），删除硬编码的收缴率主色，改为 value=0 时降权 muted；单元下拉回到「单元与户号 · N 个单元」分区并改为整宽样式（带所选单元户数），+ 户号占位保留；小区下拉面板保持文档流外但楼栋/单元面板均为下推展开。证据 harness/evidence/runs/20260926-building-list-fix/ui-h5/。2026-09-26 楼栋首页按 ui-design-building-exec d7（口令确认：①保持现状，③④⑤⑥+行合并落地）：③小区行三个分段按钮（新增/编辑/管理）改为单个 88rpx ⋯ 溢出菜单（community-menu），触发器两态——未选中白底发丝描边次级色、选中（弹层开）主色浅底主色描边主色字且尺寸不变，由 aria-expanded 同步；菜单项四态照 d3 映射：选中/主操作=primary-soft 浅底+圆角+主色字（新增小区）、未选中=无底框圆角仅发丝分隔+图标文字对齐（编辑小区，保留 :disabled 降透明保 44px 命中）、当前项=弱化文字不加底（小区管理，由 communityManagerOpen 驱动）、危险态不渲染（现网无删除小区入口）；菜单分组标题「小区」，尾注接真实计数（当前小区权限数 N 项权限、编辑项显示「当前」），不保留假的「3 项」；data-testid open-community-create/-edit/-manager 原样保留并新增 open-community-menu。④「单元与户号」区块整体删除（-102px 首屏），＋户号搬进动作行第二行（building-add-room，100rpx 与档案行等高）；多单元楼栋单元选择器降级为舞台卡内整宽第二行（unit-select-row，units.length>1 才渲染，单单元零冗余），unitSectionVisible 保留作数据口径（displayedRooms/roomsEmptyText 仍消费）。⑤楼栋详情→楼栋档案（图标字「楼」→「档」，说明行「单元与户号 · 抄表 · 账单生成」保留——行合并后可用宽 184px>需 136.8px 不再截断）。⑥「＋ 新增」→「＋ 新增楼栋」并上移到行 1 与楼栋下拉同行（行合并零高度成本：两版舞台卡均约 133px），空态提示同步改「+ 新增楼栋」。图例收起态顺序改为长住/度假/已租/未登记（LEGEND_COLLAPSED_ORDER）。①三指标卡保持首屏现状。e2e-real 两处社区操作步骤先点 open-community-menu 再点目标项。证据 harness/evidence/runs/20260926-building-d7/ui-h5/。2026-09-26 楼栋首页红框区域按 d7 设计图校正纵向节奏与位置：表头块→舞台卡、舞台卡→指标卡、指标卡→图例、图例→房格四处大段间距统一为 16px（$spacing-4，此前误用 8.3px），舞台卡内边距 24→26rpx 对齐 133px 总高，楼栋档案入口内边距/间距对齐设计值（0 26rpx / gap 20rpx），图例提示「点击房间查看详情」独占一行右对齐（flex-basis 100%），指标卡三栏列间距 20→24rpx。单单元楼栋不渲染单元选择行（unitSelectorVisible 仅 units.length>1），与设计图红框内两行结构一致。2026-09-26 修正行合并后「＋ 新增楼栋」的形态：d7 设计稿里它是 accent-soft 实底方块按钮（约 99.8×46px），上一轮误做成无底纯文字；现恢复 $color-primary-soft 底 + $color-primary-border 描边 + $radius-card 圆角、min-height 88rpx 与同行下拉等高、padding 0 24rpx，实测宽 96.6px（差 3.2px 在稿内注明的 ±4.3px 字体容差内）；同时给 .building-dropdown 补 flex:1 1 auto，下拉实测 222.8px 对齐几何表 221.7px，行 1 恢复「两块布局」。实测截图 harness/evidence/runs/20260926-building-d7/ui-h5/d7-block-button.png。2026-09-26 按用户决定撤回 d7 的 ④-1/④-3：恢复 d7 之前的「单元与户号」区块（指标卡之后：标题 + N 个单元 + ＋ 户号占位按钮在行尾 + 整宽单元下拉，任何有单元的楼栋都显示下拉，单单元也不隐藏），＋ 户号从舞台卡动作行搬回区块行尾；舞台卡行 2 只剩「楼栋档案」入口；删除 unit-select-row 与 building-add-room 样式及 unitSelectorVisible 变量。区块间距对齐 d7 几何（指标卡→单元区块 16px）。2026-09-26 按用户要求两项调整：①⋯ 菜单里三个小区操作各自拆为独立子页面——新增子包 pages/community-extra（editor/index 支持 create/edit 双模式，query community_id 区分；manager/index 管理列表 + 行内启用/停用/删除风险确认），首页菜单三项改为 uni.navigateTo，删除首页内联 community-editor/community-manager 面板及全部相关状态与函数（draft/risk/submit/hydrate 等），编辑保存后 navigateBack 回管理页（管理页 onShow 重载列表），创建成功 bind 新小区作用域后 switchTab 回楼栋 Tab，菜单「编辑小区」disabled 简化为 !currentManagedCommunity，测试 shop-wechat-button-stacking 的弹层关闭断言改指向新 editor 页面，e2e-real 断言改为子页面返回层级（编辑保存→管理页可见→goBack→首页计数）；②楼栋首页大段间距收紧——发现此前误用 $spacing-4（64rpx=32px），实际设计几何 16px 应为 $spacing-2（32rpx），表头→舞台卡、舞台卡→指标卡、指标卡→单元区块、单元区块→图例、图例→房格五处统一改为 16px 实测 16.6px，图例提示「点击房间查看详情」独占一行右对齐。证据 harness/evidence/runs/20260926-community-subpages/ui-h5/（菜单/编辑页/管理页/首页间距）。2026-09-26 小区子页面微调（用户反馈）：编辑/管理子页面删除面板右上角的 × 关闭图标及返回逻辑（导航交给原生返回键），移除不再使用的 AppIcon 引用；编辑页底部取消/保存按钮恢复横向排列并加 24rpx 间距（补回迁移时遗漏的 display:flex）；测试 shop-wechat-button-stacking 弹层关闭断言改为「标题行不含原生 button 且无 close 元素」。截图 harness/evidence/runs/20260926-community-subpages/ui-h5/editor-no-close.png、manager-no-close.png。2026-09-26 楼栋详情管理入口对齐设计稿 b02（ui-design/index.html）：三入口合并为一张卡三行，每行 = 60rpx 图标片（ledger 主色片 / edit 信息蓝片 / reset 暖灰片）+ 标题 + 副说明 + 右侧值（物业费=业务年、批量抄表=当前月份、表计初始化不显示值——无可推导状态，不伪造），行间发丝分隔；同轮修正 REVIEW-20260925-001 的接线错误：批量抄表入口改挂 BuildingUtilityWorkbench（读数草稿），表计初始化入口改挂 BuildingUtilityMeterWorkbench（表计），批量抄表确认与结果文案由「创建并生效」改为「创建 N 条读数草稿」，评审项关闭。另：新建楼栋（useBuildingWizard.initialize）不再预填小区名称，新增时小区名称留空由用户填写（该字段不参与 createBuilding 载荷，仅 UI 展示）。2026-09-26 楼栋详情整页按 b02 设计补齐剩余差异：①摘要卡重排——顶部为状态胶囊（绿点+使用中）+「版本 v N」灰胶囊+右侧小区名（scopeStore.communityName），下方三列指标改为标签在上（单元/户号/楼层）、大数值在下、发丝竖分隔，楼层带 F 后缀；②楼栋管理改为行卡：编辑名称行（›）+ 删除楼栋行（红字 + 右侧「结构不可恢复」提示），操作确认流程不变；③单元选择从整宽下拉改为设计稿的 chips（「N 单元 · M 户」，active 浅橙底），区块头右侧显示整栋户数；④户号列表从楼层格改为 b02 行卡：房号大字 + 业主：已登记/未登记 + 「YYYY 物业费：状态」两行 + 右侧居住状态胶囊（12% 透明度同色底、浅色状态用暖灰底灰字），不再显示特征摘要与客户类型字母（首页网格与户号详情仍保留）；导航栏标题动态设为楼栋名（与设计 ‹ 1楼栋 一致）。e2e：building-lifecycle 标题断言指向 .uni-page-head__title，room-cell 选择器改 room-row。截图 harness/evidence/runs/20260926-building-detail-b02/ui-h5/b02-landing.png。2026-09-26 楼栋名称编辑流修正：①useBuildingWizard.returnToList 编辑模式改为 uni.navigateBack（从楼栋详情进入，取消/保存成功都应返回上一个子页面而非 switchTab 回主页面），新建模式保持回楼栋 Tab；②新建/编辑楼栋页删除左上角 × 返回按钮（已有底部取消按钮，防止重复入口与叠字），保存成功按钮文案按模式显示「返回楼栋详情 / 返回楼栋列表」；③楼栋详情页新增 onShow 刷新（从编辑子页返回时重载楼栋并重设导航栏标题）。e2e building-lifecycle 同步编辑保存返回层级与标题断言（.uni-page-head__title）。2026-09-26 三项微调：①楼栋下拉面板由文档流平铺改回悬浮覆盖层（.building-dropdown__panel absolute 定位在舞台卡内、z-index 40、覆盖楼栋档案与下方内容、不再挤占页面排版，.building-stage overflow 改 visible）；②楼栋详情摘要卡对齐 b02：指标数值放大到 44rpx、行标签改 22rpx muted；③户号详情五行属性中的建筑面积/居住状态/备注标签点击统一唤起「编辑 XX」底部弹窗（已如此，明确保留），弹窗内居住状态由下拉改为图4 的选项 chip 列表（八项按 LIVING_STATUS_OPTIONS 渲染，选中实底同色、未选中白底彩描边，选色沿用 livingStatusColor）。截图 harness/evidence/runs/20260926-building-fixes3/ui-h5/（下拉悬浮覆盖层、统一编辑弹窗）。 2026-09-27 楼栋详情摘要卡对齐设计稿 02：去掉页内重复的楼栋名（名称只留导航栏），摘要改为白底圆角卡片，内含状态胶囊、版本胶囊、右侧小区名和三列指标（楼层字号略小）。 2026-09-27 户号快捷弹层标题下红框处直接展示并可编辑客户性质、客户类型：两枚描边胶囊（未设置时显示「客户性质」「客户类型」），点击弹出与户号详情相同的选项并立即 PATCH /rooms/{id}；保存后刷新当前楼栋户格上的 A–D 字母。无 building.write 或户号非 active 时只提示不能修改。2026-09-27 楼栋详情三个管理入口改为页内线描图标（账单、水滴、时钟），不再依赖未注册进该页的 AppIcon；楼栋首页单元下拉与户号图例之间去掉叠放的两段 32rpx 空白。2026-09-27 新建楼栋弹层和独立页的名称字段标签由「楼栋」改为「楼栋名称」；编辑名称页同样使用「楼栋名称」。新建楼栋弹层和独立页去掉不参与创建请求的「小区名称」；楼栋始终建在当前选中的小区下。本轮（0.2.0）：后端新增补单元 POST /buildings/{building_id}/units、改单元名 PATCH /units/{unit_id}、补户号 POST /units/{unit_id}/rooms 三个结构接口（版本锁+幂等键，单元序号顺延上限 99，房号归一化），OpenAPI 同步；前端新建楼栋固定生成「1单元」并移除单/多单元选择与单元数字段；首页信息架构合并为同一行：小区下拉靠左、楼栋横向胶囊（当前项高亮）＋「＋新增」、小区⋯菜单靠右，楼栋档案入口卡移除；长按楼栋胶囊弹出「修改参数（进楼栋详情）/删除楼栋（确认弹窗，需 building.delete 且 active）」操作单；楼栋详情页移除「单元与户号」区块（单元切换、改单元名、+单元、户号列表），保留摘要与三个批量工作台，工作台完成后静默刷新楼栋摘要；底部弹层组件贴底全覆盖（去右上角关闭、标题居中、含安全区底距）。2026-09-29 楼栋首页去掉「单元与户号」分区，各单元户号合并进同一楼层网格，楼层从低到高正序排列；避难层没有户号时渲染为「避难层」间隔行，剔除层和不生成户号的普通层不显示。物业名称、小区下拉、楼栋胶囊、新增、小区菜单和入住率/收缴率/出租率放在同一吸顶块，从屏幕顶部盖住状态栏，户号不能滚进微信胶囊。小区列表加载失败会重试一次，不再把 request:fail 原文留在页面上。户号弹层去掉与户号设置重复的「查看户号完整详情」；有楼栋写入权限时户号旁可以就地改号并保存；客户性质和客户类型按选中项显示对应颜色。2026-09-29 楼栋工作台不再把页面上内边距和吸顶标题各让出一次胶囊高度，标题静止和滚动后停在同一位置。户号弹层的户号设置卡片与底部 Tab 之间留出间距。2026-10-06 三模块缺陷修复（楼栋侧）：户号弹层的欠费标签提到第一位并真正生效危险色（此前判断串是乱码、且排在第 6 位被截断）；表计初始化后的「继续批量抄表」先切工作台再调用，不再空点；物业费缴费流水只认最后一次点击并显示加载态；住户与居住详情页的校验范围与保存范围对齐（空草稿行跳过），报错时自动切到出问题的那一页签。 2026-10-20：户号新增 move_in_date 与 resident_count，详情/编辑合同和住户页同步，迁移 20261020_0060。 楼栋户号区新增“新增户号”入口：选择单元、楼层和户号即可补建单户；户号详情新增“删除户号”，仅当无账单、住户、车辆、水电表、预置费和预存记录时允许物理删除，否则返回具体原因；新增 DELETE /api/v1/rooms/{room_id}，带乐观锁版本、幂等键、审计和 room.deleted 事件。 “我的”页开启微信右上角转发小程序首页名片；成员与权限页改为固定页框、内容区独立滚动；角色权限弹层关闭图标放大到 40rpx、44px 触控区；群组邀请码“重新生成/停用”改为标准描边按钮。",
+      "target_phase": "Phase 1L-A 至 1L-C + Building V2",
+      "completion_commit": "4ce2044bdae6eb91bdb3ea1cd8e06b502b475471",
+      "completion_branch": "phase/1k-b-governed-action-adapter",
+      "requirements": [
+        "FR-BLD-001",
+        "FR-BLD-002",
+        "FR-BLD-003",
+        "FR-BLD-004",
+        "FR-BLD-005",
+        "FR-ROOM-001",
+        "FR-ROOM-002",
+        "AC-BLD-001",
+        "AC-BLD-002",
+        "AC-BLD-003",
+        "AC-BLD-003A",
+        "AC-BLD-003B",
+        "AC-BLD-004",
+        "AC-BLD-005",
+        "AC-BLD-006"
+      ],
+      "source_paths": [
+        "frontend/src/pages/building/wizard-model.ts",
+        "frontend/src/pages/building-extra/create/useBuildingWizard.ts",
+        "backend/app/models/buildings.py",
+        "backend/app/models/__init__.py",
+        "backend/app/domains/buildings/schemas.py",
+        "backend/app/domains/buildings/service.py",
+        "backend/app/domains/buildings/postgres_repository.py",
+        "backend/app/api/v1/buildings.py",
+        "backend/app/domains/room_features/catalog.py",
+        "backend/alembic/versions/20260810_0005_buildings_rooms.py",
+        "backend/alembic/versions/20260811_0006_building_lifecycle_room_details.py",
+        "backend/alembic/versions/20260812_0012_building_generation_v2.py",
+        "backend/alembic/versions/20260916_0050_room_property_fee_years.py",
+        "backend/alembic/versions/20260916_0051_room_owner_voice.py",
+        "backend/app/domains/imports/workbook.py",
+        "openapi/openapi.json",
+        "frontend/src/services/buildings.ts",
+        "frontend/src/stores/building-generation.ts",
+        "frontend/src/stores/room-pending-edits.ts",
+        "frontend/src/pages.json",
+        "frontend/src/pages/building/index.vue",
+        "frontend/src/pages/building-extra/create/index.vue",
+        "frontend/src/pages/building-extra/detail/index.vue",
+        "frontend/src/pages/building-extra/room/index.vue",
+        "frontend/src/pages/building-extra/room-owner/index.vue",
+        "frontend/src/pages/building-extra/room-fee/index.vue",
+        "frontend/src/pages/building-extra/room-tenant/index.vue",
+        "frontend/src/pages/building-extra/room-utility/index.vue",
+        "frontend/src/pages/building-extra/room-settings/index.vue",
+        "frontend/src/pages/building/model.ts",
+        "frontend/src/pages/profile/settings/index.vue",
+        "frontend/src/components/base/AppSelectField.vue",
+        "design-system/property-parking-miniapp/pages/building-create.md",
+        "frontend/src/pages/building/components/BuildingCreateSheet.vue",
+        "frontend/src/pages/building/components/RoomQuickSheet.vue",
+        "frontend/src/static/figma/close.png",
+        "frontend/src/components/base/PeriodPicker.vue",
+        "frontend/src/pages/building-extra/components/RoomFeaturesSection.vue",
+        "frontend/src/pages/building-extra/components/RoomSubjectsSection.vue",
+        "frontend/src/pages/building/components/RoomPropertyFeeEditor.vue",
+        "frontend/src/pages/building/components/RoomRegisterPageShell.vue",
+        "frontend/src/services/auth.ts",
+        "frontend/src/pages/building/components/RoomCreateSheet.vue"
+      ],
+      "test_paths": [
+        "frontend/tests/building-wizard.test.ts",
+        "frontend/e2e/building-p0-evidence.spec.ts",
+        "backend/tests/test_building_generation.py",
+        "backend/tests/test_building_active_contract.py",
+        "backend/tests/test_buildings_schema.py",
+        "backend/tests/test_buildings_api.py",
+        "backend/tests/test_building_lifecycle.py",
+        "backend/tests/test_building_lifecycle_schema.py",
+        "backend/tests/test_building_lifecycle_api.py",
+        "backend/tests/test_import_workbook.py",
+        "backend/tests/test_import_api.py",
+        "backend/tests/test_room_property_fee_years_api.py",
+        "frontend/tests/building-model.test.ts",
+        "frontend/tests/building-room-cell-badges.test.ts",
+        "frontend/tests/room-pending-edits-store.test.ts",
+        "frontend/tests/building-generation-store.test.ts",
+        "frontend/tests/buildings-service.test.ts",
+        "frontend/e2e/building-slice-evidence.spec.ts",
+        "frontend/e2e/building-lifecycle-room-evidence.spec.ts",
+        "frontend/e2e/room-features-evidence.spec.ts",
+        "frontend/tests/auth-service.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/runs/20260923-figma-mcp-context/devtools-wechat-roomsheet-v6-1-01.png",
+        "harness/evidence/runs/20260923-figma-mcp-context/devtools-wechat-roomsheet-v7-1-01.png",
+        "harness/evidence/runs/20260923-room-sheet-figma/README.md",
+        "harness/evidence/runs/20260905-building-ui-optimization/report.md",
+        "harness/evidence/PHASE-1L-A-楼栋单元户号后端纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1L-A/数据库迁移验收记录.md",
+        "harness/evidence/runs/PHASE-1L-A/api/API验收记录.md",
+        "harness/evidence/PHASE-1L-B-楼栋列表创建详情与户号网格前端纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1L-B/UI验收记录.md",
+        "harness/evidence/PHASE-1L-C-A-楼栋生命周期与户号业务详情后端纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1L-C-A/数据库迁移验收记录.md",
+        "harness/evidence/runs/PHASE-1L-C-A/api/API验收记录.md",
+        "harness/evidence/PHASE-1L-C-B-楼栋生命周期与户号详情前端纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1L-C-B/UI验收记录.md",
+        "harness/evidence/runs/20260924-utility-figma/devtools-wechat-utility-1-01.png",
+        "harness/evidence/runs/20260924-utility-figma/devtools-wechat-utility-issue-1-01.png",
+        "harness/evidence/runs/20260924-utility-figma/README.md"
+      ],
+      "depends_on": [
+        "WORKSPACE-PERSISTENCE-API",
+        "SCOPE-DISPLAY-SWITCH"
+      ],
+      "risks": [
+        "水电等新增业务外键时必须继续扩展删除保护",
+        "微信开发者工具和真机视觉 smoke 尚未通过"
+      ]
+    },
+    {
+      "id": "OWNERS-VEHICLES",
+      "title": "业主、联系人、车辆与资产绑定",
+      "area": "楼栋",
+      "status": "done",
+      "priority": "P0",
+      "summary": "已实现自然人/企业 Subject、受保护联系方式与信用代码、房屋/商铺/车位多资产关系、主体资产聚合、租户级 Vehicle、受保护车牌、按业务字段搜索复用、附件及 RESIDENT 本人只读聚合。户号主体列表默认脱敏，`include_sensitive=true` 需 building.write 才返回明文电话。",
+      "target_phase": "Phase 1M-A 至 1M-D + Night 9",
+      "completion_commit": "c2d230382e74667ada926c16ba864818f995958b",
+      "completion_branch": "phase/1k-b-governed-action-adapter",
+      "requirements": [
+        "FR-OWNER-001",
+        "FR-OWNER-002",
+        "FR-VEH-001",
+        "AC-OWN-001",
+        "AC-OWN-002",
+        "AC-OWN-003",
+        "AC-OWN-004",
+        "AC-VEH-001",
+        "AC-VEH-002"
+      ],
+      "source_paths": [
+        "backend/app/models/people.py",
+        "backend/app/domains/people/security.py",
+        "backend/app/domains/people/schemas.py",
+        "backend/app/domains/people/postgres_repository.py",
+        "backend/app/api/v1/people.py",
+        "backend/alembic/versions/20260813_0015_subjects.py",
+        "backend/app/models/vehicles.py",
+        "backend/app/domains/vehicles/security.py",
+        "backend/app/domains/vehicles/schemas.py",
+        "backend/app/domains/vehicles/postgres_repository.py",
+        "backend/app/api/v1/vehicles.py",
+        "backend/alembic/versions/20260811_0008_vehicles_room_bindings.py",
+        "openapi/openapi.json",
+        "frontend/src/services/buildings.ts",
+        "frontend/src/pages/building/model.ts",
+        "frontend/src/pages/building-extra/room/index.vue",
+        "frontend/src/pages/building-extra/components/RoomSubjectsSection.vue",
+        "frontend/src/pages/building-extra/components/RoomVehiclesSection.vue",
+        "design-system/property-parking-miniapp/pages/room-subjects.md"
+      ],
+      "test_paths": [
+        "backend/tests/test_people_security.py",
+        "backend/tests/test_people_schema.py",
+        "backend/tests/test_people_api.py",
+        "backend/tests/test_vehicle_security.py",
+        "backend/tests/test_vehicle_schema.py",
+        "backend/tests/test_vehicle_api.py",
+        "frontend/tests/building-model.test.ts",
+        "frontend/tests/buildings-service.test.ts",
+        "frontend/e2e-real/people-vehicles-billing.spec.ts",
+        "frontend/e2e/vehicle-room-evidence.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1M-A-Person手机号保护与户号人员关系后端纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1M-A/数据库迁移验收记录.md",
+        "harness/evidence/runs/PHASE-1M-A/api/API验收记录.md",
+        "harness/evidence/PHASE-1M-B-Person户号人员关系前端纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1M-B/UI验收记录.md",
+        "harness/evidence/PHASE-1M-C-Vehicle车牌保护与户号车辆关系后端纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1M-C/数据库迁移验收记录.md",
+        "harness/evidence/runs/PHASE-1M-C/api/API验收记录.md",
+        "harness/evidence/PHASE-1M-D-Vehicle户号车辆关系前端纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1M-D/UI验收记录.md"
+      ],
+      "depends_on": [
+        "BUILDING-ROOMS"
+      ],
+      "risks": [
+        "完整手机号、信用代码、备注和车牌只能通过显式权限读取",
+        "微信真机视觉 smoke 尚未执行"
+      ]
+    },
+    {
+      "id": "PROPERTY-BILLING",
+      "title": "物业费账单、人工缴费、撤销和欠费",
+      "area": "账单",
+      "status": "done",
+      "priority": "P0",
+      "summary": "物业费以正式月账单为准，生成后直接已生效，只保留人工登记缴费。结算只有待缴、部分缴费、已缴清、已作废；逾期是独立标记，不写入结算状态。预存或欠费月数只保存备忘，不生成账单；催缴话术金额取该户未作废账单的未缴合计。批量生成先预检逐户金额，有异常不能确认；已有账单时提示改账期或先撤销流水再作废后重出。户号物业费页按年月显示本期费用、已缴、未缴、结算状态和逾期标记。同一个月的账期只写一次。没有账单的月份显示空月卡，可按固定金额、面积单价或自定义金额生成本月账单。未缴清可登记缴费，未缴费可作废，缴费流水可撤销单笔人工缴费。催缴话术按年、按月列出未缴明细后再合计。缴费流水的请求序号只认最后一次点击；未缴账单汇总不再出现「已缴 0 元」的误导。账期选择器改成上下叠的两个年份月网格：起点实心带「起」、区间浅色连成一条、终点实心带「止」，配「起始 → 结束」两步提示，点端点可只改那一端；账期支持跨年（如 2026 年 10 月到 2027 年 3 月），概览标题与月卡按跨年展开。商铺费和车位费的账单状态不变。",
+      "target_phase": "阶段 1",
+      "completion_commit": "dc3800b2d98ec2d3a6203d696a720a6fd8d391d1",
+      "completion_branch": "phase/1k-b-governed-action-adapter",
+      "requirements": [
+        "FR-FEE-001",
+        "FR-FEE-002",
+        "FR-FEE-003",
+        "FR-FEE-004",
+        "AC-FEE-001",
+        "AC-FEE-002",
+        "AC-FEE-003",
+        "AC-FEE-004"
+      ],
+      "source_paths": [
+        "backend/app/models/billing.py",
+        "backend/app/domains/billing/postgres_repository.py",
+        "backend/app/domains/billing/service.py",
+        "backend/app/domains/buildings/postgres_repository.py",
+        "backend/app/domains/statistics/postgres_repository.py",
+        "backend/app/api/v1/billing.py",
+        "frontend/src/pages/building-extra/components/RoomBillingSection.vue",
+        "frontend/src/pages/building-extra/detail/BuildingBillingWorkbench.vue",
+        "frontend/src/pages/building/components/RoomPropertyFeeEditor.vue",
+        "frontend/src/pages/building/model.ts",
+        "frontend/src/pages/statistics/rooms/index.vue",
+        "openapi/openapi.json",
+        "frontend/src/pages/building-extra/room-fee/index.vue",
+        "frontend/src/pages/building/components/RoomQuickSheet.vue"
+      ],
+      "test_paths": [
+        "backend/tests/test_billing_api.py",
+        "backend/tests/test_billing_service.py",
+        "backend/tests/test_building_lifecycle.py",
+        "frontend/tests/building-model.test.ts",
+        "frontend/e2e/billing-room-evidence.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1N-物业费账单人工缴费与凭证纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1N/api/API验收记录.md"
+      ],
+      "depends_on": [
+        "BUILDING-ROOMS",
+        "AUDIT-IDEMPOTENCY"
+      ],
+      "risks": []
+    },
+    {
+      "id": "UTILITIES",
+      "title": "水电读数、换表、更正与账单快照",
+      "area": "账单",
+      "status": "done",
+      "priority": "P0",
+      "summary": "已完成房屋、商铺、车位三类资产的水/电表计、月度读数、倒退拒绝、金额快照、发布、支付凭证、冲正、作废、更正、换表、作用域、幂等、审计和 Outbox。户弹层只展示水表/电表数量摘要，点击进入独立水电费页。该页按水费、电费展示表计、最新账单和历史账单。年份可选 2000 至业务年下一年：已有未缴月份走更正，已缴费须先撤销；更晚月份新开，空月在已有更晚账单时不能插入。各期读数不互相比较，金额由服务端按提交后的读数差计算；没有表计时先登记再出账。批量抄表预检排除 property，只有物业自用表的户号不按可出账处理。户号水电页出账和编辑都可以切换计费表单。新增账单会把所选类型写回在用表计，编辑已有账单只改这一张。业主表按本期读数乘单价计费，不和上一期比较。固定水厂表按账单金额出账，提交为用量 1、单价等于该金额。在录入读数或修改账单面板里可以直接改表计类型和表号，房间详情页和商户水电区的表计卡片也有修改入口；两处都走 set-kind 并带乐观锁版本，物业自用表不提交表号，已出账单和缴费记录不变。删除、编辑和撤销不再让用户填原因。表计读数只取已生效账单，户号弹层和商户表计行都会标出「读数」和账期，没有生效账单时显示「尚未抄表」并单独标出初始读数，资产详情卡片不会拿已作废账单当最新读数。物业费账期两端都用每月 1 号，全年账单按 1 月到 12 月首日展开，弹层标题会写清是全年还是某个月。手改上期读数没有接口。 2026-10-20：水/电默认单价收口到 config/utility-pricing（电 0.5500），户号单录拒绝物业自用表出账。",
+      "target_phase": "Phase 1O",
+      "completion_commit": "407f682eb277d157eff2194ac8da0314a1c043e3",
+      "completion_branch": "main",
+      "requirements": [
+        "FR-UTIL-001",
+        "FR-UTIL-002",
+        "FR-UTIL-003",
+        "AC-UTL-001",
+        "AC-UTL-002",
+        "AC-UTL-003",
+        "AC-UTL-004",
+        "AC-UTL-005",
+        "AC-UTL-006"
+      ],
+      "source_paths": [
+        "backend/app/models/utilities.py",
+        "backend/app/domains/utilities/postgres_repository.py",
+        "backend/app/api/v1/utilities.py",
+        "frontend/src/services/utilities.ts",
+        "frontend/src/components/utilities/RoomUtilitiesSection.vue",
+        "openapi/openapi.json",
+        "frontend/src/pages/building-extra/room-utility/index.vue",
+        "frontend/src/pages/building-extra/room-utility/period.ts",
+        "frontend/src/pages/building/components/RoomQuickSheet.vue"
+      ],
+      "test_paths": [
+        "backend/tests/test_utilities_schema.py",
+        "backend/tests/test_utilities_service.py",
+        "backend/tests/test_utilities_api.py",
+        "frontend/tests/utilities-service.test.ts",
+        "frontend/tests/room-utility-period.test.ts",
+        "frontend/tests/room-utility-meter-edit.test.ts",
+        "frontend/e2e/utilities-room-evidence.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1O-户号水电表计月度读数计费快照与更正纵向切片-任务包与验收.md",
+        "harness/evidence/runs/PHASE-1O/数据库迁移验收记录.md",
+        "harness/evidence/runs/PHASE-1O/api/API验收记录.md",
+        "harness/evidence/runs/PHASE-1O/UI验收记录.md",
+        "harness/evidence/runs/20260924-utility-figma/devtools-wechat-utility-1-01.png",
+        "harness/evidence/runs/20260924-utility-figma/devtools-wechat-utility-issue-1-01.png",
+        "harness/evidence/runs/20260924-utility-figma/README.md",
+        "harness/evidence/runs/20261004-utility-meter-edit/README.md"
+      ],
+      "depends_on": [
+        "BUILDING-ROOMS",
+        "AUDIT-IDEMPOTENCY"
+      ],
+      "risks": [
+        "微信开发者工具和真机 changed-flow smoke 尚未执行"
+      ]
+    },
+    {
+      "id": "AUDIT-IDEMPOTENCY",
+      "title": "审计日志、幂等记录、乐观锁与 Outbox",
+      "area": "后端基础",
+      "status": "done",
+      "priority": "P0",
+      "summary": "已提供不可变审计、动作幂等和 Outbox 同事务网关；审计查询、数据库抢占 worker、陈旧锁回收、指数退避、死信、站内消息/统计投影、心跳、聚合健康以及默认 dry-run、版本锁定的服务器死信重放均已完成。",
+      "target_phase": "阶段 1",
+      "completion_commit": "097d995038a34c426a662238ccc462eb97c9e710",
+      "completion_branch": "phase/1k-b-governed-action-adapter",
+      "requirements": [],
+      "source_paths": [
+        "backend/app/models/audit_outbox.py",
+        "backend/app/models/notifications.py",
+        "backend/app/domains/governance/postgres_gateway.py",
+        "backend/app/domains/governance/audit_schemas.py",
+        "backend/app/domains/governance/audit_repository.py",
+        "backend/app/domains/governance/outbox_worker.py",
+        "backend/app/domains/governance/outbox_replay.py",
+        "backend/app/api/v1/audit.py",
+        "backend/app/api/v1/health.py",
+        "backend/app/worker.py",
+        "backend/app/outbox_replay.py",
+        "backend/app/domains/buildings/postgres_repository.py",
+        "frontend/src/services/audit.ts",
+        "frontend/src/pages/profile/audit/model.ts",
+        "frontend/src/pages/profile/audit/index.vue"
+      ],
+      "test_paths": [
+        "backend/tests/test_audit_outbox_schema.py",
+        "backend/tests/test_governed_action_gateway.py",
+        "backend/tests/test_audit_api.py",
+        "backend/tests/test_outbox_runtime_schema.py",
+        "backend/tests/test_outbox_worker.py",
+        "backend/tests/test_outbox_replay.py",
+        "backend/tests/test_health.py",
+        "backend/tests/test_buildings_api.py",
+        "frontend/tests/audit-service.test.ts",
+        "frontend/tests/audit-model.test.ts",
+        "frontend/e2e-real/audit-log.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PHASE-1K-A-不可变审计动作幂等与最小Outbox迁移-任务包与验收.md",
+        "harness/evidence/PHASE-1K-B-业务变更审计幂等Outbox原子事务适配器-任务包与验收.md",
+        "harness/evidence/PHASE-1L-A-楼栋单元户号后端纵向切片-任务包与验收.md"
+      ],
+      "depends_on": [
+        "DATABASE-RUNTIME",
+        "IDENTITY-SCHEMA"
+      ],
+      "risks": [
+        "人工重放前必须先修复根因，并按单事件 dry-run、版本复核和执行后健康检查流程操作"
+      ]
+    },
+    {
+      "id": "SHOP-MODULE",
+      "title": "商铺、业主、缴费和水电专业模块",
+      "area": "商铺",
+      "status": "done",
+      "priority": "P1",
+      "summary": "已完成商铺资料、分页筛选、详情、新建/编辑、生命周期、加密备注、Subject、附件、年度商铺费（页首商铺号升为大字身份头，带经营状态标签和名称/楼栋/楼层/面积副行，账单空态有虚线引导卡；生成账单改缴费周期区间选择器：起/止年月两列 picker、跨年支持、周期摘要自动计算，最迟缴费日默认跟随周期终点可微调，替代原账单年度+开始月份+结束月份三个孤立字段；计费方式与金额同行、减免金额次排；账期选择器标签内联收紧）、支付凭证/冲正/作废、水电，以及套餐、权限、TEAM_SET/SELF、幂等、审计和 Outbox。首页顶部有小区切换下拉框（登录后有小区即显示，切小区后重载资料与 KPI）；编辑面板去掉标注文案，无记录默认不显示空态说明。新建/编辑商铺表单紧凑重排：所属楼栋与楼层同排（2:1）、商户门牌号与面积同排、经营类型与经营状态同排，窄屏（手机）下短字段网格保持并排以减小纵向高度，批量新增每行同步同一布局并带楼层负数提示；店铺列表工具栏改为一主一次（筛选自定义按钮 + 批量新增文字按钮 + 新建商铺主按钮，手机一行放下），筛选改为底部弹层：关键词、所属楼栋（全部、各楼栋、独立商铺）、经营状态、经营类型四类条件先记在草稿里，点应用筛选才刷新列表；独立商铺在已加载结果中按未关联楼栋过滤。编辑弹层四张信息卡合并为一张卡四行（整行可点、摘要单行省略）；「商铺费」「水电」两块从弹层内联表单改为独立页 pages/shop-extra/fee 与 pages/shop-extra/utility（复用 RoomRegisterPageShell、年份+月份/整年切换、汇总条与按年过滤），弹层两行改为跳转 + 当年应缴/用量摘要，作废数据不入合计。业主/租户入口统一为「添加业主信息」「添加租户信息」和「绑定已有主体」，首页以不同颜色的小标签展示主体并可点击进入独立主体页；ShopSubjectsSection 的商铺关系页隐藏主要/普通关系控件，保留固定的业主/租户关系与解除操作。商铺首页与编辑面板改用楼栋浅灰蓝主题（页底 #f3f6f9、按钮 #a8cee2、强调文字 #2d5d78）；顶部 KPI 行四格（总铺位/已出租/入驻率/欠费，数据来自统计 dashboard 的 shop 与 shop_fee 卡并在无权益或失败时整行降级隐藏）改为紧凑条并随页面滚动 sticky 悬浮（top:0）。列表改为商户信息卡（2026-09-23 按 Figma 优化）：类型渐变占位图 + 名称(空则商铺号)/经营状态徽章（待核验/自营/出租/空置/装修中，不再把资产生命周期 active 标成「使用中」），卡头下新增业态标签行（按业态着色 chip：零售橙/餐饮黄/服务绿/办公蓝/其他灰，与楼层号并列），联系人/手机号/营业时间/地址按需展示，保留楼栋·楼层·面积，手机号校验后展示并支持一键拨打；编辑弹层副标题同步展示经营状态；新增 name/contact_name/contact_phone/business_hours/address 五个可空字段真实落库（手机号 Fernet 加密存 contact_phone_ciphertext），新建/编辑可填可清空，关键词搜索覆盖名称与联系人，批量新增与筛选保留。新建商铺资料表单按设计稿重排：返回和取消顶栏，所属楼栋与楼层、门牌号与面积、经营类型与经营状态两列对齐，营业时间和详细地址各占一整行，创建按钮固定在底部；必填星号只标接口要求的门牌号、楼层、面积和经营类型，校验与字段没有改。图片档案改为 4:3 加号格子：已上传图以缩略图展示，符合 400×300 或 4:3 的图直接上传，否则先裁剪再上传；商铺卡片封面通过授权下载最新门头图显示，不新增 OpenAPI 封面字段。点击商铺卡片先打开只读详情面板，而不是直接进入编辑表单：标题为门牌号和商铺名，下面是经营类型、经营状态和位置，再是门牌号、联系人、营业时间、详细地址四行资料。四类关系在资料下方排成两列四宫格，业主和租户仍保留原标签、查看入口以及添加/绑定胶囊，商铺费与水电格子展示当年待缴或已缴清、在用水电表数量和最近已生效月份。图片档案收成一行，展开后仍用原来的门头图格子。删除和编辑固定在底部，点编辑才进入原资料表单。不新增接口字段。商铺费页按 s05 设计重排：身份卡显示门牌号胶囊、带圆点的经营状态胶囊、年份、商铺名和位置；应缴/已缴/未缴三格汇总（已缴绿色、未缴红色），金额按千分位分组显示（¥7,776.00）。账单标题行「商铺费账单 / 按缴费周期生成」同行排布；全部账单行收在一张圆角卡里，每行是账期（YYYY-MM 或 YYYY-MM–MM）、应缴金额、子行（已缴/到期）和状态胶囊（待缴/部分缴/已缴/逾期/已作废），默认不露操作按钮，点击行才展开登记缴费/缴费流水/作废；生成账单按钮固定在视口底部。状态标签缩短为「部分缴」「已缴」「逾期」以匹配设计稿。物业费与商铺费入口分开：商铺详情四宫格的商铺费格子进入商铺费页，楼栋物业费仍走楼栋模块，两者不共用页面。2026-10-06 修复：商铺费页与水电页的汇总改为随已加载数据重算（此前只在年月变化时算，首屏恒为 0），年份范围改用不带年份过滤的一次查询（此前被自锁成单一年份、翻年失效）；批量新增上限 50 同时约束实际生成，不再只改文案。 2026-10-20：商铺费生成支持 end_year 跨年账期；编辑联系人等非经营状态字段不再重复触发关系 409。",
+      "target_phase": "阶段 2",
+      "completion_commit": "d14d95d8422d01e6bd9684455d1d592084cc3c1c",
+      "completion_branch": "main",
+      "requirements": [
+        "FR-SHP-001",
+        "FR-SHP-002",
+        "FR-SHP-003",
+        "FR-SHP-004"
+      ],
+      "source_paths": [
+        "backend/alembic/versions/20260813_0018_shops.py",
+        "backend/alembic/versions/20260813_0019_shop_subjects_files.py",
+        "backend/alembic/versions/20260813_0020_shop_billing.py",
+        "backend/alembic/versions/20260813_0021_shop_utilities_payments.py",
+        "backend/app/models/shops.py",
+        "backend/app/domains/shops/security.py",
+        "backend/app/domains/shops/schemas.py",
+        "backend/app/domains/shops/service.py",
+        "backend/app/domains/shops/postgres_repository.py",
+        "backend/app/domains/billing/shop_postgres_repository.py",
+        "backend/app/api/v1/shops.py",
+        "frontend/src/services/shops.ts",
+        "frontend/src/stores/shops.ts",
+        "frontend/src/pages/shop/model.ts",
+        "frontend/src/pages/shop/index.vue",
+        "frontend/src/pages/shop/components/ShopFilesSection.vue",
+        "frontend/src/pages/shop/storefront-image.ts",
+        "frontend/src/pages/shop/shop-storefront-export.ts",
+        "frontend/src/pages/shop/shop-cover-cache.ts",
+        "frontend/src/pages/shop/components/ShopSubjectsSection.vue",
+        "frontend/src/pages/shop-extra/owner/index.vue",
+        "frontend/src/pages/shop-extra/tenant/index.vue",
+        "frontend/src/pages/shop/useShopSubjectPage.ts",
+        "frontend/src/pages.json"
+      ],
+      "test_paths": [
+        "backend/tests/test_shops_schema.py",
+        "backend/tests/test_shops_security.py",
+        "backend/tests/test_shops_service.py",
+        "backend/tests/test_shops_api.py",
+        "backend/tests/test_shop_subjects_files_schema.py",
+        "backend/tests/test_shop_billing_repository.py",
+        "backend/tests/test_shop_billing_service.py",
+        "backend/tests/test_utilities_repository.py",
+        "frontend/tests/shops-service.test.ts",
+        "frontend/tests/shop-model.test.ts",
+        "frontend/tests/shop-storefront-image.test.ts",
+        "frontend/tests/shop-cover-cache.test.ts",
+        "frontend/tests/shop-files-section.test.ts",
+        "frontend/tests/shop-filters-compact.test.ts",
+        "frontend/tests/shop-card-operation-status.test.ts",
+        "frontend/e2e-real/shops-ledger.spec.ts",
+        "frontend/e2e/shop-owner-tenant-pages.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/runs/NIGHT-13/验收记录.md",
+        "harness/evidence/runs/NIGHT-13/UI验收记录.md",
+        "harness/evidence/runs/20260923-figma-shop-optimize/"
+      ],
+      "depends_on": [
+        "OWNERS-VEHICLES",
+        "PROPERTY-BILLING",
+        "SUBSCRIPTION-RBAC"
+      ],
+      "risks": [
+        "微信真机 changed-flow smoke 尚未执行"
+      ]
+    },
+    {
+      "id": "PARKING-MODULE",
+      "title": "车位事实清单、预览生成、主体车辆和车位费",
+      "area": "车位",
+      "status": "done",
+      "priority": "P1",
+      "summary": "已以实际车位清单为权威实现规则/楼层分区覆盖/明确清单、最终预览指纹、复杂属性、受控重生成、五列布局、多主体、多车辆、附件、车位费、水电、欠费和主要使用关系。首页已隐藏整条小区栏、车库标题/分区副标题、布局页「地图编辑」入口和地图来源说明栏，保留切片与车库设置；地图编辑器页面仍保留但不从布局入口进入。宽屏 H5（windowWidth≥700）下车位首页改为五列车库在左、地图在右并排显示，切换按钮在宽屏完全隐藏（v-if=!isWide）；窄屏/手机改用搜索行内单个「列表/地图」切换按钮往返切换（view-switch，去掉整行分段控件），默认展示列表（此前默认地图）。车库设置改为车库信息行内的「车库管理」描边按钮（ledger-row，gear-six 图标），并删除独立车库设置行。首页、筛选、五列车库、选中底栏与详情/表单统一全站暖橙主题（页底 #fff8f3、主色 #ea580c、强调文字 #c2410c），深色数字孪生地图画布保留；风格令牌经 tokens.scss 单一来源（light-blue.scss 与页面级硬编码浅蓝值已删除）。车位首页移除即将到期的 VIP 试用横幅（VipStatusBanner 仅保留在车位详情），并在车库选择上方加小区切换下拉框（登录后有小区即显示，展开选项含当前/权限数，bindAvailableScope 切换后重载车库与车位，记住最近小区）；车位详情页移除 VIP 试用横幅与占位更多按钮，业主/使用人、车辆、车位费、预留、水电、操作记录六张单行摘要卡合并为一张「更多信息」卡（按行跳转），状态标签收紧到车位号右上、删除与其重复的基础位置资料卡，使用主体改为信息行（空态右侧小 chips 新建主体/绑定已有并带选中态高亮，有数据变查看/收起，媒体查询不再把标题行压成纵向），保留「尚未登记主体，车位当前按空位口径展示」说明；新建主体表单紧凑重排（主体类型+姓名一行、联系电话+电话标签一行，面板字段间距收紧），登记使用深链在 mp 端等待组件挂载后自动打开面板；车库行右侧新增带文字的「+ 新增车库」按钮（进车库创建流程，无车库也显示），搜索行移除无文字的加号/热力图标按钮，热力开关改为地图视图下带文字的「热力图/关闭热力」按钮；当 generation 配置缺失时，车位数据从 layout 实际车位数据反推楼层与分区。新增车位表单（ledger-form）重做楼层与区域可读性：楼层号/区域代号/车位数固定标签、楼层卡「楼层 N」标号、区域块缩进+左竖线、删除统一 × 图标按层级分放（aria-label）、关闭输入框清除钮、预计生成区补编号示例（按真实 createParkingSpaceNo 推导）与编号规则、顶部说明收成可展开提示条；小屏 440px 车位数标签换行降级保留。2026-09-26 车库管理两项逻辑修正：①编辑车库诚实化——后端 PATCH /parking-ledgers/{id} 只支持改名义（update_name），但表单编辑模式此前照常渲染楼层/分区/编号的可编辑控件，保存时适配器只提交 name 导致结构改动被静默丢弃；现在编辑模式把楼层号、区域代号、车位数全部禁用为只读，隐藏增加/删除楼层与分区按钮和编号示例，并显示「车库结构暂不支持修改，可删除车库后重建」提示；同时接通后端已有的 DELETE /parking-ledgers/{id}（parking.delete 权限 + version + 不可撤销提示 + 至少 2 字符原因），底栏在编辑模式且有权限时出现红色「删除车库」，删除成功后 switchTab 回车位 Tab。②层级切换弹层（切换车库/楼层/分区）改为逐级选定：选车库或楼层后面板保持打开并刷新下一级分组（新车库默认第一层第一个分区，选楼层默认该层第一个分区），选定分区才关闭；车库只剩一层一个分区时选完车库自动收起，楼层只有一个分区时选完楼层自动收起；弹层头部增加「选车库或楼层后可继续细选，点分区直接定位」提示。e2e parking-layout-split 同步新交互：选 B2 后面板保持打开、点「B 分区」收起且面包屑定位到分区。已知边界：分区代号重复校验（同楼层）在未合并分支 fix/duplicate-zone-code（09bda11）中；跨车库同名分区合法（车位编号唯一性限定在车库内 uq_parking_spaces_ledger_number_active）。证据 harness/evidence/runs/20260926-parking-fixes/ui-h5/。2026-10-06 修复：缴费与冲正改为透传账单版本（此前写死 1，第二次缴费与任何冲正都会被 409 拒绝）；车位编辑只提交后端可写字段并使用表单版本（使用状态/费用状态/摘要/备注改为只读展示，此前编辑看似成功实际不落库）；快捷面板新增主体按已有主要主体判断 is_primary；地图「发布」改为把当前文档写成新版本，历史版本回滚如实报「后台暂不支持」而不是静默载入最新版。",
+      "target_phase": "阶段 2",
+      "completion_commit": "d14d95d8422d01e6bd9684455d1d592084cc3c1c",
+      "completion_branch": "main",
+      "requirements": [
+        "FR-PRK-001",
+        "FR-PRK-002",
+        "FR-PRK-003",
+        "FR-PRK-004",
+        "FR-PRK-005",
+        "AC-PRK-001",
+        "AC-PRK-002",
+        "AC-PRK-003",
+        "AC-PRK-004",
+        "AC-PRK-005"
+      ],
+      "source_paths": [
+        "backend/alembic/versions/20260813_0022_parking_ledgers.py",
+        "backend/alembic/versions/20260813_0023_parking_relationships.py",
+        "backend/alembic/versions/20260813_0024_parking_billing.py",
+        "backend/alembic/versions/20260813_0025_parking_utilities.py",
+        "backend/app/models/parking.py",
+        "backend/app/domains/parking/service.py",
+        "backend/app/domains/parking/postgres_repository.py",
+        "backend/app/domains/billing/parking_postgres_repository.py",
+        "backend/app/api/v1/parking.py",
+        "frontend/src/services/parking.ts",
+        "frontend/src/repositories/assets/api.ts",
+        "frontend/src/repositories/assets/local.ts",
+        "frontend/src/repositories/assets/seed.ts",
+        "frontend/src/stores/parking.ts",
+        "frontend/src/stores/parking-draft.ts",
+        "frontend/src/components/assets/ParkingSpaceGrid.vue",
+        "frontend/src/domain/assets/presentation.ts",
+        "frontend/src/domain/assets/types.ts",
+        "frontend/src/domain/people/room-marks.ts",
+        "frontend/src/pages/building/model.ts",
+        "frontend/src/pages.json",
+        "frontend/src/pages/parking/index.vue",
+        "frontend/src/pages/parking/layout/index.vue",
+        "frontend/src/pages/parking/layout/navigation.ts",
+        "frontend/src/pages/parking-extra/detail/index.vue",
+        "frontend/src/pages/parking/components/ParkingSubjectSummary.vue",
+        "frontend/src/pages/parking/components/ParkingSubjectsSection.vue",
+        "frontend/src/pages/parking/components/subject-marks.ts",
+        "frontend/src/pages/parking/subjects/index.vue",
+        "frontend/src/pages/parking/model.ts",
+        "openapi/openapi.json"
+      ],
+      "test_paths": [
+        "backend/tests/test_parking_service.py",
+        "backend/tests/test_parking_api.py",
+        "backend/tests/test_parking_billing_repository.py",
+        "backend/tests/test_parking_billing_api.py",
+        "backend/tests/test_parking_utilities_api.py",
+        "frontend/tests/parking-model.test.ts",
+        "frontend/tests/parking-service.test.ts",
+        "frontend/tests/parking-layout-navigation.test.ts",
+        "frontend/tests/parking-detail.test.ts",
+        "frontend/tests/parking-grid.test.ts",
+        "frontend/tests/assets-api-generation-gating.test.ts",
+        "frontend/e2e/parking-detail-simplification.spec.ts",
+        "frontend/e2e-real/parking-ledger-preview.spec.ts"
+      ],
+      "evidence_paths": [],
+      "depends_on": [
+        "OWNERS-VEHICLES",
+        "SUBJECT-MODEL",
+        "PROPERTY-BILLING",
+        "SUBSCRIPTION-RBAC"
+      ],
+      "risks": [
+        "已有产权、租赁、车辆、附件、账单或水电历史后禁止静默重建",
+        "微信真机 changed-flow smoke 尚未执行"
+      ]
+    },
+    {
+      "id": "SUBJECT-MODEL",
+      "title": "自然人、企业主体与多资产关系模型",
+      "area": "主体与关系",
+      "status": "done",
+      "priority": "P1",
+      "summary": "已建立 subject_type=individual|organization 的统一主体，完成受保护联系方式/统一社会信用代码、房屋/商铺/车位关系、主体资产聚合、旧 Person 非空数据迁移、真实 H5 企业复用和 RESIDENT 本人绑定。户弹层与业主草稿把 +86 中国大陆 11 位手机号显示成纯数字，不改后端 E.164 存储。",
+      "target_phase": "Night 9",
+      "completion_commit": "bdb469bb9247fb2b2d7a4fd9cac94d966961694a",
+      "completion_branch": "main",
+      "requirements": [
+        "AC-SUBJECT-001"
+      ],
+      "source_paths": [
+        "backend/alembic/versions/20260813_0015_subjects.py",
+        "backend/app/models/people.py",
+        "backend/app/domains/people/security.py",
+        "backend/app/domains/people/schemas.py",
+        "backend/app/domains/people/postgres_repository.py",
+        "backend/app/api/v1/people.py",
+        "frontend/src/services/buildings.ts",
+        "frontend/src/pages/building/model.ts",
+        "frontend/src/pages/building-extra/components/RoomSubjectsSection.vue",
+        "design-system/property-parking-miniapp/pages/room-subjects.md",
+        "05-后端接口设计.md",
+        "06-数据模型.md",
+        "07-验收标准.md"
+      ],
+      "test_paths": [
+        "backend/tests/test_people_security.py",
+        "backend/tests/test_people_schema.py",
+        "backend/tests/test_people_api.py",
+        "frontend/tests/building-model.test.ts",
+        "frontend/tests/buildings-service.test.ts",
+        "frontend/e2e-real/people-vehicles-billing.spec.ts"
+      ],
+      "evidence_paths": [],
+      "depends_on": [
+        "OWNERS-VEHICLES",
+        "AUDIT-IDEMPOTENCY"
+      ],
+      "risks": [
+        "完整统一社会信用代码和联系方式必须保持显式权限读取",
+        "生产回退依赖发布前数据库与文件备份"
+      ]
+    },
+    {
+      "id": "SUBSCRIPTION-RBAC",
+      "title": "套餐权益、自定义角色和 13 项细粒度权限",
+      "area": "权限与套餐",
+      "status": "done",
+      "priority": "P0",
+      "summary": "已实现套餐目录、当前订阅/权益快照、自定义角色 CRUD、13 项权限配置、角色版本、BUILDING_SET/SELF 成员范围、统一授权裁决器、安全拒绝日志/指标，以及逐权限 allow/deny、跨范围和六类真实 H5 persona 联合门禁。",
+      "target_phase": "Night 12",
+      "completion_commit": "bdb469bb9247fb2b2d7a4fd9cac94d966961694a",
+      "completion_branch": "main",
+      "requirements": [
+        "FR-SUB-001",
+        "FR-RBAC-001",
+        "AC-GEN-002"
+      ],
+      "source_paths": [
+        "backend/alembic/versions/20260813_0016_plan_catalog.py",
+        "backend/alembic/versions/20260813_0017_custom_rbac_self_scope.py",
+        "backend/app/domains/authorization.py",
+        "backend/app/domains/authorization_matrix.py",
+        "backend/app/domains/subscriptions/schemas.py",
+        "backend/app/domains/subscriptions/service.py",
+        "backend/app/api/v1/subscriptions.py",
+        "backend/app/domains/organization/role_schemas.py",
+        "backend/app/domains/organization/role_service.py",
+        "backend/app/domains/organization/postgres_role_gateway.py",
+        "backend/app/domains/organization/resource_scope.py",
+        "backend/app/api/v1/roles.py",
+        "backend/app/api/v1/members.py",
+        "frontend/src/services/subscriptions.ts",
+        "frontend/src/services/roles.ts",
+        "frontend/src/pages/profile/subscription/index.vue",
+        "frontend/src/pages/profile/roles/index.vue",
+        "frontend/src/pages/profile/members/index.vue",
+        "design-system/property-parking-miniapp/pages/subscription.md",
+        "design-system/property-parking-miniapp/pages/roles.md",
+        "01-产品需求文档.md",
+        "02-角色权限矩阵.md",
+        "05-后端接口设计.md",
+        "06-数据模型.md"
+      ],
+      "test_paths": [
+        "backend/tests/test_authorization.py",
+        "backend/tests/test_authorization_matrix.py",
+        "backend/tests/test_authorization_entitlement_api.py",
+        "backend/tests/test_subscriptions_service.py",
+        "backend/tests/test_subscriptions_api.py",
+        "backend/tests/test_role_schemas.py",
+        "backend/tests/test_role_gateway.py",
+        "backend/tests/test_roles_api.py",
+        "backend/tests/test_resource_scope.py",
+        "backend/tests/test_member_gateway.py",
+        "frontend/tests/subscriptions-service.test.ts",
+        "frontend/tests/subscription-model.test.ts",
+        "frontend/tests/roles-service.test.ts",
+        "frontend/tests/role-model.test.ts",
+        "frontend/tests/member-model.test.ts",
+        "frontend/e2e-real/subscription-entitlements.spec.ts",
+        "frontend/e2e-real/roles-scopes.spec.ts",
+        "frontend/e2e-real/authorization-matrix.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/runs/NIGHT-10/UI验收记录.md",
+        "harness/evidence/runs/NIGHT-10/ui/01-professional-subscription-mobile-390.png",
+        "harness/evidence/runs/NIGHT-10/ui/02-basic-subscription-mobile-390.png",
+        "harness/evidence/runs/NIGHT-11/UI验收记录.md",
+        "harness/evidence/runs/NIGHT-11/ui/01-role-list-mobile-390.png",
+        "harness/evidence/runs/NIGHT-11/ui/02-role-conflict-mobile-390.png",
+        "harness/evidence/runs/NIGHT-11/ui/03-member-building-scope-mobile-390.png",
+        "harness/evidence/runs/NIGHT-11/ui/04-basic-entitlement-mobile-390.png",
+        "harness/evidence/runs/NIGHT-11/ui/05-self-scope-mobile-390.png",
+        "harness/evidence/runs/NIGHT-12/验收记录.md"
+      ],
+      "depends_on": [
+        "IDENTITY-SCHEMA",
+        "WORKSPACE-PERSISTENCE-API"
+      ],
+      "risks": [
+        "在线支付与续费尚未接入",
+        "后续商铺、车位和导出接口必须复用统一授权器"
+      ]
+    },
+    {
+      "id": "STATISTICS-EXPORT",
+      "title": "统计口径、趋势和异步脱敏导出",
+      "area": "统计",
+      "status": "done",
+      "priority": "P1",
+      "summary": "已实现经营概览 KPI 入口与四个统计模块页；统计卡按楼栋与水电、物业费、车位、商铺模块组织，支持作用域筛选、下钻、12 类异步脱敏 Excel 导出、失败重试、短期一次性下载和文件清理。首页已隐藏小区摘要、范围摘要、模块图标说明和页顶小区切换；欠费/趋势/居住特征描述已删除，四个统计项页标题下说明句已删除，图表与 KPI 保留。缴费分析与物业费卡片共用已出账/已缴/未缴/逾期口径；欠费明细按同年/月/楼栋列出未结清账单，并区分未缴与逾期。首页缴费分析下按未缴/逾期分组展示楼栋 · 户号与欠费月数，并在卡片内提供楼栋切换。宠物与标签进入同一下钻页，按户弹层八个文字胶囊筛选，宠物并集去重后统一显示已确认，并支持首页带入与页内改楼栋；空态不再显示「当前范围没有对应户号」，也不再显示备注权限说明。居住状态分布可按明文户备注/户号搜索，不返回加密备注。",
+      "target_phase": "阶段 3",
+      "completion_commit": "d14d95d8422d01e6bd9684455d1d592084cc3c1c",
+      "completion_branch": "main",
+      "requirements": [
+        "FR-STAT-001",
+        "FR-STAT-002",
+        "FR-STAT-003",
+        "FR-EXP-001",
+        "FR-EXP-002",
+        "AC-STAT-001",
+        "AC-STAT-002",
+        "AC-STAT-003",
+        "AC-STAT-004",
+        "AC-EXP-001",
+        "AC-EXP-002",
+        "AC-EXP-003",
+        "AC-EXP-004",
+        "AC-EXP-005"
+      ],
+      "source_paths": [
+        "backend/alembic/versions/20260814_0026_exports.py",
+        "backend/app/domains/statistics/postgres_repository.py",
+        "backend/app/api/v1/statistics.py",
+        "backend/app/domains/exports/postgres_repository.py",
+        "backend/app/api/v1/exports.py",
+        "backend/app/infrastructure/export_storage.py",
+        "frontend/src/services/statistics.ts",
+        "frontend/src/services/exports.ts",
+        "frontend/src/pages/statistics/index.vue",
+        "frontend/src/pages/statistics/model.ts",
+        "frontend/src/pages/statistics/room-features/index.vue",
+        "frontend/src/pages/statistics/arrears/index.vue",
+        "frontend/src/pages/statistics/arrears.vue",
+        "frontend/src/components/statistics/StatisticsModulePage.vue",
+        "frontend/src/pages/statistics/module-model.ts",
+        "frontend/src/pages/statistics/building-utilities/index.vue",
+        "frontend/src/pages/statistics/property-fee/index.vue",
+        "frontend/src/pages/statistics/parking/index.vue",
+        "frontend/src/pages/statistics/shop/index.vue",
+        "frontend/src/preview/demo-data.ts",
+        "openapi/openapi.json"
+      ],
+      "test_paths": [
+        "backend/tests/test_statistics_contract.py",
+        "backend/tests/test_statistics_performance_tools.py",
+        "backend/tests/test_statistics_room_features.py",
+        "backend/tests/test_exports_api.py",
+        "backend/tests/test_exports_domain.py",
+        "backend/tests/test_export_storage.py",
+        "frontend/tests/statistics-service.test.ts",
+        "frontend/tests/statistics-module-model.test.ts",
+        "frontend/tests/statistics-page-model.test.ts",
+        "frontend/tests/preview-mode.test.ts",
+        "frontend/tests/exports-service.test.ts",
+        "frontend/e2e-real/statistics-dashboard.spec.ts",
+        "frontend/e2e-real/exports-center.spec.ts"
+      ],
+      "evidence_paths": [],
+      "depends_on": [
+        "PROPERTY-BILLING",
+        "UTILITIES",
+        "SHOP-MODULE",
+        "PARKING-MODULE"
+      ],
+      "risks": [
+        "生产多实例导出存储、容量告警和保留清理需在部署环境持续监控"
+      ]
+    },
+    {
+      "id": "PROFILE-MESSAGE-GROUP",
+      "title": "个人资料、消息、群组、成员和设置",
+      "area": "协作",
+      "status": "done",
+      "priority": "P1",
+      "summary": "已完成个人资料/头像/默认小区、通知与显示设置、缓存清理/安全退出、站内消息、群组与 TEAM_SET、邀请默认策略、成员角色/范围/状态管理及旧 Session 失效。我的首页已改为分栏信息架构，去掉高频业务入口；管家头像按账号加载，不改小区 Logo。模拟 UI 验证不替代真实后端与真机验收。",
+      "target_phase": "阶段 3",
+      "completion_commit": "d14d95d8422d01e6bd9684455d1d592084cc3c1c",
+      "completion_branch": "main",
+      "requirements": [
+        "FR-PRO-001",
+        "FR-MSG-001",
+        "FR-GRP-001",
+        "FR-GRP-002",
+        "FR-SET-001"
+      ],
+      "source_paths": [
+        "backend/alembic/versions/20260814_0027_profile_settings.py",
+        "backend/alembic/versions/20260814_0028_notification_queries.py",
+        "backend/alembic/versions/20260814_0029_groups_team_scope.py",
+        "backend/app/api/v1/profile.py",
+        "backend/app/api/v1/notifications.py",
+        "backend/app/api/v1/groups.py",
+        "backend/app/api/v1/members.py",
+        "frontend/src/pages/profile/index.vue",
+        "frontend/src/pages/profile/account/index.vue",
+        "frontend/src/pages/profile/settings/index.vue",
+        "frontend/src/pages/profile/notifications/index.vue",
+        "frontend/src/pages/profile/groups/index.vue",
+        "frontend/src/pages/profile/members/index.vue"
+      ],
+      "test_paths": [
+        "backend/tests/test_profile_settings_api.py",
+        "backend/tests/test_notifications_api.py",
+        "backend/tests/test_group_gateway.py",
+        "backend/tests/test_member_gateway.py",
+        "frontend/tests/profile-service.test.ts",
+        "frontend/tests/settings-service.test.ts",
+        "frontend/tests/notifications-service.test.ts",
+        "frontend/tests/groups-service.test.ts",
+        "frontend/tests/member-model.test.ts",
+        "frontend/tests/members-service.test.ts",
+        "frontend/e2e-real/profile-settings.spec.ts",
+        "frontend/e2e-real/notifications-center.spec.ts",
+        "frontend/e2e-real/groups-team-scope.spec.ts",
+        "frontend/e2e-real/onboarding-members.spec.ts",
+        "frontend/e2e/profile-lightweight.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PRODUCTION-READINESS-生产功能门禁认证成员搜索与导入-任务包与验收.md",
+        "docs/release/EXTERNAL-GATE-AUDIT-20260815.md",
+        "docs/verification/my-module-ui-optimization-report.md"
+      ],
+      "depends_on": [
+        "INVITATION-JOIN",
+        "SUBSCRIPTION-RBAC"
+      ],
+      "risks": [
+        "负责人所有权转移仍需独立高风险流程",
+        "微信订阅消息仍需平台模板与用户授权"
+      ]
+    },
+    {
+      "id": "PRODUCTION-NAV-GATES",
+      "title": "统一商业图标与生产功能门禁",
+      "area": "前端基础",
+      "status": "done",
+      "priority": "P0",
+      "summary": "底部固定为楼栋/商铺/车位/统计/我的，角色差异由页内内容、数据范围和服务端权限表达。使用同一 Phosphor 图标体系；完整统计从首页进入。住户商铺与车位读取本人资产投影，管理入口继续由服务端 entitlement、permission 与 scope 共同裁决。自定义导航页使用 navigation-layout 双写胶囊高度和安全区。",
+      "target_phase": "Production Readiness",
+      "completion_commit": "7c0f18847339b0c268885c94eb454bfc46329bee",
+      "completion_branch": "phase/1k-b-governed-action-adapter",
+      "requirements": [],
+      "source_paths": [
+        "frontend/src/components/base/AppIcon.vue",
+        "frontend/src/services/navigation-layout.ts",
+        "frontend/src/pages.json",
+        "frontend/scripts/generate-icons.mjs",
+        "frontend/src/static/icons"
+      ],
+      "test_paths": [
+        "frontend/tests/icon.test.ts",
+        "frontend/tests/navigation-layout.test.ts",
+        "frontend/e2e-real/production-navigation.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PRODUCTION-READINESS-生产功能门禁认证成员搜索与导入-任务包与验收.md"
+      ],
+      "depends_on": [
+        "ENGINE-SCAFFOLD",
+        "AUTH-ROUTE-GUARD"
+      ],
+      "risks": [
+        "微信开发者工具和真机 TabBar 文案仍需平台 smoke"
+      ]
+    },
+    {
+      "id": "AUTH-PRODUCTION-HARDENING",
+      "title": "真实微信 Provider、refresh 并发保护与入口限流",
+      "area": "认证",
+      "status": "done",
+      "priority": "P0",
+      "summary": "实现受控 jscode2session、PostgreSQL refresh 行锁和原子限流，配置缺失时 fail-closed。",
+      "target_phase": "Production Readiness",
+      "completion_commit": "7c0f18847339b0c268885c94eb454bfc46329bee",
+      "completion_branch": "phase/1k-b-governed-action-adapter",
+      "requirements": [
+        "FR-AUTH-002",
+        "FR-AUTH-005"
+      ],
+      "source_paths": [
+        "backend/app/infrastructure/wechat.py",
+        "backend/app/domains/identity/repository.py",
+        "backend/app/infrastructure/rate_limit.py",
+        "backend/alembic/versions/20260811_0010_rate_limit_buckets.py"
+      ],
+      "test_paths": [
+        "backend/tests/test_wechat_provider.py",
+        "backend/tests/test_identity_session_core.py",
+        "backend/tests/test_rate_limit.py"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PRODUCTION-READINESS-生产功能门禁认证成员搜索与导入-任务包与验收.md"
+      ],
+      "depends_on": [
+        "AUTH-LOGIN-API",
+        "AUTH-SCOPE-LIFECYCLE"
+      ],
+      "risks": [
+        "真实微信凭据和真机登录属于人工发布 smoke"
+      ]
+    },
+    {
+      "id": "MEMBER-MANAGEMENT",
+      "title": "成员、角色、范围与状态管理",
+      "area": "协作",
+      "status": "done",
+      "priority": "P0",
+      "summary": "负责人可查看成员、修改非 OWNER 成员角色、数据范围与状态，并撤销其活跃会话；成员页只读展示有效/未使用邀请码，邀请码生成和停用统一在群组页。",
+      "target_phase": "Production Readiness",
+      "completion_commit": "7c0f18847339b0c268885c94eb454bfc46329bee",
+      "completion_branch": "phase/1k-b-governed-action-adapter",
+      "requirements": [
+        "FR-GRP-001",
+        "FR-GRP-002"
+      ],
+      "source_paths": [
+        "backend/app/api/v1/members.py",
+        "backend/app/domains/organization/member_service.py",
+        "backend/app/domains/organization/postgres_member_gateway.py",
+        "frontend/src/pages/profile/members/index.vue",
+        "frontend/src/services/members.ts",
+        "frontend/src/pages/profile/groups/index.vue"
+      ],
+      "test_paths": [
+        "backend/tests/test_member_gateway.py",
+        "frontend/tests/member-model.test.ts",
+        "frontend/tests/members-service.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PRODUCTION-READINESS-生产功能门禁认证成员搜索与导入-任务包与验收.md"
+      ],
+      "depends_on": [
+        "INVITATION-JOIN",
+        "AUDIT-IDEMPOTENCY"
+      ],
+      "risks": [
+        "OWNER 所有权转移仍需独立高风险流程"
+      ]
+    },
+    {
+      "id": "DATA-IMPORT",
+      "title": "规则/逐户双 Excel 模板、预检与原子导入",
+      "area": "数据迁移",
+      "status": "done",
+      "priority": "P0",
+      "summary": "支持规则生成与逐户明细双模板、跨端选择 xlsx、5MB/10000 行边界、结构化预检、敏感隔离错误报告和楼栋/楼层/户号/人员/车辆原子导入。",
+      "target_phase": "Production Readiness",
+      "completion_commit": "7c0f18847339b0c268885c94eb454bfc46329bee",
+      "completion_branch": "phase/1k-b-governed-action-adapter",
+      "requirements": [
+        "FR-IMP-001",
+        "FR-IMP-002",
+        "FR-IMP-003",
+        "FR-IMP-004"
+      ],
+      "source_paths": [
+        "backend/app/models/imports.py",
+        "backend/app/domains/imports/postgres_gateway.py",
+        "backend/app/infrastructure/import_workbooks.py",
+        "backend/app/api/v1/imports.py",
+        "frontend/src/pages/profile/import/index.vue",
+        "frontend/src/services/imports.ts"
+      ],
+      "test_paths": [
+        "backend/tests/test_import_workbook.py",
+        "backend/tests/test_import_api.py",
+        "frontend/tests/import-files.test.ts",
+        "frontend/tests/import-model.test.ts",
+        "frontend/tests/imports-service.test.ts",
+        "frontend/e2e/import-evidence.spec.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PRODUCTION-READINESS-生产功能门禁认证成员搜索与导入-任务包与验收.md",
+        "harness/evidence/runs/PRODUCTION-READINESS-IMPORT/api/API验收记录.md"
+      ],
+      "depends_on": [
+        "BUILDING-ROOMS",
+        "OWNERS-VEHICLES",
+        "AUDIT-IDEMPOTENCY"
+      ],
+      "risks": [
+        "生产多实例需对象存储与过期清理 worker；批次级安全撤销属于后续能力"
+      ]
+    },
+    {
+      "id": "REAL-WECHAT-REVIEW",
+      "title": "真实微信 Provider、开发者工具、真机与提审",
+      "area": "微信交付",
+      "status": "partial",
+      "priority": "P0",
+      "summary": "真实 code2session Provider、生产 AppID/AppSecret 配置和微信开发者工具开发版上传已完成；P0 CSS/JS 设备兼容已合入 main，但 iOS/Android 真机 smoke、隐私/类目核验和提审仍未通过。",
+      "target_phase": "阶段 1-3 持续",
+      "completion_commit": null,
+      "completion_branch": null,
+      "requirements": [
+        "FR-AUTH-002"
+      ],
+      "source_paths": [
+        "backend/app/infrastructure/wechat.py",
+        "backend/app/core/config.py",
+        "frontend/src/services/wechat.ts",
+        "frontend/src/pages/auth/login/index.vue",
+        "docs/verification/wechat-device-compatibility-report.md",
+        "docs/plans/wechat-device-compatibility-plan.md"
+      ],
+      "test_paths": [
+        "backend/tests/test_wechat_provider.py",
+        "frontend/tests/wechat-capability.test.ts"
+      ],
+      "evidence_paths": [
+        "harness/evidence/PRODUCTION-READINESS-生产功能门禁认证成员搜索与导入-任务包与验收.md"
+      ],
+      "depends_on": [
+        "AUTH-LOGIN-API",
+        "FRONTEND-AUTH-LIFECYCLE"
+      ],
+      "risks": [
+        "真实凭据和真机 smoke 需要人工发布环境；微信审核是外部流程",
+        "开发者工具空白模拟器与 cache --clean 属于本机操作坑，不能当作功能完成证据"
+      ]
+    },
+    {
+      "id": "OBSERVABILITY-DEPLOYMENT",
+      "title": "OpenTelemetry、部署、备份与回滚闭环",
+      "area": "运维",
+      "status": "partial",
+      "priority": "P1",
+      "summary": "已实现 request/trace ID 到响应、Audit 与日志的关联，API/三个 worker 的可选 OpenTelemetry OTLP trace/metrics、必选 JSON stdout 安全日志和 exporter 级敏感数据清理；生产已完成 fail-closed 预检、不可变制品清单、H5 CSP、数据库与三个文件卷同时间点备份/隔离恢复、一次性迁移、五服务健康切换和只读 post-deploy smoke。Gitee Go 已接入验证流水线与 SSH 自动发布脚本，真实流水线跑通、APM/日志平台与告警送达仍为后续增强。",
+      "target_phase": "阶段 1-3 持续",
+      "completion_commit": null,
+      "completion_branch": null,
+      "requirements": [],
+      "source_paths": [
+        "backend/app/api/v1/health.py",
+        "backend/app/core/request_context.py",
+        "backend/app/core/observability.py",
+        "backend/app/core/operational_metrics.py",
+        "backend/app/core/security_headers.py",
+        "backend/app/release_preflight.py",
+        "deploy/self-hosted/compose.yaml",
+        "deploy/self-hosted/.env.example",
+        "deploy/self-hosted/preflight.sh",
+        "deploy/self-hosted/create_release_manifest.py",
+        "deploy/self-hosted/postdeploy_smoke.py",
+        "deploy/self-hosted/ci-release.sh",
+        "deploy/self-hosted/rollback.sh",
+        "deploy/self-hosted/nginx-h5.conf",
+        "deploy/self-hosted/OBSERVABILITY.md",
+        "deploy/self-hosted/README.md",
+        "deploy/self-hosted/backup.sh",
+        ".workflow/gitee-verify.yml",
+        ".workflow/gitee-release.yml",
+        "scripts/ci-gitee-verify.sh",
+        "docs/release/H5-RC-20260814.md"
+      ],
+      "test_paths": [
+        "backend/tests/test_health.py",
+        "backend/tests/test_governed_action_gateway.py",
+        "backend/tests/test_file_storage.py",
+        "backend/tests/test_observability.py",
+        "backend/tests/test_release_preflight.py",
+        "backend/tests/test_release_manifest.py",
+        "backend/tests/test_postdeploy_smoke.py",
+        "backend/tests/test_gitee_release.py",
+        "scripts/check-production-security.sh",
+        "scripts/check-dependency-security.sh",
+        "scripts/check-operational-resilience.sh",
+        "scripts/verify-local-backup-restore.sh"
+      ],
+      "evidence_paths": [
+        "docs/release/EXTERNAL-GATE-AUDIT-20260815.md"
+      ],
+      "depends_on": [
+        "AUDIT-IDEMPOTENCY"
+      ],
+      "risks": [
+        "生产部署和密钥需要人工审批与环境配置；启用 APM 后仍需完成真实信号接收、告警路由与送达演练"
+      ]
+    },
+    {
+      "id": "PAYMENT-AGENT",
+      "title": "微信支付、模型网关与 LangGraph Agent",
+      "area": "第二阶段",
+      "status": "deferred",
+      "priority": "P2",
+      "summary": "微信支付、回调验签、退款对账和 Agent 开发闭环在核心物业业务稳定后单独安全评审。",
+      "target_phase": "阶段 4",
+      "completion_commit": null,
+      "completion_branch": null,
+      "requirements": [],
+      "source_paths": [
+        "01-产品需求文档.md",
+        "07-验收标准.md"
+      ],
+      "test_paths": [],
+      "evidence_paths": [],
+      "depends_on": [
+        "STATISTICS-EXPORT",
+        "OBSERVABILITY-DEPLOYMENT",
+        "KNOWLEDGE-BASE"
+      ],
+      "risks": [
+        "不得绕过人工审批或直接持有生产密钥"
+      ]
+    }
+  ]
+}

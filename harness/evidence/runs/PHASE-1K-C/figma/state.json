@@ -1,0 +1,108 @@
+{
+  "runId": "property-batch1-20260807",
+  "fileKey": "LBrHx9VdZ3jnMBUEDrSTGp",
+  "fileUrl": "https://www.figma.com/design/LBrHx9VdZ3jnMBUEDrSTGp",
+  "plan": {
+    "name": "19963295332's team",
+    "seat": "Full",
+    "tier": "student",
+    "key": "team::1602010929584261185"
+  },
+  "phase": "batch1-approved-and-implemented",
+  "completedSteps": [
+    "phase0/discovery",
+    "phase1/collections",
+    "phase1/primitives",
+    "phase1/semantic-colors",
+    "phase1/dimensions",
+    "phase1/typography",
+    "phase1/styles",
+    "phase1/validation",
+    "phase2/foundations-screenshots",
+    "phase3/components-metadata",
+    "phase3/components-screenshots",
+    "batch1/screens-metadata",
+    "batch1/screens-screenshots",
+    "batch1/font-and-touch-audit",
+    "batch1/approved-design",
+    "batch1/design-context",
+    "batch1/uni-app-implementation",
+    "batch1/playwright-evidence"
+  ],
+  "entities": {
+    "collections": {
+      "primitives": "VariableCollectionId:2:2",
+      "color": "VariableCollectionId:2:3",
+      "dimension": "VariableCollectionId:2:4",
+      "typography": "VariableCollectionId:2:5"
+    },
+    "pages": {
+      "cover": "0:1",
+      "requirements": "7:2",
+      "userFlows": "7:3",
+      "wireframes": "7:4",
+      "designSystem": "7:5",
+      "components": "7:6",
+      "approvedDesign": "7:7",
+      "aiWorking": "7:8",
+      "archive": "7:9"
+    },
+    "components": {
+      "button": "19:2",
+      "formField": "23:2",
+      "notice": "25:2",
+      "statePanel": "26:35",
+      "pageHeader": "28:2"
+    },
+    "frames": {
+      "cover": "9:2",
+      "foundations": "10:2",
+      "componentsRoot": "17:2",
+      "workingRoot": "29:2",
+      "approvedRoot": "33:522",
+      "loginDefault": "33:526",
+      "loginLoading": "33:542",
+      "loginError": "33:558",
+      "loginNoPermission": "33:575",
+      "loginSuccess": "33:592",
+      "onboardingCreate": "33:612",
+      "onboardingJoin": "33:624",
+      "onboardingLoading": "33:635",
+      "onboardingError": "33:647",
+      "onboardingNoPermission": "33:660",
+      "onboardingSuccess": "33:670",
+      "scopeDefault": "33:686",
+      "scopeLoading": "33:707",
+      "scopeEmpty": "33:714",
+      "scopeError": "33:721",
+      "scopeNoPermission": "33:728",
+      "scopeSuccess": "33:735"
+    }
+  },
+  "validation": {
+    "collections": 4,
+    "variables": 90,
+    "aliases": 25,
+    "brokenAliases": 0,
+    "missingWebSyntax": 0,
+    "semanticMissingScopes": 0,
+    "textStyles": 7,
+    "effectStyles": 3,
+    "approvedStateFrames": 17,
+    "textNodesAudited": 221,
+    "fontOffenders": 0,
+    "interactiveNodesAudited": 24,
+    "undersizedTouchTargets": 0,
+    "approvedStatus": "Ready-For-Dev"
+  },
+  "screenshots": {
+    "figma": 8,
+    "playwright": 12
+  },
+  "pendingValidations": [
+    "wechat-devtools-manual-preview",
+    "real-wechat-provider",
+    "batch2-pages",
+    "batch3-pages"
+  ]
+}

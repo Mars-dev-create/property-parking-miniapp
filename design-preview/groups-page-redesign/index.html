@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>我的群组 · 分析与改版设计</title>
+<style>
+  :root {
+    --primary:#ea580c; --primary-strong:#c2410c; --primary-soft:#fff1e6; --primary-border:#f5c9a8;
+    --page:#fff8f3; --surface:#fff; --subtle:#f6f3f1;
+    --text:#351b16; --text-2:#6e625d; --text-3:#8b6d64; --faint:#c9c3be;
+    --border:#edd9ce; --border-subtle:#f2e2d8;
+    --success:#13783a; --success-soft:#e8f6ee; --error:#c9363d; --error-soft:#fdecec;
+    --info-soft:#eaf1ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:30px;background:#efe7e0;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  h1{margin:0 0 6px;font-size:22px}
+  h2{margin:30px 0 10px;font-size:16px}
+  .lede{margin:0 0 8px;color:#5b4a44;font-size:14px;line-height:22px;max-width:1080px}
+  .gallery{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .frame{width:412px}
+  .cap{margin:0 0 8px;font-size:13px;font-weight:700;color:#4a3a34}
+  .cap span{display:block;margin-top:4px;font-weight:400;color:#7a6a63;line-height:19px}
+  .phone{width:374px;height:700px;display:flex;flex-direction:column;background:var(--page);border:1px solid #dccfc6;border-radius:20px;overflow:hidden}
+  .nav{position:relative;display:flex;flex:0 0 auto;align-items:center;justify-content:center;height:44px;font-size:15px;font-weight:700}
+  .nav__back{position:absolute;left:12px;color:var(--text);font-size:20px}
+  .body{display:flex;min-height:0;padding:0 14px;flex:1;flex-direction:column}
+  .scroll{min-height:0;flex:1;overflow:hidden}
+  .foot{flex:0 0 auto;padding:10px 14px 16px}
+  .sec{display:flex;align-items:baseline;gap:8px;padding:0 2px 8px}
+  .sec__t{font-size:13px;font-weight:800}
+  .sec__n{color:var(--text-3);font-size:11px;font-weight:700}
+  .sec__h{margin-left:auto;color:var(--text-3);font-size:11px}
+  .group+.group{margin-top:18px}
+  .search{display:flex;min-height:44px;margin:4px 0 12px;padding:0 12px;align-items:center;gap:8px;color:var(--faint);font-size:13px;background:var(--subtle);border-radius:11px}
+  .rows{background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden}
+  .row{display:flex;min-height:60px;padding:11px 13px;align-items:center;gap:11px}
+  .row+.row{border-top:1px solid var(--border-subtle)}
+  .row--on{background:#fffdfb;box-shadow:inset 3px 0 0 var(--primary)}
+  .row__body{min-width:0;flex:1 1 auto}
+  .row__t{display:block;font-size:14px;font-weight:700}
+  .row__sub{display:block;margin-top:3px;color:var(--text-3);font-size:11.5px}
+  .row__end{display:flex;flex:0 0 auto;align-items:center;gap:7px;color:#a89287}
+  .tag{padding:3px 9px;font-size:10.5px;font-weight:700;color:var(--text-3);background:var(--subtle);border-radius:999px}
+  .tag--ok{color:var(--success);background:var(--success-soft)}
+  .tag--primary{color:#fff;background:var(--primary)}
+  .empty{padding:22px 16px;text-align:center;background:var(--subtle);border:1px dashed var(--border);border-radius:12px}
+  .empty__t{font-size:13.5px;font-weight:700;color:var(--text-2)}
+  .empty__h{margin:6px auto 0;max-width:260px;color:var(--text-3);font-size:11.5px;line-height:18px}
+  .btn{display:flex;min-height:46px;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;border-radius:11px}
+  .btn--primary{color:#fff;background:var(--primary)}
+  .btn--ghost{color:var(--primary-strong);background:#fff;border:1px solid var(--primary-border)}
+  .banner{display:flex;padding:13px 14px;align-items:center;gap:10px;background:var(--info-soft);border:1px solid #cddcff;border-radius:12px}
+  .banner__t{font-size:13px;font-weight:800}
+  .banner__h{margin-top:3px;color:var(--text-2);font-size:11.5px;line-height:17px}
+  .tabbar{display:flex;margin-top:auto;padding:6px 0 10px;justify-content:space-around;background:#fff;border-top:1px solid var(--border-subtle)}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#8b8782}
+  .tab--on{color:var(--primary)}
+  .tab i{display:block;width:18px;height:18px;background:currentColor;opacity:.85;border-radius:5px}
+  /* 现状复现用的样式 */
+  .now-title{margin:6px 0 14px;font-size:25px;font-weight:800;letter-spacing:-.5px}
+  .now-notice{padding:13px 14px;background:var(--error-soft);border:1px solid #f0c4c4;border-radius:12px}
+  .now-notice__t{color:var(--error);font-size:13px;font-weight:800}
+  .now-notice__d{margin-top:4px;color:var(--error);font-size:11.5px;line-height:17px}
+  .now-stats{padding:0 2px 10px;color:var(--text-3);font-size:11.5px}
+  .now-divider{height:1px;margin:14px 0 0;background:var(--border)}
+  .modalbg{position:absolute;inset:0;background:rgba(53,27,22,.38);display:flex;align-items:center;justify-content:center;padding:30px}
+  .modalcard{width:100%;background:#fff;border-radius:16px;overflow:hidden;text-align:center}
+  .modalcard__b{padding:24px 20px 20px}
+  .modalcard__t{font-size:16px;font-weight:800}
+  .modalcard__d{margin-top:8px;color:var(--text-2);font-size:13px;line-height:20px}
+  .modalcard__a{border-top:1px solid var(--border-subtle);padding:13px;color:var(--primary-strong);font-size:15px;font-weight:700}
+  .crit{max-width:1080px;font-size:13px;line-height:22px;color:#4a3a34}
+  .crit ol{margin:6px 0 0;padding-left:20px}
+  .crit li{margin-bottom:6px}
+  table{border-collapse:collapse;max-width:1080px;font-size:12.5px;background:#fff}
+  th,td{padding:7px 11px;text-align:left;border:1px solid #e6d8cf;vertical-align:top;line-height:19px}
+  th{background:#fbf3ec;font-weight:700}
+</style>
+</head>
+<body>
+<h1>我的群组 · 分析与改版设计</h1>
+<p class="lede">对着你截图里的现状逐项分析，然后给改版。只重排信息与入口，不新增接口。</p>
+
+<h2>一、现状的问题</h2>
+<table>
+  <tr><th style="width:150px">问题</th><th>为什么是问题</th></tr>
+  <tr>
+    <td><b>标题写两遍</b></td>
+    <td>导航栏「我的群组」+ 页内大标题「我的群组」，一字不差地重复，白占一整行。</td>
+  </tr>
+  <tr>
+    <td><b>报错用常驻红条</b></td>
+    <td>「操作未完成 / 负责人群组受保护，或当前账号无权执行该操作」是<b>一次性的操作失败</b>，却以页面内联红条常驻在顶部。按你之前定的原则（截图 6/7）这类反馈应该是弹窗；而且它只说了"不能做"，没说"该怎么办"。</td>
+  </tr>
+  <tr>
+    <td><b>同屏两个空态互相矛盾</b></td>
+    <td>上面一块说「尚未加入群组，可用邀请码加入」，下面一块说「没有找到符合条件的群组，可调整名称或状态筛选」。同一屏两个不同的空态，用户不知道该信哪个。</td>
+  </tr>
+  <tr>
+    <td><b>空数据时仍然渲染筛选区</b></td>
+    <td>「已载入 0」的情况下，搜索框、筛选键、空文案全都占着位置——没有内容可筛，这三个控件是纯噪音。</td>
+  </tr>
+  <tr>
+    <td><b>空态用 XLS 文件图标</b></td>
+    <td>「尚未加入群组」上方是一个 XLS 图标，读起来像"文件缺失"，不是"这里还没有内容"。这个坑商铺模块也踩过。</td>
+  </tr>
+  <tr>
+    <td><b>两个段的标题分不清</b></td>
+    <td>「我的群组」和「当前群组」都叫"群组"：一个是我加入的，一个是我能管理的。名字不说明区别，用户得点进去才知道。</td>
+  </tr>
+  <tr>
+    <td><b>底部两个动作主次和宽度都不对</b></td>
+    <td>「加入群组」是纯文字（看起来像标签，不像按钮），「新建群组」是主色按钮；两者宽度不等，左边窄右边宽，视觉上不成组。</td>
+  </tr>
+</table>
+
+<h2>二、改版设计</h2>
+<div class="gallery">
+
+  <div class="frame">
+    <p class="cap">① 现状（你截图那一版）<span>标题重复 / 红条常驻 / 两个空态 / 空数据仍有筛选</span></p>
+    <div class="phone">
+      <div class="nav"><span class="nav__back">‹</span>我的群组</div>
+      <div class="body">
+        <div class="scroll">
+          <div class="now-title">我的群组</div>
+          <div class="now-notice" style="margin-bottom:16px">
+            <div class="now-notice__t">操作未完成</div>
+            <div class="now-notice__d">负责人群组受保护，或当前账号无权执行该操作</div>
+          </div>
+          <div class="sec"><span class="sec__t">我的群组</span><span class="sec__n">0</span></div>
+          <div class="now-stats">本小区共 0 个群组 · 0 个使用中</div>
+          <div class="rows" style="text-align:center;padding:20px 16px">
+            <div style="font-size:11px;color:var(--text-3)">▤ XLS</div>
+            <div style="margin-top:8px;font-size:14px;font-weight:800">尚未加入群组</div>
+            <div style="margin-top:4px;color:var(--text-3);font-size:11.5px">可使用负责人提供的 6 位邀请码加入协作群组。</div>
+          </div>
+          <div class="now-divider"></div>
+          <div class="sec" style="margin-top:14px"><span class="sec__t">当前群组</span><span class="sec__h">已载入 0</span></div>
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <div class="search" style="flex:1;margin:0">搜索群组名称</div>
+            <span class="btn btn--ghost" style="min-height:44px;padding:0 12px">▽ 全部状态</span>
+          </div>
+          <div class="empty" style="text-align:left;padding:14px">
+            <div style="color:var(--text-3);font-size:11.5px">没有找到符合条件的群组，可调整名称或状态筛选。</div>
+          </div>
+        </div>
+        <div class="foot" style="display:flex;gap:10px;align-items:center">
+          <span style="color:var(--primary-strong);font-size:15px;font-weight:700">加入群组</span>
+          <span class="btn btn--primary" style="flex:1">＋ 新建群组</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <p class="cap">② 改版：空态<span>一个空态 + 两个动作；错误改弹窗；去掉 XLS 图标</span></p>
+    <div class="phone">
+      <div class="nav"><span class="nav__back">‹</span>我的群组</div>
+      <div class="body">
+        <div class="scroll">
+          <div class="banner" style="margin-top:4px">
+            <view>
+              <div class="banner__t">还没有群组</div>
+              <div class="banner__h">群组决定成员默认拿到什么角色、能看哪些资产。用下面的「新建群组」建一个，或用同事给的邀请码加入。</div>
+            </view>
+          </div>
+          <p style="margin:14px 2px 0;color:var(--text-3);font-size:11.5px;line-height:18px">
+            动作统一在底部：建好群组后，到「成员与权限」生成邀请码发给同事。
+          </p>
+        </div>
+        <div class="foot" style="display:flex;gap:10px">
+          <span class="btn btn--ghost" style="flex:1">用邀请码加入</span>
+          <span class="btn btn--primary" style="flex:1.6">＋ 新建群组</span>
+        </div>
+      </div>
+    </div>
+    <div class="phone" style="height:auto;margin-top:14px;position:relative">
+      <div class="nav"><span class="nav__back">‹</span>我的群组</div>
+      <div class="body" style="min-height:190px">
+        <div class="scroll"><div class="sec"><span class="sec__t">我加入的群组</span><span class="sec__n">1</span></div></div>
+      </div>
+      <div class="modalbg">
+        <div class="modalcard">
+          <div class="modalcard__b">
+            <div class="modalcard__t">这个群组不能删除</div>
+            <div class="modalcard__d">「负责人群组」是创建小区时自动生成的，不能停用或删除。要清理的话，请先把它下面的成员转到别的群组。</div>
+          </div>
+          <div class="modalcard__a">知道了</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <p class="cap">③ 改版：有群组时<span>段标题说清"加入的"和"管理的"；空数据不渲染筛选</span></p>
+    <div class="phone">
+      <div class="nav"><span class="nav__back">‹</span>我的群组</div>
+      <div class="body">
+        <div class="scroll">
+          <div class="search">🔍 搜索群组名称</div>
+          <div class="group">
+            <div class="sec"><span class="sec__t">我加入的群组</span><span class="sec__n">3</span></div>
+            <div class="rows">
+              <div class="row row--on">
+                <div class="row__body"><span class="row__t">水岸庄园物业群</span><span class="row__sub">负责人 · 6 位成员 · 全部资产</span></div>
+                <div class="row__end"><span class="tag tag--primary">当前</span></div>
+              </div>
+              <div class="row">
+                <div class="row__body"><span class="row__t">夜班巡检组</span><span class="row__sub">协作 · 4 位成员 · 16 栋</span></div>
+                <div class="row__end">›</div>
+              </div>
+            </div>
+          </div>
+          <div class="group">
+            <div class="sec"><span class="sec__t">我管理的群组</span><span class="sec__n">2</span><span class="sec__h">进配置</span></div>
+            <div class="rows">
+              <div class="row">
+                <div class="row__body"><span class="row__t">商铺收费组</span><span class="row__sub">使用中 · 3 位成员 · 1 个邀请码</span></div>
+                <div class="row__end"><span class="tag tag--ok">使用中</span><span>›</span></div>
+              </div>
+              <div class="row">
+                <div class="row__body"><span class="row__t">水电抄表组</span><span class="row__sub">已停用 · 0 位成员</span></div>
+                <div class="row__end"><span class="tag">已停用</span><span>›</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="foot" style="display:flex;gap:10px">
+          <span class="btn btn--ghost" style="flex:1">加入群组</span>
+          <span class="btn btn--primary" style="flex:1.6">＋ 新建群组</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="crit" style="margin-top:26px">
+  <b>改版要点（都不新增接口）</b>
+  <ol>
+    <li><b>删掉页内大标题</b>：导航栏已经写了「我的群组」。</li>
+    <li><b>操作失败改弹窗</b>，并且说清怎么办——例如「负责人群组」不能删除时，告诉用户先转移成员，而不是只扔一句"受保护"。</li>
+    <li><b>两个空态合成一个，且动作只出现一次</b>：没有群组时只保留一块「还没有群组」做说明；「新建群组 / 用邀请码加入」<b>只在底部动作条出现一次</b>，空态里不再重复放按钮（第一版两处都有，属于重复）。</li>
+    <li><b>空数据不渲染筛选区</b>：没有群组时搜索框和状态筛选整块不出现；有数据时搜索保持一行（筛选并在状态键里）。</li>
+    <li><b>「我管理的群组」在没有群组时整段不渲染</b>：避免留下「已载入 0」的空壳。</li>
+    <li><b>空态去掉 XLS 图标</b>，用一句说明 + 可点的动作。</li>
+    <li><b>段标题改成「我加入的群组」「我管理的群组」</b>，一眼分清身份差异；统计压成段标题旁的小字，不再单独占一行。</li>
+    <li><b>底部两个动作做成等高的成组按钮</b>：主色「新建群组」在前，描边「加入群组」在后，不再用纯文字冒充按钮。</li>
+  </ol>
+</div>
+</body>
+</html>

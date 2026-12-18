@@ -1,0 +1,150 @@
+// Property Management Miniapp design tokens.
+// Figma source: 物业管理小程序-Design-System与批次1-2026-08-07
+
+// Primitive colors
+$pm-navy-900: #14213d;
+$pm-cobalt-700: #1f4fd0;
+$pm-cobalt-600: #2f6bff;
+$pm-cobalt-100: #bfd3ff;
+$pm-cobalt-050: #eaf1ff;
+$pm-neutral-950: #1f2329;
+$pm-neutral-800: #2f343b;
+$pm-neutral-700: #5b6168;
+$pm-neutral-500: #737981;
+$pm-neutral-400: #9499a0;
+$pm-neutral-300: #d9dce2;
+$pm-neutral-200: #e8eaee;
+$pm-neutral-100: #eef0f3;
+$pm-neutral-050: #f4f5f7;
+$pm-white: #ffffff;
+$pm-blue-700: #2f6bff;
+$pm-blue-100: #eaf1ff;
+$pm-red-700: #c9363d;
+$pm-red-100: #fdecec;
+$pm-red-200: #f7c7c9;
+$pm-orange-700: #a66300;
+$pm-orange-100: #fdf3e2;
+$pm-success-700: #13783a;
+$pm-success-100: #e8f6ee;
+$pm-membership-700: #9a5b00;
+$pm-membership-600: #f0a51a;
+$pm-membership-500: #ffb42b;
+$pm-membership-100: #fff1cf;
+// Figma Make v2.1.0 补充原色（2026-09-22 二改新增）
+$pm-warm-gray-050: #f5f0eb; // 暖灰：中性状态胶囊底（空置/已停用）
+$pm-warm-slate-300: #ddd5ca; // 石板灰：步骤点未开始态、占位轨道
+$pm-tab-inactive: #8b8782; // 底部导航未选中文字
+
+// Semantic colors
+$color-primary:  #ea580c !default;
+$color-primary-strong:  #431407 !default;
+$color-primary-hover:  #c2410c !default;
+$color-primary-text:  #c2410c !default;
+$color-primary-soft:  #fff1e6 !default;
+$color-background:  #fff8f3 !default;
+$color-surface:  $pm-white !default;
+$color-surface-subtle:  #fafbfc !default;
+$color-text-primary:  #351b16 !default;
+$color-text-secondary:  #6e625d !default;
+$color-text-muted:  #8b6d64 !default;
+$color-text-tertiary:  $color-text-muted !default;
+$color-text-faint:  #c9c3be !default; // v2.1.0 二改：次级弱化文字（版本页脚等）
+$color-text-inverse: $pm-white;
+$color-border:  #edd9ce !default;
+$color-border-strong:  $color-border !default;
+$color-border-subtle:  #f0ddd3 !default;
+$color-primary-border:  #f5c9a8 !default;
+$color-tag-neutral:  #fff1ec !default;
+$color-info: $pm-blue-700;
+$color-info-soft: $pm-blue-100;
+$color-error: $pm-red-700;
+$color-error-soft: $pm-red-100;
+$color-danger: $color-error;
+$color-danger-soft: $color-error-soft;
+$color-error-border: $pm-red-200;
+$color-warning: $pm-orange-700;
+$color-warning-soft: $pm-orange-100;
+$color-success: $pm-success-700;
+$color-success-soft: $pm-success-100;
+$color-surface-muted: $color-surface-subtle;
+$color-membership: $pm-membership-600;
+$color-membership-strong: $pm-membership-700;
+$color-membership-highlight: $pm-membership-500;
+$color-membership-soft: $pm-membership-100;
+$color-vip: $color-membership;
+$color-vip-strong: $color-membership-strong;
+$color-vip-soft: $color-membership-soft;
+$color-vip-dark: $pm-navy-900;
+// Figma Make v2.1.0 语义别名（二改新增）
+$color-surface-warm: $pm-warm-gray-050; // 中性标签/占位表面
+$color-slate: $pm-warm-slate-300; // 步骤点未开始态
+$color-tab-inactive: $pm-tab-inactive; // TabBar 未选中文字
+$color-danger-border-soft: $pm-red-200;
+
+// Warm brand surfaces used by the building workbench. These stay separate
+// from semantic status colors so red/orange never replaces error/success meaning.
+$color-warm-background: #fff8f3;
+$color-warm-surface: $pm-white;
+$color-warm-primary: #ea580c;
+$color-warm-primary-hover: #c2410c;
+$color-warm-primary-text: #c2410c;
+$color-warm-primary-soft: #fff1e6;
+$color-warm-primary-border: #f5c9a8;
+$color-warm-text-primary: #2b1f1c;
+$color-warm-text-secondary: #6e625d;
+$color-warm-border: #edd9ce;
+// Warm orange accent for primary action buttons. Matches the bottom-tab
+// selected color (#ea580c) so the 方案B warm palette reads as one family.
+$color-warm-accent: #ea580c;
+$color-warm-accent-hover: #c2410c;
+
+// 8pt spacing system with a 4px half-step. 1 CSS px = 2rpx at 375px width.
+$spacing-half: 8rpx;
+$spacing-1: 16rpx;
+$spacing-1-5: 24rpx;
+$spacing-2: 32rpx;
+$spacing-2-5: 40rpx;
+$spacing-3: 48rpx;
+$spacing-3-5: 56rpx;
+$spacing-4: 64rpx;
+$spacing-5: 80rpx;
+$spacing-6: 96rpx;
+
+// Radius and elevation
+$radius-sm: 12rpx;
+$radius-md: 16rpx;
+$radius-lg: 20rpx;
+$radius-xl: 24rpx;
+$radius-pill: 999rpx;
+$radius-input: $radius-md;
+$radius-control: $radius-lg;
+$radius-card: $radius-xl;
+// Figma Make v2.1.0 圆角补充（二改新增）
+$radius-nano: 10rpx; // 5px 微型
+$radius-card-v2: 32rpx; // 16px 大卡片（KPI/商铺卡）
+$radius-sheet: 40rpx; // 20px 底部弹层顶部
+$shadow-card: 0 12rpx 32rpx -20rpx rgba(31, 35, 41, 0.22);
+$shadow-card-soft: 0 4rpx 16rpx rgba(53, 27, 22, 0.06); // v2.1.0 卡片投影
+$shadow-segment: 0 2rpx 8px rgba(31, 35, 41, 0.08);
+$shadow-focus: 0 0 0 4rpx rgba(47, 107, 255, 0.16);
+
+// Type scale
+$font-caption: 22rpx;
+$font-small: 24rpx;
+$font-body: 28rpx;
+$font-body-large: 30rpx;
+$font-title-small: 32rpx;
+$font-title: 40rpx;
+$font-display: 48rpx;
+// Figma Make v2.1.0 小字号档（二改新增，1px = 2rpx @375）
+$font-micro: 20rpx; // 10px · TabBar 文字、车位编号、业态标签
+$font-nano: 18rpx; // 9px · 房间格状态文字
+$font-nano-light: 16rpx; // 8px · 房间格业主名
+$font-badge-nano: 14rpx; // 7px · 业主角标
+
+// Interaction
+$touch-min: 44px;
+$control-hit-min: $touch-min;
+$control-height: 44px;
+$page-max-width: 1760rpx;
+$transition-fast: 160ms ease;

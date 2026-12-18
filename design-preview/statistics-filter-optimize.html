@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>统计范围 · 筛选框优化预览</title>
+<style>
+  /* ============================================================
+     设计令牌 — 与 frontend/src/styles/tokens.scss 对齐（1rpx ≈ 0.5px @375）
+     ============================================================ */
+  :root {
+    --color-primary: #b94834;
+    --color-primary-text: #9f3d2d;
+    --color-primary-soft: #fff0ea;
+    --color-primary-border: #f0c7b8;
+    --color-background: #fff8f3;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #fafbfc;
+    --color-text-primary: #351b16;
+    --color-text-secondary: #6e625d;
+    --color-text-muted: #8b6d64;
+    --color-border-subtle: #f0ddd3;
+    --radius-control: 10px;   /* $radius-lg 20rpx */
+    --radius-card: 12px;      /* $radius-xl 24rpx */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: #ece9e6;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px 0;
+  }
+
+  /* 手机视口 */
+  .phone {
+    width: 390px;
+    height: 844px;
+    background: var(--color-background);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .phone-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 12px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .phone-scroll::-webkit-scrollbar { display: none; }
+
+  /* 顶部残缺卡片（对应截图中被遮住的缴费分析卡片，仅作上下文） */
+  .context-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .context-card__building { color: var(--color-text-primary); font-size: 16px; font-weight: 750; }
+  .context-card__tag { color: var(--color-primary); font-size: 13px; font-weight: 700; }
+
+  /* ============================================================
+     统计范围卡片（结构不变，仅筛选区重设计）
+     ============================================================ */
+  .filter-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .filter-card__toggle {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .filter-card__title { color: var(--color-text-primary); font-size: 18px; font-weight: 700; line-height: 24px; }
+  .filter-card__chevron { color: var(--color-text-muted); font-size: 18px; transition: transform .16s ease; }
+  .filter-card__toggle.is-open .filter-card__chevron { transform: rotate(180deg); }
+  .filter-card__body { padding: 0 12px 12px; }
+
+  /* ---------- ★ 优化后的筛选区（仅此部分为新样式） ---------- */
+  .filter-group { padding: 10px 0 2px; }
+  .filter-group + .filter-group { border-top: 1px dashed #f6e8e0; margin-top: 8px; padding-top: 14px; }
+  .filter-group__label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .filter-group__label svg { flex: 0 0 auto; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-row--scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -12px;
+    padding: 2px 12px;
+    scrollbar-width: none;
+  }
+  .chip-row--scroll::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--color-background);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, color .16s ease;
+    user-select: none;
+  }
+  .chip:active { background: var(--color-primary-soft); }
+  .chip.is-active {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary-border);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .chip.is-active::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+
+  /* ★ 楼栋搜索框（对齐 residence-analysis__search 胶囊样式） */
+  .chip-search {
+    display: flex;
+    height: 30px;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    margin-bottom: 8px;
+    background: var(--color-surface-subtle);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition: border-color .16s ease;
+  }
+  .chip-search:focus-within { border-color: var(--color-primary-border); background: var(--color-primary-soft); }
+  .chip-search svg { flex: 0 0 auto; }
+  .chip-search input {
+    min-width: 0;
+    flex: 1;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 12px;
+  }
+  .chip-search input::placeholder { color: var(--color-text-muted); }
+  .chip-search__clear {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: #e8dcd4;
+    color: #fff;
+    font-size: 10px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .chip-search.has-value .chip-search__clear { display: inline-flex; }
+  .chip-empty { display: none; padding: 10px 2px 4px; color: var(--color-text-muted); font-size: 12px; }
+  .chip-empty.is-visible { display: block; }
+  /* ---------- ★ 筛选区结束 ---------- */
+
+  /* 统计项（保持现状） */
+  .filter-card__items-label { display: block; margin-top: 12px; color: var(--color-text-primary); font-size: 13px; font-weight: 700; }
+  .module-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .module-entry {
+    min-height: 44px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    cursor: pointer;
+  }
+  .module-entry:active { background: var(--color-primary-soft); }
+  .module-entry__title { color: var(--color-text-primary); font-size: 15px; font-weight: 700; }
+  .module-entry__arrow { color: var(--color-text-muted); font-size: 16px; }
+
+  /* 底部操作按钮（保持现状） */
+  .action-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .action-btn {
+    min-height: 52px;
+    border-radius: var(--radius-card);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-primary-border);
+    color: var(--color-primary-text);
+  }
+  .action-btn--primary { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+  /* 底部 TabBar（保持现状） */
+  .tabbar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 82px;
+    background: #fff;
+    border-top: 1px solid #f3e6de;
+    display: flex;
+    padding-bottom: 18px;
+  }
+  .tabbar__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #9a938f;
+    font-size: 11px;
+  }
+  .tabbar__item.is-active { color: var(--color-primary); font-weight: 600; }
+  .tabbar__icon { font-size: 20px; line-height: 1; }
+
+  /* 页面外说明 */
+  .mock-note {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #351b16;
+    color: #fff;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    opacity: .85;
+    white-space: nowrap;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+<div class="mock-note">设计预览：仅红框筛选区改为 chip + 楼栋搜索框，其余保持现状</div>
+
+<div class="phone">
+  <div class="phone-scroll">
+
+    <!-- 上下文：顶部残缺卡片（现状复现，不可交互） -->
+    <div class="context-card">
+      <span class="context-card__building">1 号楼 · B2-01</span>
+      <span class="context-card__tag">1个月</span>
+    </div>
+
+    <!-- 统计范围卡片 -->
+    <div class="filter-card">
+      <button class="filter-card__toggle is-open" id="scopeToggle">
+        <span class="filter-card__title">统计范围</span>
+        <span class="filter-card__chevron">⌄</span>
+      </button>
+
+      <div class="filter-card__body" id="scopePanel">
+
+        <!-- ★ 年份 -->
+        <div class="filter-group">
+          <span class="filter-group__label">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="#8b6d64" stroke-width="1.4"/><path d="M2 6.5h12" stroke="#8b6d64" stroke-width="1.4"/><path d="M5.5 1.5v3M10.5 1.5v3" stroke="#8b6d64" stroke-width="1.4" stroke-linecap="round"/></svg>
+            年份
+          </span>
+          <div class="chip-row" id="yearRow">
+            <button class="chip">2024年</button>
+            <button class="chip">2025年</button>
+            <button class="chip is-active">2026年</button>
+          </div>
+        </div>
+
+        <!-- ★ 月份 -->
+        <div class="filter-group">
+          <span class="filter-group__label">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="#8b6d64" stroke-width="1.4"/><path d="M8 4.5V8l2.3 1.6" stroke="#8b6d64" stroke-width="1.4" stroke-linecap="round"/></svg>
+            月份
+          </span>
+          <div class="chip-row chip-row--scroll" id="monthRow">
+            <button class="chip">1月</button>
+            <button class="chip">2月</button>
+            <button class="chip">3月</button>
+            <button class="chip">4月</button>
+            <button class="chip">5月</button>
+            <button class="chip">6月</button>
+            <button class="chip">7月</button>
+            <button class="chip">8月</button>
+            <button class="chip is-active">9月</button>
+            <button class="chip">10月</button>
+            <button class="chip">11月</button>
+            <button class="chip">12月</button>
+          </div>
+        </div>
+
+        <!-- ★ 楼栋：搜索框 + chip 过滤 -->
+        <div class="filter-group">
+          <span class="filter-group__label">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 14V4.5L8 2l5 2.5V14" stroke="#8b6d64" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 14v-3h4v3M6 7h1.2M8.8 7H10M6 9.5h1.2M8.8 9.5H10" stroke="#8b6d64" stroke-width="1.3" stroke-linecap="round"/></svg>
+            楼栋
+          </span>
+          <label class="chip-search" id="buildingSearch">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.6" stroke="#8b6d64" stroke-width="1.4"/><path d="M10.5 10.5 14 14" stroke="#8b6d64" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <input type="text" id="buildingSearchInput" placeholder="搜索楼栋" autocomplete="off">
+            <button type="button" class="chip-search__clear" id="buildingSearchClear" aria-label="清空搜索">×</button>
+          </label>
+          <div class="chip-row" id="buildingRow">
+            <button class="chip is-active" data-keywords="全部楼栋 all">全部楼栋</button>
+            <button class="chip" data-keywords="1号楼 一号楼 1">1号楼</button>
+            <button class="chip" data-keywords="2号楼 二号楼 2">2号楼</button>
+            <button class="chip" data-keywords="3号楼 三号楼 3">3号楼</button>
+            <button class="chip" data-keywords="5号楼 五号楼 5">5号楼</button>
+          </div>
+          <div class="chip-empty" id="buildingEmpty">未找到匹配的楼栋</div>
+        </div>
+
+        <!-- 统计项（现状复现） -->
+        <span class="filter-card__items-label">统计项</span>
+        <div class="module-list">
+          <div class="module-entry"><span class="module-entry__title">水电费</span><span class="module-entry__arrow">›</span></div>
+          <div class="module-entry"><span class="module-entry__title">物业</span><span class="module-entry__arrow">›</span></div>
+          <div class="module-entry"><span class="module-entry__title">车位</span><span class="module-entry__arrow">›</span></div>
+          <div class="module-entry"><span class="module-entry__title">商铺</span><span class="module-entry__arrow">›</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 操作按钮（现状复现） -->
+    <div class="action-grid">
+      <button class="action-btn">欠费明细</button>
+      <button class="action-btn">趋势分析</button>
+      <button class="action-btn">宠物与标签</button>
+      <button class="action-btn action-btn--primary">勾选导出</button>
+    </div>
+
+  </div>
+
+  <!-- TabBar（现状复现） -->
+  <div class="tabbar">
+    <div class="tabbar__item"><span class="tabbar__icon">🏢</span>楼栋</div>
+    <div class="tabbar__item"><span class="tabbar__icon">🏪</span>商铺</div>
+    <div class="tabbar__item"><span class="tabbar__icon">🚗</span>车位</div>
+    <div class="tabbar__item is-active"><span class="tabbar__icon">📊</span>统计</div>
+    <div class="tabbar__item"><span class="tabbar__icon">👤</span>我的</div>
+  </div>
+</div>
+
+<script>
+  // chip 单选交互
+  function bindSingleSelect(rowId) {
+    const row = document.getElementById(rowId);
+    if (!row) return;
+    row.addEventListener("click", (event) => {
+      const chip = event.target.closest(".chip");
+      if (!chip) return;
+      row.querySelectorAll(".chip").forEach((item) => item.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      if (row.classList.contains("chip-row--scroll")) {
+        chip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+  }
+  bindSingleSelect("yearRow");
+  bindSingleSelect("monthRow");
+  bindSingleSelect("buildingRow");
+
+  // 楼栋搜索：实时过滤 chip，支持别名关键词（data-keywords）
+  const searchBox = document.getElementById("buildingSearch");
+  const searchInput = document.getElementById("buildingSearchInput");
+  const searchClear = document.getElementById("buildingSearchClear");
+  const buildingRow = document.getElementById("buildingRow");
+  const buildingEmpty = document.getElementById("buildingEmpty");
+  function applyBuildingFilter() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    searchBox.classList.toggle("has-value", keyword.length > 0);
+    let visible = 0;
+    buildingRow.querySelectorAll(".chip").forEach((chip) => {
+      const haystack = (chip.textContent + " " + (chip.dataset.keywords ?? "")).toLowerCase();
+      const hit = !keyword || haystack.includes(keyword);
+      chip.style.display = hit ? "" : "none";
+      if (hit) visible += 1;
+    });
+    buildingEmpty.classList.toggle("is-visible", visible === 0);
+  }
+  searchInput.addEventListener("input", applyBuildingFilter);
+  searchClear.addEventListener("click", () => {
+    searchInput.value = "";
+    applyBuildingFilter();
+    searchInput.focus();
+  });
+
+  // 统计范围折叠
+  const toggle = document.getElementById("scopeToggle");
+  const panel = document.getElementById("scopePanel");
+  toggle.addEventListener("click", () => {
+    const open = panel.style.display !== "none";
+    panel.style.display = open ? "none" : "block";
+    toggle.classList.toggle("is-open", !open);
+  });
+  // 月份默认滚到选中项
+  requestAnimationFrame(() => {
+    const active = document.querySelector("#monthRow .chip.is-active");
+    if (active) active.scrollIntoView({ inline: "center", block: "nearest" });
+  });
+</script>
+</body>
+</html>

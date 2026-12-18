@@ -1,0 +1,50 @@
+{
+  "captured_at": "2026-10-02T09:02:35.831099+00:00",
+  "health": {
+    "request": {
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/api/v1/health/live"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "status": "ok",
+        "service": "property-parking-api",
+        "version": "0.2.9",
+        "checks": {}
+      },
+      "meta": {
+        "request_id": "req_a0a9dbfb5f8140f38edde52dbec90a80"
+      }
+    }
+  },
+  "development_persona_login": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/v1/auth/wechat/login",
+      "body": {
+        "code": "owner_pro",
+        "privacy_consent": {
+          "privacy_policy_version": "2026-08-04-v1",
+          "service_terms_version": "2026-08-04-v1",
+          "agreed": true,
+          "consented_at": "2026-10-02T09:02:35.831099+00:00"
+        }
+      }
+    },
+    "status": 200,
+    "response": {
+      "access_token_present": true,
+      "refresh_token_present": true,
+      "expires_at_present": true,
+      "refresh_expires_at_present": true,
+      "user": {
+        "status": "active",
+        "requires_onboarding": false
+      },
+      "meta": {
+        "request_id": "req_4d7a340c159147c18febffeb70427111"
+      }
+    }
+  }
+}

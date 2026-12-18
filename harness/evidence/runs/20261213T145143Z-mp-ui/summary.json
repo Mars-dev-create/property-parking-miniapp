@@ -1,0 +1,57 @@
+{
+  "runId": "20261213T145143Z-mp-ui",
+  "startedAt": "2026-12-13T14:51:49.515Z",
+  "finishedAt": "2026-12-13T14:51:58.108Z",
+  "status": "passed",
+  "config": {
+    "runId": "20261213T145143Z-mp-ui",
+    "projectPath": "D:\\property-parking-miniapp-main\\frontend\\dist\\build\\mp-weixin",
+    "apiBaseUrl": "https://api.wucetong.ltd/api/v1",
+    "cliPath": "C:\\Program Files (x86)\\Tencent\\微信web开发者工具\\cli.bat",
+    "wsEndpoint": null,
+    "automationPort": 9420,
+    "evidenceDir": "D:\\property-parking-miniapp-main\\harness\\evidence\\runs\\20261213T145143Z-mp-ui",
+    "build": false,
+    "only": "room-fee",
+    "writeEnabled": false,
+    "testRoomConfigured": false,
+    "allure": true
+  },
+  "session": {
+    "mode": "refresh",
+    "requiresOnboarding": false,
+    "hasScope": true,
+    "scopeCount": 1,
+    "roles": [
+      "OWNER"
+    ],
+    "permissionCount": 20,
+    "notes": []
+  },
+  "specs": [
+    {
+      "id": "room-fee",
+      "title": "户号物业费全年预览、空值与零值拦截",
+      "status": "skipped",
+      "durationMs": 4446,
+      "startedAt": 1797173513662,
+      "finishedAt": 1797173518108,
+      "error": null,
+      "notes": [
+        "物业费页被重定向到 pages/onboarding/scopes/index"
+      ],
+      "screenshots": [],
+      "runtime": null
+    }
+  ],
+  "allure": {
+    "enabled": true,
+    "resultsDir": "D:\\property-parking-miniapp-main\\harness\\evidence\\runs\\20261213T145143Z-mp-ui\\allure-results",
+    "tests": 1,
+    "attachments": 0,
+    "generated": false,
+    "reportDir": "D:\\property-parking-miniapp-main\\harness\\evidence\\runs\\20261213T145143Z-mp-ui\\allure-report",
+    "reason": "spawnSync D:\\property-parking-miniapp-main\\frontend\\node_modules\\.bin\\allure.cmd EINVAL",
+    "reportIndex": null
+  }
+}

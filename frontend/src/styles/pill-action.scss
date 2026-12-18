@@ -1,0 +1,26 @@
+@use "./tokens.scss" as *;
+
+// Generic small capsule action used for card-head actions ("新建 X" /
+// "生成账单" / "+ 添加") and inline secondary actions ("绑定已有" /
+// "缴费流水"). Loaded in the same compile unit as App.vue global styles.
+// Each card head keeps at most one pill; the same action appears once per page.
+.pill-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: $touch-min;
+  padding: 0 24rpx;
+  border-radius: $radius-pill;
+  font-size: 23rpx;
+  font-weight: 800;
+  line-height: 32rpx;
+  color: $color-primary-text;
+  background: $color-primary-soft;
+  border: 1rpx solid $color-primary-border;
+  white-space: nowrap;
+}
+
+.pill-action--ghost {
+  background: transparent;
+  border-color: transparent;
+}

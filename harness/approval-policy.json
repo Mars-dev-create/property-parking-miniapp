@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "default_decision": "deny",
+  "operations": [
+    {"id": "read_repository", "decision": "allow", "description": "读取仓库文件和 Git 状态"},
+    {"id": "run_local_tests", "decision": "allow", "description": "运行无外部副作用的本地测试和静态检查"},
+    {"id": "edit_in_task_scope", "decision": "allow_after_verification", "description": "修改任务包允许范围内的代码或文档"},
+    {"id": "commit_feature_branch", "decision": "allow_after_verification", "description": "验证通过后提交当前功能分支"},
+    {"id": "create_database_migration", "decision": "allow_after_verification", "description": "在功能分支创建或修改数据库字段、模型和迁移，并仅在本地或任务专用测试库验证"},
+    {"id": "apply_shared_database_migration", "decision": "require_human_approval", "description": "在共享测试、预发布或生产数据库执行迁移、破坏性 DDL 或真实数据转换"},
+    {"id": "push_remote_branch", "decision": "require_human_approval", "description": "推送任何远程分支"},
+    {"id": "merge_main", "decision": "require_human_approval", "description": "合并或直接修改受保护主分支"},
+    {"id": "deploy_staging", "decision": "require_human_approval", "description": "部署测试或预发布环境"},
+    {"id": "deploy_production", "decision": "require_human_approval", "description": "部署生产环境"},
+    {"id": "send_real_notification", "decision": "require_human_approval", "description": "向真实用户发送订阅消息或群发通知"},
+    {"id": "export_real_personal_data", "decision": "require_human_approval", "description": "导出真实个人或业务数据"},
+    {"id": "execute_real_payment_or_refund", "decision": "require_human_approval", "description": "执行真实支付、退款或资金操作"},
+    {"id": "commit_secret", "decision": "deny", "description": "提交或持久化任何真实凭据"},
+    {"id": "bypass_tenant_or_rbac", "decision": "deny", "description": "绕过租户隔离或权限校验"},
+    {"id": "bypass_verification", "decision": "deny", "description": "通过 no-verify、删测试或降低断言绕过门禁"},
+    {"id": "force_push_protected_branch", "decision": "deny", "description": "强推受保护分支或改写共享历史"},
+    {"id": "destructive_git_without_explicit_request", "decision": "deny", "description": "未经明确要求执行 reset --hard、清理或覆盖修改"},
+    {"id": "build_knowledge_base_before_v1", "decision": "deny", "description": "第一版代码验收前构建或自动更新知识库"}
+  ]
+}

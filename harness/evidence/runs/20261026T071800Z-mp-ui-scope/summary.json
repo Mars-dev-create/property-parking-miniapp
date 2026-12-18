@@ -1,0 +1,52 @@
+{
+  "runId": "20261026T071800Z-mp-ui-scope",
+  "startedAt": "2026-10-26T05:10:43.664Z",
+  "finishedAt": "2026-10-26T05:11:14.718Z",
+  "status": "passed",
+  "config": {
+    "runId": "20261026T071800Z-mp-ui-scope",
+    "projectPath": "/Users/imac/Desktop/物业小程序/frontend/dist/build/mp-weixin",
+    "apiBaseUrl": "http://127.0.0.1:8001/api/v1",
+    "cliPath": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli",
+    "wsEndpoint": null,
+    "automationPort": 9420,
+    "evidenceDir": "/Users/imac/Desktop/物业小程序/harness/evidence/runs/20261026T071800Z-mp-ui-scope",
+    "build": false,
+    "only": "statistics-scope",
+    "writeEnabled": false,
+    "testRoomConfigured": false,
+    "allure": false
+  },
+  "session": {
+    "mode": "refresh",
+    "requiresOnboarding": false,
+    "hasScope": true,
+    "scopeCount": 2,
+    "roles": [
+      "OWNER"
+    ],
+    "permissionCount": 20,
+    "notes": []
+  },
+  "specs": [
+    {
+      "id": "statistics-scope",
+      "title": "切换小区后统计筛选与看板重置",
+      "status": "passed",
+      "durationMs": 26037,
+      "startedAt": 1792991448681,
+      "finishedAt": 1792991474718,
+      "error": null,
+      "notes": [
+        "已从「自动化验收一号小区」切换到「自动化验收二号小区-ppvor20 项权限」并清空筛选"
+      ],
+      "screenshots": [
+        "screenshots/01-statistics-scope-reset.png"
+      ],
+      "runtime": null
+    }
+  ],
+  "allure": {
+    "enabled": false
+  }
+}

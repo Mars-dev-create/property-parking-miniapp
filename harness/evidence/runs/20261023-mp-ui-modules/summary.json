@@ -1,0 +1,464 @@
+{
+  "runId": "20261023-mp-ui-modules",
+  "startedAt": "2026-10-23T10:43:12.914Z",
+  "finishedAt": "2026-10-23T10:49:53.761Z",
+  "status": "passed",
+  "config": {
+    "runId": "20261023-mp-ui-modules",
+    "projectPath": "/Users/imac/Desktop/物业小程序/frontend/dist/build/mp-weixin",
+    "apiBaseUrl": "https://api.youmide.cloud/api/v1",
+    "cliPath": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli",
+    "wsEndpoint": null,
+    "automationPort": 9432,
+    "evidenceDir": "/Users/imac/Desktop/物业小程序/harness/evidence/runs/20261023-mp-ui-modules",
+    "build": false,
+    "only": null,
+    "writeEnabled": false,
+    "testRoomConfigured": false
+  },
+  "session": {
+    "mode": "refresh",
+    "requiresOnboarding": false,
+    "hasScope": true,
+    "scopeCount": 1,
+    "roles": [
+      "OWNER"
+    ],
+    "permissionCount": 20,
+    "notes": []
+  },
+  "specs": [
+    {
+      "id": "shell",
+      "title": "启动、登录态与首页外壳",
+      "status": "passed",
+      "durationMs": 6254,
+      "error": null,
+      "notes": [],
+      "screenshots": [
+        "screenshots/01-building-home.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "tabs",
+      "title": "五个 TabBar 路由与基础渲染",
+      "status": "passed",
+      "durationMs": 29402,
+      "error": null,
+      "notes": [],
+      "screenshots": [
+        "screenshots/02-tab-building.png",
+        "screenshots/02-tab-shop.png",
+        "screenshots/02-tab-parking.png",
+        "screenshots/02-tab-statistics.png",
+        "screenshots/02-tab-profile.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "subpackages",
+      "title": "分包页面加载与缺参错误态",
+      "status": "passed",
+      "durationMs": 47402,
+      "error": null,
+      "notes": [],
+      "screenshots": [
+        "screenshots/03-missing-parking-detail.png",
+        "screenshots/03-missing-parking-subjects.png",
+        "screenshots/03-missing-parking-operations.png",
+        "screenshots/03-missing-room-detail.png",
+        "screenshots/03-statistics-parking-subpackage.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "deep-links",
+      "title": "真实样本的详情深链",
+      "status": "passed",
+      "durationMs": 34604,
+      "error": null,
+      "notes": [
+        "深链验证 5/5"
+      ],
+      "screenshots": [
+        "screenshots/04-deep-building-detail.png",
+        "screenshots/04-deep-room-detail.png",
+        "screenshots/04-deep-parking-detail.png",
+        "screenshots/04-deep-parking-layout.png",
+        "screenshots/04-deep-shop-fee.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "shop-filter",
+      "title": "商铺楼栋筛选、同页停留与空结果页面外壳",
+      "status": "passed",
+      "durationMs": 8091,
+      "error": null,
+      "notes": [
+        "筛选「独立商铺」：3 → 3 张卡片",
+        "空结果筛选「楼栋1」保留页面外壳"
+      ],
+      "screenshots": [
+        "screenshots/05-shop-filter-building.png",
+        "screenshots/05-shop-filter-empty-chrome.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "invite-code",
+      "title": "邀请码未生成/已生成时的按钮文案",
+      "status": "passed",
+      "durationMs": 6893,
+      "error": null,
+      "notes": [
+        "负责人组邀请码：未生成 → 生成邀请码"
+      ],
+      "screenshots": [
+        "screenshots/06-group-invite-wording.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "member-filter",
+      "title": "成员群组筛选在搜索与返回后保持",
+      "status": "passed",
+      "durationMs": 18225,
+      "error": null,
+      "notes": [
+        "群组「小区1负责人组」筛选在搜索与 onShow 后保持"
+      ],
+      "screenshots": [
+        "screenshots/07-member-filter-search.png",
+        "screenshots/07-member-filter-return.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "statistics-scope",
+      "title": "切换小区后统计筛选与看板重置",
+      "status": "skipped",
+      "durationMs": 0,
+      "error": null,
+      "notes": [
+        "当前账号只有一个可用小区，无法验证切小区重置"
+      ],
+      "screenshots": [],
+      "runtime": null
+    },
+    {
+      "id": "room-fee",
+      "title": "户号物业费全年预览、空值与零值拦截",
+      "status": "passed",
+      "durationMs": 8436,
+      "error": null,
+      "notes": [
+        "全年预览：每月 ¥100.00 × 12 = ¥1200.00",
+        "金额格式校验：0 → 必须大于 0；0.001 → 格式不正确"
+      ],
+      "screenshots": [
+        "screenshots/09-room-fee-preview.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "refresh",
+      "title": "商铺下拉刷新与返回页面后的 onShow 刷新",
+      "status": "passed",
+      "durationMs": 18321,
+      "error": null,
+      "notes": [
+        "下拉刷新后保留筛选「楼栋1」",
+        "onShow 返回后保留筛选「楼栋1」"
+      ],
+      "screenshots": [
+        "screenshots/10-refresh-pull-down.png",
+        "screenshots/10-refresh-onshow.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "permissions-vip",
+      "title": "权限状态展示与 VIP 只读锁定入口",
+      "status": "passed",
+      "durationMs": 12254,
+      "error": null,
+      "notes": [
+        "权限清单 17 行，状态标签完整",
+        "当前账号已具备车位写权限，未出现 VIP 只读锁定入口"
+      ],
+      "screenshots": [
+        "screenshots/11-permission-states.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "form-validation",
+      "title": "车库必填校验与保存前拦截",
+      "status": "passed",
+      "durationMs": 6638,
+      "error": null,
+      "notes": [
+        "车库名称为空时被客户端拦截"
+      ],
+      "screenshots": [
+        "screenshots/12-form-validation-garage.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "garage-write",
+      "title": "新建车库回显、改名与删除闭环（受控写）",
+      "status": "skipped",
+      "durationMs": 1,
+      "error": null,
+      "notes": [
+        "未启用 MP_UI_WRITE=1，跳过受控写用例"
+      ],
+      "screenshots": [],
+      "runtime": null
+    },
+    {
+      "id": "building-form",
+      "title": "楼栋创建表单必填与结构校验",
+      "status": "passed",
+      "durationMs": 9744,
+      "error": null,
+      "notes": [
+        "楼栋名称/单元数/楼层/每层户数/避难层校验均已拦截"
+      ],
+      "screenshots": [
+        "screenshots/14-building-form-validation.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "owner-form",
+      "title": "业主信息表单：主体切换与必填/手机号校验",
+      "status": "passed",
+      "durationMs": 8801,
+      "error": null,
+      "notes": [
+        "业主主体切换、姓名必填、手机号格式校验通过；未保存"
+      ],
+      "screenshots": [
+        "screenshots/15-owner-form-validation.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "tenant-form",
+      "title": "租户信息表单：标题、必填与手机号校验",
+      "status": "passed",
+      "durationMs": 7874,
+      "error": null,
+      "notes": [
+        "租户表单「添加租户信息」必填与手机号校验通过；未保存"
+      ],
+      "screenshots": [
+        "screenshots/16-tenant-form-validation.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "resident-form",
+      "title": "住户与居住详情：页签、添加入口与居住人数校验",
+      "status": "passed",
+      "durationMs": 7678,
+      "error": null,
+      "notes": [
+        "住户身份页签、添加租户入口、居住人数 0–99 校验通过；未保存"
+      ],
+      "screenshots": [
+        "screenshots/17-resident-form-validation.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "building-write",
+      "title": "新建楼栋、编辑名称与删除闭环（受控写）",
+      "status": "skipped",
+      "durationMs": 1,
+      "error": null,
+      "notes": [
+        "未启用 MP_UI_WRITE=1，跳过受控写用例"
+      ],
+      "screenshots": [],
+      "runtime": null
+    },
+    {
+      "id": "room-people-write",
+      "title": "测试户号添加业主与租户并清理（受控写）",
+      "status": "skipped",
+      "durationMs": 0,
+      "error": null,
+      "notes": [
+        "未启用 MP_UI_WRITE=1，跳过受控写用例"
+      ],
+      "screenshots": [],
+      "runtime": null
+    },
+    {
+      "id": "shop-detail",
+      "title": "商铺详情面板分区与关闭",
+      "status": "passed",
+      "durationMs": 6683,
+      "error": null,
+      "notes": [
+        "商铺详情：4 个字段，4 个关系分区入口"
+      ],
+      "screenshots": [
+        "screenshots/20-shop-detail-panel.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "shop-create-form",
+      "title": "新建商铺表单结构与必填拦截",
+      "status": "passed",
+      "durationMs": 5815,
+      "error": null,
+      "notes": [
+        "新建商铺空表单被客户端校验拦截，未提交"
+      ],
+      "screenshots": [
+        "screenshots/21-shop-create-validation.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "shop-fee",
+      "title": "商铺费身份、汇总与账单只读检查",
+      "status": "passed",
+      "durationMs": 6867,
+      "error": null,
+      "notes": [
+        "当前商铺暂无账单，空态正常"
+      ],
+      "screenshots": [
+        "screenshots/22-shop-fee-readonly.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "shop-utility",
+      "title": "商铺水电类型切换与表计记录只读检查",
+      "status": "passed",
+      "durationMs": 7430,
+      "error": null,
+      "notes": [
+        "当前账期没有水电记录"
+      ],
+      "screenshots": [
+        "screenshots/23-shop-utility-readonly.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "parking-overview",
+      "title": "车位首页摘要、筛选、搜索与选中面板",
+      "status": "passed",
+      "durationMs": 9290,
+      "error": null,
+      "notes": [
+        "列表/布局图切换正常"
+      ],
+      "screenshots": [
+        "screenshots/24-parking-overview.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "parking-detail",
+      "title": "车位详情、主体与收费页面只读检查",
+      "status": "passed",
+      "durationMs": 20227,
+      "error": null,
+      "notes": [
+        "车位详情、主体、收费与预留页均只读加载正常"
+      ],
+      "screenshots": [
+        "screenshots/25-parking-detail.png",
+        "screenshots/25-parking-subjects.png",
+        "screenshots/25-parking-operations.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "statistics-home",
+      "title": "统计首页指标、模块、范围与导出菜单",
+      "status": "passed",
+      "durationMs": 7195,
+      "error": null,
+      "notes": [
+        "统计范围面板可展开",
+        "导出菜单 14 项，已打开并关闭，未提交"
+      ],
+      "screenshots": [
+        "screenshots/26-statistics-home.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "statistics-modules",
+      "title": "统计模块、详情、欠费、趋势与居住特征",
+      "status": "passed",
+      "durationMs": 46996,
+      "error": null,
+      "notes": [
+        "统计详情无权限",
+        "欠费明细无权限",
+        "趋势分析无权限",
+        "统计子页 5 个加载正常"
+      ],
+      "screenshots": [
+        "screenshots/27-statistics-modules.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "profile-home",
+      "title": "我的首页账号、套餐与菜单入口",
+      "status": "passed",
+      "durationMs": 6246,
+      "error": null,
+      "notes": [
+        "我的首页：6 个菜单入口，账号与套餐卡正常"
+      ],
+      "screenshots": [
+        "screenshots/28-profile-home.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "profile-pages",
+      "title": "我的子页：资料、设置、消息、角色、VIP、审计、导入",
+      "status": "passed",
+      "durationMs": 41718,
+      "error": null,
+      "notes": [
+        "消息通知当前为空态",
+        "我的子页 7 个加载正常"
+      ],
+      "screenshots": [
+        "screenshots/29-profile-pages.png"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "profile-groups-join",
+      "title": "群组加入面板与 6 位邀请码客户端校验",
+      "status": "passed",
+      "durationMs": 6739,
+      "error": null,
+      "notes": [
+        "非法邀请码在客户端被拦截，未发起加入请求"
+      ],
+      "screenshots": [
+        "screenshots/30-profile-group-join-validation.png"
+      ],
+      "runtime": null
+    }
+  ]
+}

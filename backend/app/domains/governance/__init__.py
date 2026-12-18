@@ -1,0 +1,1 @@
+"""Reusable governance transaction boundary."""

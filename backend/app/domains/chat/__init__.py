@@ -1,0 +1,1 @@
+"""Local group chat domain."""

@@ -1,0 +1,24 @@
+{
+  "accounts": [
+    {
+      "user_id": "00000000-0000-4000-8000-000000000001",
+      "role": "staff",
+      "access_token": "<inject-test-access-token-outside-git>",
+      "refresh_token": "<inject-test-refresh-token-outside-git>",
+      "tenant_id": "10000000-0000-4000-8000-000000000001",
+      "community_id": "20000000-0000-4000-8000-000000000001",
+      "building_id": "30000000-0000-4000-8000-000000000001",
+      "building_name": "perf-building-001",
+      "building_version": 1,
+      "unit_ids": ["40000000-0000-4000-8000-000000000001"],
+      "room_id": "50000000-0000-4000-8000-000000000001",
+      "can_upload_community_logo": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000002",
+      "role": "resident",
+      "access_token": "<inject-test-access-token-outside-git>",
+      "refresh_token": "<inject-test-refresh-token-outside-git>"
+    }
+  ]
+}
